@@ -1,0 +1,31 @@
+{
+  "name": "OSS Daily At-Home WOD",
+  "short_name": "OSS WOD",
+  "description": "Dry-fire-only daily at-home WOD for the Operator Syndicate Series. Same workout for everyone on the same day.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10120e",
+  "theme_color": "#10120e",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

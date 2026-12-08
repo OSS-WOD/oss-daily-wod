@@ -1,0 +1,177 @@
+{
+  "packUrl": "https://www.operator.fitness/jwics/free-targets",
+  "packNote": "Printable pack: OSS A-Zone, OSS-1, OSS-2, 1 Inch Circles, 1 Inch Square, 1 Inch Squares, 1.5 Inch Square, 1.5 Inch Squares, KYRL, plus indoor silhouette and IPSC sheets shot from 9 feet.",
+  "targets": [
+    {
+      "id": "oss-a-zone",
+      "name": "OSS A-Zone",
+      "blurb": "Beret skull centered, with a +5 box on each side."
+    },
+    {
+      "id": "oss-1",
+      "name": "OSS-1",
+      "blurb": "Bullseye rings scored +1, +2, and +3. The skull sits in the +1. +5 is outside the rings."
+    },
+    {
+      "id": "oss-2",
+      "name": "OSS-2",
+      "blurb": "Tighter bullseye scored +1 through +4. The skull is in the center. +5 is outside the rings."
+    },
+    {
+      "id": "1-inch-circles",
+      "name": "1 Inch Circles",
+      "blurb": "Five 1-inch circles."
+    },
+    {
+      "id": "1-inch-square",
+      "name": "1 Inch Square",
+      "blurb": "One 1-inch square."
+    },
+    {
+      "id": "1-inch-squares",
+      "name": "1 Inch Squares",
+      "blurb": "A sheet of 1-inch squares."
+    },
+    {
+      "id": "1-5-inch-square",
+      "name": "1.5 Inch Square",
+      "blurb": "One 1.5-inch square."
+    },
+    {
+      "id": "1-5-inch-squares",
+      "name": "1.5 Inch Squares",
+      "blurb": "A sheet of 1.5-inch squares."
+    },
+    {
+      "id": "kyrl",
+      "name": "KYRL",
+      "blurb": "Columns of numbered circles, 1 through 5, getting smaller toward the bottom."
+    },
+    {
+      "id": "silhouette-10",
+      "name": "Indoor Dry Fire silhouette (10 yards)",
+      "blurb": "Silhouette with a head box and a 5-zone. Shoot it from 9 feet to simulate 10 yards."
+    },
+    {
+      "id": "silhouette-sheet",
+      "name": "Indoor Dry Fire silhouette sheet",
+      "blurb": "The same silhouette scaled for 15, 25, 35, 50, 75, 100, and 200 yards. Shoot the whole sheet from 9 feet."
+    },
+    {
+      "id": "ipsc-10",
+      "name": "Indoor Dry Fire IPSC (10 yards)",
+      "blurb": "Metric IPSC target with A, C, and D zones. Shoot it from 9 feet to simulate 10 yards."
+    },
+    {
+      "id": "ipsc-sheet",
+      "name": "Indoor Dry Fire IPSC sheet",
+      "blurb": "The same IPSC target scaled for 15 through 200 yards. Shoot the whole sheet from 9 feet."
+    }
+  ],
+  "drills": [
+    {
+      "id": "draw-azone",
+      "name": "Draw and dry-press",
+      "targetId": "oss-a-zone",
+      "targetName": "OSS A-Zone",
+      "cue": "Draw from the holster, or come up from low ready, and dry-press once on the OSS A-Zone. Reholster or return to low ready. That is 1 pass.",
+      "voice": "draw and dry-press the OSS A-Zone"
+    },
+    {
+      "id": "low-ready-oss1",
+      "name": "Low-ready dry-press",
+      "targetId": "oss-1",
+      "targetName": "OSS-1",
+      "cue": "From low ready, dry-press once into the +1 ring of OSS-1. Return to low ready. That is 1 pass.",
+      "voice": "dry-press the center of OSS-1"
+    },
+    {
+      "id": "reload-oss2",
+      "name": "Reload and dry-press",
+      "targetId": "oss-2",
+      "targetName": "OSS-2",
+      "cue": "Reload with a dummy round or an empty magazine, then dry-press once on the center of OSS-2. That is 1 pass.",
+      "voice": "reload and dry-press OSS-2"
+    },
+    {
+      "id": "transition-circles",
+      "name": "Support-side transition",
+      "targetId": "1-inch-circles",
+      "targetName": "1 Inch Circles",
+      "cue": "Dry-press one circle strong-hand, transition, and dry-press a second circle support-hand. That is 1 pass.",
+      "voice": "transition and dry-press the 1 inch circles"
+    },
+    {
+      "id": "squares-strong",
+      "name": "Strong and support",
+      "targetId": "1-inch-square",
+      "targetName": "1 Inch Square",
+      "cue": "From low ready, dry-press the 1 Inch Square strong-hand, then support-hand. That is 1 pass.",
+      "voice": "dry-press the 1 inch square, strong hand then support hand"
+    },
+    {
+      "id": "squares-sheet",
+      "name": "Two squares",
+      "targetId": "1-inch-squares",
+      "targetName": "1 Inch Squares",
+      "cue": "Dry-press two different 1-inch squares, one strong-hand and one support-hand. That is 1 pass.",
+      "voice": "dry-press two of the 1 inch squares"
+    },
+    {
+      "id": "square-15",
+      "name": "Reload on the square",
+      "targetId": "1-5-inch-square",
+      "targetName": "1.5 Inch Square",
+      "cue": "Reload with a dummy round or an empty magazine, then dry-press once on the 1.5 Inch Square. That is 1 pass.",
+      "voice": "reload and dry-press the 1.5 inch square"
+    },
+    {
+      "id": "squares-15-sheet",
+      "name": "Two larger squares",
+      "targetId": "1-5-inch-squares",
+      "targetName": "1.5 Inch Squares",
+      "cue": "Dry-press two different 1.5-inch squares. That is 1 pass.",
+      "voice": "dry-press two of the 1.5 inch squares"
+    },
+    {
+      "id": "kneeling-silhouette",
+      "name": "Kneeling presentation",
+      "targetId": "silhouette-10",
+      "targetName": "Indoor Dry Fire silhouette (10 yards)",
+      "cue": "Drop to kneeling and dry-press once on the head box or the 5-zone. This is the 10-yard silhouette, shot from 9 feet. Stand back up. That is 1 pass.",
+      "voice": "kneel and dry-press the 10-yard silhouette"
+    },
+    {
+      "id": "prone-ipsc",
+      "name": "Prone presentation",
+      "targetId": "ipsc-10",
+      "targetName": "Indoor Dry Fire IPSC (10 yards)",
+      "cue": "Go prone and dry-press once into the A zone. This is the 10-yard IPSC, shot from 9 feet. Stand back up. That is 1 pass.",
+      "voice": "go prone and dry-press the 10-yard IPSC A zone"
+    },
+    {
+      "id": "position-kyrl",
+      "name": "Standing to kneeling",
+      "targetId": "kyrl",
+      "targetName": "KYRL",
+      "cue": "From standing, dry-press KYRL circle 1, then drop to kneeling and dry-press circle 2. That is 1 pass.",
+      "voice": "dry-press KYRL circle 1, then kneel and dry-press circle 2"
+    },
+    {
+      "id": "silhouette-scale",
+      "name": "Scaled silhouette",
+      "targetId": "silhouette-sheet",
+      "targetName": "Indoor Dry Fire silhouette sheet",
+      "cue": "Dry-press the 25-yard silhouette on the scaled sheet. Stay at 9 feet. Do not move the target back. That is 1 pass.",
+      "voice": "dry-press the 25-yard silhouette from 9 feet"
+    },
+    {
+      "id": "ipsc-scale",
+      "name": "Scaled IPSC",
+      "targetId": "ipsc-sheet",
+      "targetName": "Indoor Dry Fire IPSC sheet",
+      "cue": "Dry-press the A zone of the 25-yard IPSC on the scaled sheet. Stay at 9 feet. That is 1 pass.",
+      "voice": "dry-press the 25-yard IPSC from 9 feet"
+    }
+  ]
+}

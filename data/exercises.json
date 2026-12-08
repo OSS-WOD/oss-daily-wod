@@ -1,0 +1,2373 @@
+{
+  "source": "https://www.operator.fitness/wod-exercises",
+  "crawled": "2026-12-08",
+  "hardcoreFemales": "Hardcore Females use the Casual line.",
+  "rules": [
+    "Full-body rotation of upper, lower, core, and conditioning/carry. The same group is never back to back.",
+    "No timed holds. Plank, side plank, dead hang, front-rack hold, and 90-degree holds are not in this library.",
+    "No sleds, tires, battle ropes, dummy drags, ammo-can shuttles, jump rope, or clubbells.",
+    "Ammo cans and handle-less boxes never go overhead.",
+    "Repeats across days are allowed. Inside one session the generator uses the least-used legal exercise first."
+  ],
+  "exercises": [
+    {
+      "id": "8-count-body-builder",
+      "name": "8 Count Body Builder",
+      "slug": "8-count-body-builder",
+      "url": "https://www.operator.fitness/8-count-body-builder",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Feet spread and a push-up both happen, chest or plate carrier touches the ground, and you finish standing tall. That is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bear-crawl",
+      "name": "Bear Crawl",
+      "slug": "bear-crawl",
+      "url": "https://www.operator.fitness/bear-crawl",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 15,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "yd",
+        "source": "page"
+      },
+      "standard": "Hands and feet stay on the ground, knees stay off the ground, and both hands and both feet finish past the line.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "broad-jumps",
+      "name": "Broad Jumps",
+      "slug": "broad-jumps",
+      "url": "https://www.operator.fitness/broad-jumps",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet leave together and land together. Land at least 9 ft Hardcore, 7 ft Casual, 5 ft Fem Casual.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "burpee-broad-jump",
+      "name": "Burpee Broad Jump",
+      "slug": "burpee-broad-jump",
+      "url": "https://www.operator.fitness/burpee-broad-jump",
+      "image": "images/burpee-broad-jump.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Your chest touches the ground, then you broad jump forward and land on both feet.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "burpees",
+      "name": "Burpees",
+      "slug": "burpees",
+      "url": "https://www.operator.fitness/burpees",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Chest or plate carrier touches the ground on the push-up, and both feet leave the ground on the jump.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "commando-plank-up-downs",
+      "name": "Commando Plank (Up-Downs)",
+      "slug": "commando-plank-up-downs",
+      "url": "https://www.operator.fitness/commando-plank-up-downs",
+      "image": "images/commando-plank-up-downs.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Go from a forearm plank up to a push-up position and back down. Knees and hips stay off the ground. Up and back down is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "crab-walk",
+      "name": "Crab Walk",
+      "slug": "crab-walk",
+      "url": "https://www.operator.fitness/crab-walk",
+      "image": "images/crab-walk.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 15,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "yd",
+        "source": "page"
+      },
+      "standard": "Face up, hands and feet on the ground, hips off the ground, and travel feet first until both hands and both feet pass the line.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "flutter-kicks",
+      "name": "Flutter Kicks",
+      "slug": "flutter-kicks",
+      "url": "https://www.operator.fitness/flutter-kicks",
+      "image": "images/flutter-kicks.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 20,
+        "casual": 14,
+        "femCasual": 10,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Legs stay straight, both heels stay off the ground, and one left kick plus one right kick is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "hindu-push-ups",
+      "name": "Hindu Push-Ups",
+      "slug": "hindu-push-ups",
+      "url": "https://www.operator.fitness/hindu-push-ups",
+      "image": "images/hindu-push-ups.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish in a pike with hips higher than the shoulders. Chest or plate carrier touches the ground on the swoop.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "inchworms",
+      "name": "Inchworms",
+      "slug": "inchworms",
+      "url": "https://www.operator.fitness/inchworms",
+      "image": "images/inchworms.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Walk out to a straight plank, walk the hands back, and finish standing tall.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "jump-squats",
+      "name": "Jump Squats",
+      "slug": "jump-squats",
+      "url": "https://www.operator.fitness/jump-squats",
+      "image": "images/jump-squats.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "lower",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hips go below the knees at the bottom, and both feet leave the ground.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "jumping-jacks",
+      "name": "Jumping Jacks",
+      "slug": "jumping-jacks",
+      "url": "https://www.operator.fitness/jumping-jacks",
+      "image": "images/jumping-jacks.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 20,
+        "casual": 15,
+        "femCasual": 10,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Feet jump out wide and hands touch overhead, then you jump back to feet together and arms at your sides.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "leg-raises",
+      "name": "Leg Raises",
+      "slug": "leg-raises",
+      "url": "https://www.operator.fitness/leg-raises",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Legs stay straight, reach 90 degrees at the waist with the butt off the ground, and the feet start and finish within 3 inches of the ground.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "mountain-climbers",
+      "name": "Mountain Climbers",
+      "slug": "mountain-climbers",
+      "url": "https://www.operator.fitness/mountain-climbers",
+      "image": "images/mountain-climbers.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 20,
+        "casual": 14,
+        "femCasual": 10,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "From a high plank, the front knee drives in and the back leg finishes extended. A short bounce does not count.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "plank-shoulder-taps",
+      "name": "Plank Shoulder Taps",
+      "slug": "plank-shoulder-taps",
+      "url": "https://www.operator.fitness/plank-shoulder-taps",
+      "image": "images/plank-shoulder-taps.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Stay in a high plank. One tap to the left shoulder and one tap to the right shoulder is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-up-spiderman",
+      "name": "Spiderman Push-Ups",
+      "slug": "push-up-spiderman",
+      "url": "https://www.operator.fitness/push-up-spiderman",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish in a rigid high plank. The front knee or thigh touches the elbow at the bottom.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-ups-death-crawl",
+      "name": "Push-Ups \u2014 USMC Death Crawl",
+      "slug": "push-ups-death-crawl",
+      "url": "https://www.operator.fitness/push-ups-death-crawl",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 4,
+        "casual": 3,
+        "femCasual": 2,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish standing tall, and perform a full push-up during the crawl out and back.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-ups-hand-release",
+      "name": "Hand-Release Push-Ups",
+      "slug": "push-ups-hand-release",
+      "url": "https://www.operator.fitness/push-ups-hand-release",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Arms finish fully extended at the top, and both hands come off the ground at the bottom.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-ups-t-shape",
+      "name": "T Push-Ups",
+      "slug": "push-ups-t-shape",
+      "url": "https://www.operator.fitness/push-ups-t-shape",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "Chest or plate carrier touches the ground, then one hand reaches all the way overhead. Alternate sides.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "pushups-pike",
+      "name": "Pike Push-Ups",
+      "slug": "pushups-pike",
+      "url": "https://www.operator.fitness/pushups-pike",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "From a pike, the forehead or nose touches the floor and the elbows stay tucked, not flared.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "pushups-plyo",
+      "name": "Plyo Push-Ups",
+      "slug": "pushups-plyo",
+      "url": "https://www.operator.fitness/pushups-plyo",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "upper",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hands leave the ground on the upward drive of the push-up.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sit-up-stand-ups",
+      "name": "Sit-Up Stand-Ups (Anchored)",
+      "slug": "sit-up-stand-ups",
+      "url": "https://www.operator.fitness/sit-up-stand-ups",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start lying on the ground and finish standing up. Anchor the feet if you need to.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sit-ups",
+      "name": "Sit-Ups (feet secured)",
+      "slug": "sit-ups",
+      "url": "https://www.operator.fitness/sit-ups",
+      "image": "images/sit-ups.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Feet stay secured. Fingers stay on the head or neck, and the elbows touch the knees.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "skater-hops",
+      "name": "Skater Hops",
+      "slug": "skater-hops",
+      "url": "https://www.operator.fitness/skater-hops",
+      "image": "images/skater-hops.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "lower",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Each hop leaves one foot and lands on the other. One hop each way is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sprawls",
+      "name": "Sprawls",
+      "slug": "sprawls",
+      "url": "https://www.operator.fitness/sprawls",
+      "image": "images/sprawls.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hips and chest touch the ground, then you finish standing tall.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "squat",
+      "name": "Squat",
+      "slug": "squat",
+      "url": "https://www.operator.fitness/squat",
+      "image": null,
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish fully standing. Thighs reach parallel, and your butt touches a chair, box, or bucket. Hold a sandbag, kettlebell, or dumbbell if you have one.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "tuck-jumps",
+      "name": "Tuck Jumps",
+      "slug": "tuck-jumps",
+      "url": "https://www.operator.fitness/tuck-jumps",
+      "image": "images/tuck-jumps.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet leave the ground, both knees come up to the chest, and you land on both feet.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "v-ups",
+      "name": "V-Ups",
+      "slug": "v-ups",
+      "url": "https://www.operator.fitness/v-ups",
+      "image": "images/v-ups.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Back and legs start and finish on the ground, legs stay straight, and the hands touch the feet or ankles at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bird-dogs",
+      "name": "Bird Dogs",
+      "slug": "bird-dogs",
+      "url": "https://www.operator.fitness/bird-dogs",
+      "image": "images/bird-dogs.jpg",
+      "requiresAny": [
+        [
+          "bodyweight"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "One arm and the opposite leg reach full extension, about level with the body, then both return to the ground. Fem Casual is unweighted on the exercise page.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "box-jump",
+      "name": "Box Jump",
+      "slug": "box-jump",
+      "url": "https://www.operator.fitness/box-jump",
+      "image": null,
+      "requiresAny": [
+        [
+          "box"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet land on top of the box at the same time. Step down. It is a jump, not a step-up.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "box-step-over",
+      "name": "Box Step Over",
+      "slug": "box-step-over",
+      "url": "https://www.operator.fitness/box-step-over",
+      "image": null,
+      "requiresAny": [
+        [
+          "box"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet start on the ground, each foot touches the top, and you step down on the far side. Do not jump.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "box-step-ups",
+      "name": "Box Step-Ups (non-alternating)",
+      "slug": "box-step-ups",
+      "url": "https://www.operator.fitness/box-step-ups",
+      "image": null,
+      "requiresAny": [
+        [
+          "box"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "each-leg",
+        "source": "page"
+      },
+      "standard": "The working foot starts and ends on the ground, touches the top, and you finish standing tall with both feet on the box.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-ups-decline",
+      "name": "Decline Push-Ups",
+      "slug": "push-ups-decline",
+      "url": "https://www.operator.fitness/push-ups-decline",
+      "image": "images/push-ups-decline.jpg",
+      "requiresAny": [
+        [
+          "box"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Feet are up on the box. Arms start and finish locked out, and the chest or plate carrier touches the ground.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "squat-bulgarian",
+      "name": "Squat \u2014 Bulgarian",
+      "slug": "squat-bulgarian",
+      "url": "https://www.operator.fitness/squat-bulgarian",
+      "image": null,
+      "requiresAny": [
+        [
+          "box"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "each-leg",
+        "source": "page"
+      },
+      "standard": "Rear foot is on the box. Start and finish standing tall on the front leg, and the front thigh reaches parallel. Finish one leg before you switch.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-Up",
+      "slug": "pull-up",
+      "url": "https://www.operator.fitness/pull-up",
+      "image": null,
+      "requiresAny": [
+        [
+          "pullup"
+        ]
+      ],
+      "group": "upper",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 2,
+        "casual": 1,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start from a dead hang. The chin clearly clears the bar. No kip on the Hardcore line.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "toes-to-bar",
+      "name": "Toes to Bar",
+      "slug": "toes-to-bar",
+      "url": "https://www.operator.fitness/toes-to-bar",
+      "image": "images/toes-to-bar.jpg",
+      "requiresAny": [
+        [
+          "pullup"
+        ]
+      ],
+      "group": "core",
+      "movement": "gymnastics",
+      "scale": {
+        "hardcore": 4,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet touch the bar. Start from a hang.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bag-over-shoulder",
+      "name": "Bag Over Shoulder",
+      "slug": "bag-over-shoulder",
+      "url": "https://www.operator.fitness/bag-over-shoulder",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The sandbag starts on the ground and clearly goes over the shoulder. Do not throw it onto the neck.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bear-crawl-drag",
+      "name": "Bear Crawl Drag",
+      "slug": "bear-crawl-drag",
+      "url": "https://www.operator.fitness/bear-crawl-drag",
+      "image": "images/bear-crawl-drag.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 15,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "yd",
+        "source": "page"
+      },
+      "standard": "Knees stay off the ground. Drag the sandbag by a handle or grip so it finishes in front of the hands. Do not carry it.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bearhug-walk",
+      "name": "Bearhug Walk",
+      "slug": "bearhug-walk",
+      "url": "https://www.operator.fitness/bearhug-walk",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 50,
+        "casual": 40,
+        "femCasual": 25,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "The sandbag stays hugged to the chest for the whole distance. If you drop it, the pass does not count.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bent-over-rows-sandbag",
+      "name": "Bent Over Rows (with Sandbag)",
+      "slug": "bent-over-rows-sandbag",
+      "url": "https://www.operator.fitness/bent-over-rows-sandbag",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The bag starts and finishes on the ground and touches the chest or plate carrier at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "burpee-sandbag-thruster",
+      "name": "Sandbag Burpee Thruster",
+      "slug": "burpee-sandbag-thruster",
+      "url": "https://www.operator.fitness/burpee-sandbag-thruster",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Chest or plate carrier touches the bag on the push-up, then the bag finishes locked out overhead.",
+      "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "clean-and-press",
+      "name": "Clean and Press (with sandbag)",
+      "slug": "clean-and-press",
+      "url": "https://www.operator.fitness/clean-and-press",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The bag starts on the ground, reaches the shoulder, then finishes locked out overhead.",
+      "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "clean-with-sandbag",
+      "name": "Sandbag Clean",
+      "slug": "clean-with-sandbag",
+      "url": "https://www.operator.fitness/clean-with-sandbag",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The bag starts on the ground and finishes at shoulder level. This rep stops at the shoulder.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "slug": "deadlift",
+      "url": "https://www.operator.fitness/deadlift",
+      "image": "images/deadlift.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 6,
+        "casual": 5,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight starts and finishes on the ground. At the top, hips and knees are locked and you are standing tall.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "farmers-carry-1-arm",
+      "name": "1 Arm or Single Arm Farmer's Carry",
+      "slug": "farmers-carry-1-arm",
+      "url": "https://www.operator.fitness/farmers-carry-1-arm",
+      "image": "images/farmers-carry-1-arm.jpg",
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 150,
+        "casual": 100,
+        "femCasual": 75,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "The same arm carries the weight the whole distance. You may switch arms on the next pass, not during a pass.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "farmers-carry-1-arm-overhead",
+      "name": "Farmer's Carry (1 Arm Overhead)",
+      "slug": "farmers-carry-1-arm-overhead",
+      "url": "https://www.operator.fitness/farmers-carry-1-arm-overhead",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 50,
+        "casual": 40,
+        "femCasual": 25,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "The weight stays locked out overhead on the same arm for the whole distance.",
+      "note": "Use a kettlebell, dumbbell, or a sandbag you can control. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "farmers-carry-2-arm",
+      "name": "Farmer's Carry (2 Arm)",
+      "slug": "farmers-carry-2-arm",
+      "url": "https://www.operator.fitness/farmers-carry-2-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 50,
+        "casual": 40,
+        "femCasual": 25,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "A weight stays in each hand for the whole distance. If you drop one, the pass does not count.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "farmers-carry-2-arm-overhead",
+      "name": "Farmer's Carry (2 Arm Overhead)",
+      "slug": "farmers-carry-2-arm-overhead",
+      "url": "https://www.operator.fitness/farmers-carry-2-arm-overhead",
+      "image": "images/farmers-carry-2-arm-overhead.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 15,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "yd",
+        "source": "page"
+      },
+      "standard": "Both arms stay locked out and the sandbag stays overhead for the whole distance. If the arms bend, reset and continue.",
+      "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "farmers-carry-mixed-carry",
+      "name": "Mixed Carry / Crosswalk",
+      "slug": "farmers-carry-mixed-carry",
+      "url": "https://www.operator.fitness/farmers-carry-mixed-carry",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ],
+        [
+          "kettlebell",
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 150,
+        "casual": 100,
+        "femCasual": 75,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "One weight stays in each hand for the whole distance. Keep the same hands for the pass, then you may switch.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "front-rack-walking-lunges",
+      "name": "Front-Rack Walking Lunges",
+      "slug": "front-rack-walking-lunges",
+      "url": "https://www.operator.fitness/front-rack-walking-lunges",
+      "image": "images/front-rack-walking-lunges.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ],
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The load stays on the front of the chest, the back knee touches the ground, and you stand tall between alternating steps.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute Bridge",
+      "slug": "glute-bridge",
+      "url": "https://www.operator.fitness/glute-bridge",
+      "image": "images/glute-bridge.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "At the top, shoulders, hips, and knees make a straight line. Hips return to the ground at the bottom. The sandbag stays on the hips.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "lamb-carry",
+      "name": "Lamb Carry",
+      "slug": "lamb-carry",
+      "url": "https://www.operator.fitness/lamb-carry",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "carry",
+      "scale": {
+        "hardcore": 150,
+        "casual": 100,
+        "femCasual": 75,
+        "unit": "ft",
+        "source": "page"
+      },
+      "standard": "The sandbag stays across the shoulders for the whole distance.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "lateral-hops",
+      "name": "Lateral Hops",
+      "slug": "lateral-hops",
+      "url": "https://www.operator.fitness/lateral-hops",
+      "image": "images/lateral-hops.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ],
+        [
+          "box"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both feet leave and land together. Jump over the sandbag or box and back. Do not touch it. Over and back is 1 rep.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "push-up-pull-through",
+      "name": "Push-Up Pull-Through",
+      "slug": "push-up-pull-through",
+      "url": "https://www.operator.fitness/push-up-pull-through",
+      "image": "images/push-up-pull-through.jpg",
+      "requiresAny": [
+        [
+          "sandbag"
+        ],
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 4,
+        "casual": 3,
+        "femCasual": 2,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Knees stay off the ground, the chest or plate carrier touches the ground, and the load is pulled by a handle until it finishes on the other side.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "romanian-dead-lift",
+      "name": "Romanian Dead Lift",
+      "slug": "romanian-dead-lift",
+      "url": "https://www.operator.fitness/romanian-dead-lift",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hips and shoulders rise and fall together. Do not bend sideways toward the weight. Stand tall at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "romanian-dead-lift-suitcase",
+      "name": "Romanian Dead Lift (Suitcase)",
+      "slug": "romanian-dead-lift-suitcase",
+      "url": "https://www.operator.fitness/romanian-dead-lift-suitcase",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The back stays straight, the weight starts and stops on the ground, and you stand fully upright. Switch sides each set.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sandbag-chest-toss",
+      "name": "Sandbag Chest Toss",
+      "slug": "sandbag-chest-toss",
+      "url": "https://www.operator.fitness/sandbag-chest-toss",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The bag leaves both hands from the chest and lands completely past a 5-yard line. Use a clear outdoor lane.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sandbag-get-up",
+      "name": "Sandbag Get-Up",
+      "slug": "sandbag-get-up",
+      "url": "https://www.operator.fitness/sandbag-get-up",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start with your back on the ground, stand fully upright with the sandbag under control, and lie all the way back down.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sandbag-ground-to-shoulder",
+      "name": "Sandbag Ground To Shoulder",
+      "slug": "sandbag-ground-to-shoulder",
+      "url": "https://www.operator.fitness/sandbag-ground-to-shoulder",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 2,
+        "casual": 1,
+        "femCasual": 1,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The bag starts and ends on the ground and passes the shoulder while you are standing fully upright.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sit-ups-chest-loaded",
+      "name": "Sit-Ups \u2014 Chest Loaded",
+      "slug": "sit-ups-chest-loaded",
+      "url": "https://www.operator.fitness/sit-ups-chest-loaded",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ],
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish with the shoulder blades on the ground. The weight stays touching the chest or plate carrier, and the arms touch the knees or thighs at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "thrusters",
+      "name": "Thrusters",
+      "slug": "thrusters",
+      "url": "https://www.operator.fitness/thrusters",
+      "image": null,
+      "requiresAny": [
+        [
+          "sandbag"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight starts and finishes at the chest, the thighs reach at least parallel, and the arms lock out overhead.",
+      "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "around-the-world",
+      "name": "Around The World",
+      "slug": "around-the-world",
+      "url": "https://www.operator.fitness/around-the-world",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-direction",
+        "source": "page"
+      },
+      "standard": "Hand the weight from hand to hand around the waist. Do not throw it. Match the reps in each direction.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bent-over-rows-single-arm",
+      "name": "Bent-Over Rows (Single-Arm)",
+      "slug": "bent-over-rows-single-arm",
+      "url": "https://www.operator.fitness/bent-over-rows-single-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "Hinge to about 45 degrees, start with the arm straight, and pull the hand to the side of the chest.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "bent-over-rows-double-arm",
+      "name": "Bent-Over Rows (Double-Arm)",
+      "slug": "bent-over-rows-double-arm",
+      "url": "https://www.operator.fitness/bent-over-rows-double-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hinge to about 45 degrees, start with both arms straight, and pull both hands to the sides of the chest.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "curl",
+      "name": "Curl",
+      "slug": "curl",
+      "url": "https://www.operator.fitness/curl",
+      "image": "images/curl.jpg",
+      "requiresAny": [
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight reaches the shoulders, the arms finish straight at the bottom, and you do not swing it with the hips.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "gorilla-rows",
+      "name": "Gorilla Rows",
+      "slug": "gorilla-rows",
+      "url": "https://www.operator.fitness/gorilla-rows",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 14,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "One weight at a time starts and stops on the ground, and the hand reaches the ribs or plate carrier.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "slug": "halo",
+      "url": "https://www.operator.fitness/halo",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-direction",
+        "source": "page"
+      },
+      "standard": "Stay standing upright. The weight circles behind the head, not pressed over it. Match both directions.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "kettlebell-bottom-up-press",
+      "name": "Bottom-Up Kettlebell Press",
+      "slug": "kettlebell-bottom-up-press",
+      "url": "https://www.operator.fitness/kettlebell-bottom-up-press",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 4,
+        "casual": 3,
+        "femCasual": 2,
+        "unit": "each-side",
+        "source": "filled"
+      },
+      "standard": "The bottom of the kettlebell stays skyward for the whole rep. The hand starts at the shoulder and the arm locks out overhead.",
+      "note": "Kettlebell only. Do not press an ammo can, a dumbbell bottom-up, or a box over the face. The exercise page lists an ammo can; this app does not, because a single ammo can must not be pressed over the face.",
+      "overhead": true
+    },
+    {
+      "id": "kettlebell-sumo-deadlift-high-pull",
+      "name": "Kettlebell Sumo Deadlift High Pull",
+      "slug": "kettlebell-sumo-deadlift-high-pull",
+      "url": "https://www.operator.fitness/kettlebell-sumo-deadlift-high-pull",
+      "image": "images/kettlebell-sumo-deadlift-high-pull.jpg",
+      "requiresAny": [
+        [
+          "kettlebell"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The kettlebell starts on the ground, reaches chin height, the elbows finish higher than the hands, and you stand tall.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "kettlebell-swings-american",
+      "name": "American Kettlebell Swings (to overhead)",
+      "slug": "kettlebell-swings-american",
+      "url": "https://www.operator.fitness/kettlebell-swings-american",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "filled"
+      },
+      "standard": "The kettlebell is swung fully overhead. The exercise page left the rep line blank; this chunk is the at-home pass.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "kettlebell-swings-russian",
+      "name": "Russian Kettlebell Swings (to head level)",
+      "slug": "kettlebell-swings-russian",
+      "url": "https://www.operator.fitness/kettlebell-swings-russian",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 12,
+        "casual": 10,
+        "femCasual": 8,
+        "unit": "reps",
+        "source": "filled"
+      },
+      "standard": "The kettlebell reaches at least eye level. The exercise page left the rep line blank; this chunk is the at-home pass.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "kettlebell-windmill",
+      "name": "Kettlebell Windmill",
+      "slug": "kettlebell-windmill",
+      "url": "https://www.operator.fitness/kettlebell-windmill",
+      "image": "images/kettlebell-windmill.jpg",
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "core",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "The weight stays locked out overhead, the free hand touches the ground, and you stand all the way up. Do both sides.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "over-head-press-1-arm",
+      "name": "Over Head Press (1 arm)",
+      "slug": "over-head-press-1-arm",
+      "url": "https://www.operator.fitness/over-head-press-1-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-side",
+        "source": "filled"
+      },
+      "standard": "The weight starts and finishes at shoulder height, and the pressing arm locks out overhead. The exercise page left the rep line blank.",
+      "note": "Use a kettlebell, dumbbell, or a sandbag you can control. Do not put an ammo can or a handle-less box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "romanian-dead-lift-2-handed-kettlebell",
+      "name": "Romanian Dead Lift (2 Handed Kettlebell)",
+      "slug": "romanian-dead-lift-2-handed-kettlebell",
+      "url": "https://www.operator.fitness/romanian-dead-lift-2-handed-kettlebell",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "filled"
+      },
+      "standard": "The weight starts and finishes on the ground, and you stand fully upright. The exercise page left the rep line blank.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "snatch-alternating-single-arm",
+      "name": "Alternating Single Arm Snatch",
+      "slug": "snatch-alternating-single-arm",
+      "url": "https://www.operator.fitness/snatch-alternating-single-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight starts and stops on the ground, switches hands each rep, and finishes locked out overhead.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "snatch-single-arm",
+      "name": "Single Arm Snatch",
+      "slug": "snatch-single-arm",
+      "url": "https://www.operator.fitness/snatch-single-arm",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight finishes locked out overhead, with the kettlebell rotated onto the back of the wrist. Switch sides each set.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "turkish-get-up",
+      "name": "Turkish Get-Up",
+      "slug": "turkish-get-up",
+      "url": "https://www.operator.fitness/turkish-get-up",
+      "image": "images/turkish-get-up.jpg",
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 1,
+        "casual": 1,
+        "femCasual": 1,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "Start on your back. The weight is locked out overhead before you stand, and that arm stays locked until you are back down.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "shoulder-press-with-dumbbells-standing",
+      "name": "Dumbbell Shoulder Press (standing)",
+      "slug": "shoulder-press-with-dumbbells-standing",
+      "url": "https://www.operator.fitness/shoulder-press-with-dumbbells-standing",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hands start at ear level and both arms lock out overhead.",
+      "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "arnold-press",
+      "name": "Arnold Press",
+      "slug": "arnold-press",
+      "url": "https://www.operator.fitness/arnold-press",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "filled"
+      },
+      "standard": "Dumbbells start at the shoulders with the palms facing you, rotate on the way up, and finish locked out overhead with the palms facing forward.",
+      "note": "Use dumbbells. Do not use an ammo can or a box overhead. The live page's technique line was copied from the suitcase deadlift; this standard follows the Arnold Press description on that page.",
+      "overhead": true
+    },
+    {
+      "id": "devil-press",
+      "name": "Devil's Press",
+      "slug": "devil-press",
+      "url": "https://www.operator.fitness/devil-press",
+      "image": "images/devil-press.jpg",
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "ballistic",
+      "scale": {
+        "hardcore": 4,
+        "casual": 3,
+        "femCasual": 2,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Chest or plate carrier touches the ground, then both dumbbells swing from the floor to a locked-out overhead finish with no pause at the shoulder.",
+      "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "floor-press",
+      "name": "Floor Press",
+      "slug": "floor-press",
+      "url": "https://www.operator.fitness/floor-press",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Back stays on the ground, both upper arms touch the ground at the bottom, and both arms lock out at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "ground-to-overhead-with-double-dumbbell",
+      "name": "Ground to Overhead with double dumbbell",
+      "slug": "ground-to-overhead-with-double-dumbbell",
+      "url": "https://www.operator.fitness/ground-to-overhead-with-double-dumbbell",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "conditioning",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Both dumbbells start and finish on the ground and lock out overhead.",
+      "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "lunge-curls",
+      "name": "Lunge with Curls",
+      "slug": "lunge-curls",
+      "url": "https://www.operator.fitness/lunge-curls",
+      "image": "images/lunge-curls.jpg",
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The front thigh reaches parallel, and the weights curl all the way up. Alternate legs.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "lunges-overhead-walking-lunges",
+      "name": "Overhead Walking Lunges",
+      "slug": "lunges-overhead-walking-lunges",
+      "url": "https://www.operator.fitness/lunges-overhead-walking-lunges",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight stays locked out overhead, and the back knee touches the ground on every step.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "lunges-reverse",
+      "name": "Lunges (Reverse)",
+      "slug": "lunges-reverse",
+      "url": "https://www.operator.fitness/lunges-reverse",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 3,
+        "casual": 2,
+        "femCasual": 1,
+        "unit": "each-leg",
+        "source": "page"
+      },
+      "standard": "Alternate reverse lunges. The front thigh reaches parallel, and you stand all the way up between reps.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "lunges-single-arm-over-head-reverse-lunge",
+      "name": "Reverse Lunges \u2014 single arm overhead",
+      "slug": "lunges-single-arm-over-head-reverse-lunge",
+      "url": "https://www.operator.fitness/lunges-single-arm-over-head-reverse-lunge",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "The pressing arm stays locked out overhead, and the front thigh reaches parallel.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "renegade-rows",
+      "name": "Renegade Rows",
+      "slug": "renegade-rows",
+      "url": "https://www.operator.fitness/renegade-rows",
+      "image": "images/renegade-rows.jpg",
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 6,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Stay in a high plank. One row each side is 1 rep. Each dumbbell reaches the hip, then returns to the ground.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "romanian-dead-lift-dumbbells",
+      "name": "Romanian Dead Lift (Dumbbells)",
+      "slug": "romanian-dead-lift-dumbbells",
+      "url": "https://www.operator.fitness/romanian-dead-lift-dumbbells",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ],
+        [
+          "kettlebell"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hips and shoulders rise and fall together. Do not bend sideways toward the weight.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "sit-ups-overhead-weighted",
+      "name": "Sit-Ups Overhead Weighted",
+      "slug": "sit-ups-overhead-weighted",
+      "url": "https://www.operator.fitness/sit-ups-overhead-weighted",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "core",
+      "movement": "core",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight stays in locked-out arms overhead for the whole rep, from the ground to the top of the sit-up.",
+      "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
+      "overhead": true
+    },
+    {
+      "id": "squat-with-hammer-curls",
+      "name": "Squats with Hammer Curls",
+      "slug": "squat-with-hammer-curls",
+      "url": "https://www.operator.fitness/squat-with-hammer-curls",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Thighs reach parallel at the bottom, and the weights curl tight to the shoulders at the top.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "suitcase-deadlift-1",
+      "name": "Suitcase Deadlift",
+      "slug": "suitcase-deadlift-1",
+      "url": "https://www.operator.fitness/suitcase-deadlift-1",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ],
+        [
+          "sandbag"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Hips and shoulders rise and fall together. Do not lean toward the weight. Finish the set on one side, then switch.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "tricept-kickback",
+      "name": "Tricep Kickbacks",
+      "slug": "tricept-kickback",
+      "url": "https://www.operator.fitness/tricept-kickback",
+      "image": null,
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 5,
+        "casual": 4,
+        "femCasual": 3,
+        "unit": "each-side",
+        "source": "page"
+      },
+      "standard": "Support the free hand. The working arm starts bent and finishes straight back. Do not swing the weight.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "upright-row",
+      "name": "Upright Row",
+      "slug": "upright-row",
+      "url": "https://www.operator.fitness/upright-row",
+      "image": "images/upright-row.jpg",
+      "requiresAny": [
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "upper",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 8,
+        "casual": 6,
+        "femCasual": 4,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "The weight reaches chin height, the elbows finish higher than the hands, and the arms are straight at the bottom.",
+      "note": "",
+      "overhead": false
+    },
+    {
+      "id": "squats-goblet",
+      "name": "Goblet Squats",
+      "slug": "squats-goblet",
+      "url": "https://www.operator.fitness/squats-goblet",
+      "image": null,
+      "requiresAny": [
+        [
+          "kettlebell"
+        ],
+        [
+          "dumbbells"
+        ]
+      ],
+      "group": "lower",
+      "movement": "strength",
+      "scale": {
+        "hardcore": 10,
+        "casual": 8,
+        "femCasual": 6,
+        "unit": "reps",
+        "source": "page"
+      },
+      "standard": "Start and finish standing tall. At the bottom, the thighs are parallel to the floor. Hold one kettlebell or dumbbell at the chest.",
+      "note": "",
+      "overhead": false
+    }
+  ]
+}

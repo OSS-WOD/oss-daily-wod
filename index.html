@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10120e">
+  <meta name="description" content="OSS Daily At-Home WOD. Dry fire only. The same workout for everyone with the same date, equipment, and session length.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OSS WOD">
+  <title>OSS Daily At-Home WOD</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="today">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <ellipse cx="24" cy="13" rx="16" ry="7" fill="#3e4624"/>
+        <circle cx="35" cy="11" r="2.4" fill="#d9c7a2"/>
+        <circle cx="24" cy="27" r="13" fill="#d9c7a2"/>
+        <ellipse cx="18.5" cy="26" rx="3.1" ry="3.6" fill="#14160f"/>
+        <ellipse cx="29.5" cy="26" rx="3.1" ry="3.6" fill="#14160f"/>
+        <path d="M24 29.2 L26.2 33.4 H21.8 Z" fill="#14160f"/>
+        <rect x="19" y="35" width="2" height="3" fill="#14160f"/>
+        <rect x="23" y="35" width="2" height="3" fill="#14160f"/>
+        <rect x="27" y="35" width="2" height="3" fill="#14160f"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Operator Syndicate Series</p>
+        <h1>Daily At-Home WOD</h1>
+      </div>
+      <button type="button" id="sound-btn" class="icon-btn" aria-pressed="false">Sound on</button>
+    </div>
+    <p class="banner">Dry fire only. No live ammunition in the training room.</p>
+    <p id="iframe-note" class="banner alt" hidden>
+      Audio and the screen wake lock are more reliable when this page is opened on its own, not inside an embedded frame.
+      <a id="open-app" href="./" target="_blank" rel="noopener">Open the app</a>
+    </p>
+  </header>
+
+  <p id="boot-error" class="banner warn" hidden></p>
+  <noscript><p class="banner warn">This app needs JavaScript. It still runs entirely on your phone after the page loads. No account, no tracking.</p></noscript>
+
+  <main>
+    <section id="screen-today" class="screen">
+      <form id="setup">
+        <label class="field">
+          <span>Date</span>
+          <input id="wod-date" type="date" required>
+        </label>
+        <p class="hint">Everyone with this date, this equipment, and this length gets the same WOD. The day is your phone's local date.</p>
+
+        <fieldset>
+          <legend>Equipment</legend>
+          <div class="gear" id="gear">
+            <label class="check"><input type="checkbox" value="kettlebell"> Kettlebell</label>
+            <label class="check"><input type="checkbox" value="sandbag"> Sandbag</label>
+            <label class="check"><input type="checkbox" value="dumbbells"> Dumbbells</label>
+            <label class="check"><input type="checkbox" value="pullup"> Pull-up bar</label>
+            <label class="check"><input type="checkbox" value="box"> Box / bench</label>
+          </div>
+          <p class="hint">Bodyweight is always available. Your picks stay on this phone.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Session length</legend>
+          <div class="segments" id="lengths">
+            <button type="button" data-length="30">30</button>
+            <button type="button" data-length="45">45</button>
+            <button type="button" data-length="60">60</button>
+            <button type="button" data-length="90">90</button>
+            <button type="button" data-length="120">120</button>
+          </div>
+          <p class="hint">Minutes. At 2:40 work and 2:20 rest, 120 minutes is 24 rounds.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Work and rest</legend>
+          <div class="split">
+            <div class="stepper">
+              <span>Work</span>
+              <button type="button" id="work-minus" aria-label="Shorten work">−</button>
+              <output id="work-readout">2:40</output>
+              <button type="button" id="work-plus" aria-label="Lengthen work">+</button>
+            </div>
+            <div class="stepper">
+              <span>Rest</span>
+              <button type="button" id="rest-minus" aria-label="Shorten rest">−</button>
+              <output id="rest-readout">2:20</output>
+              <button type="button" id="rest-plus" aria-label="Lengthen rest">+</button>
+            </div>
+          </div>
+          <p class="hint">Each side stays between 2:00 and 3:00. Changing the split changes how many rounds fit. It does not reshuffle the rounds you already had.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your line</legend>
+          <div class="segments wrap" id="division" role="radiogroup" aria-label="Your scaling line">
+            <button type="button" data-division="hardcore">Hardcore</button>
+            <button type="button" data-division="casual">Casual</button>
+            <button type="button" data-division="fem-casual">Fem Casual</button>
+            <button type="button" data-division="hardcore-female">Hardcore Female</button>
+          </div>
+          <p class="hint" id="division-hint">Hardcore Females use the Casual line.</p>
+        </fieldset>
+      </form>
+
+      <section class="panel" aria-labelledby="wod-heading">
+        <h2 id="wod-heading">Today's WOD</h2>
+        <p id="summary" class="summary"></p>
+        <ol id="round-list" class="rounds"></ol>
+        <p class="hint">Tap a round for the standard, the clip art, and the exercise page. AMRAP the listed reps for the whole work window. One pass is one set. Hardcore Females use the Casual line.</p>
+        <p class="hint">Targets come from the free printable pack. <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">Print free targets</a>.</p>
+        <button type="button" id="share-today" class="ghost">Share today's WOD</button>
+      </section>
+      <div class="dock">
+        <button type="button" id="start-btn" class="primary">Safety check</button>
+      </div>
+    </section>
+
+    <section id="screen-safety" class="screen" hidden>
+      <h2>Dry-fire safety check</h2>
+      <p class="lede">Tick every line. The timer stays locked until you do. This session is dry fire. It is never live fire.</p>
+      <form id="safety-form">
+        <label class="check block"><input type="checkbox" name="safe"> No live ammunition is in this room. I checked my person, pockets, bags, and the floor.</label>
+        <label class="check block"><input type="checkbox" name="safe"> The firearm is unloaded. I visually and physically checked the chamber and the magazine well.</label>
+        <label class="check block"><input type="checkbox" name="safe"> Every magazine I will touch is empty, or holds dummy rounds only. There are no live rounds in them.</label>
+        <label class="check block"><input type="checkbox" name="safe"> I am pointed at a safe backstop. No person, pet, or anything I cannot afford to lose is downrange.</label>
+        <label class="check block"><input type="checkbox" name="safe"> My finger stays off the trigger until the sights are on target. I will dry-press only. I will not fire a live round.</label>
+        <label class="check block"><input type="checkbox" name="safe"> This is dry-fire practice, not a live-fire session. If I am not sure the gun is clear, I will not start.</label>
+      </form>
+      <p class="hint">OSS match days are live fire on a range, after a safety brief. This app is the at-home dry-fire version only. <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">Print the free targets</a> before you start if you have not already.</p>
+      <div class="dock">
+        <button type="button" id="safety-back" class="ghost">Back</button>
+        <button type="button" id="safety-start" class="primary" disabled>Start timer</button>
+      </div>
+    </section>
+
+    <section id="screen-timer" class="screen" hidden>
+      <div class="timer-top">
+        <p id="phase-label" class="phase">Ready</p>
+        <p id="clock" class="clock" aria-live="assertive">0:03</p>
+        <p id="round-label" class="round-label">Round 1 of 1</p>
+      </div>
+      <div id="timer-body"></div>
+      <div class="dock three">
+        <button type="button" id="pause-btn" class="ghost">Pause</button>
+        <button type="button" id="skip-btn" class="ghost">Skip</button>
+        <button type="button" id="end-btn" class="ghost">End</button>
+      </div>
+    </section>
+
+    <section id="screen-done" class="screen" hidden>
+      <p class="eyebrow">OSS</p>
+      <h2>Session complete</h2>
+      <div id="done-body"></div>
+      <div class="dock">
+        <button type="button" id="share-done" class="ghost">Share</button>
+        <button type="button" id="again-btn" class="primary">Back to today</button>
+      </div>
+    </section>
+
+    <section id="screen-card" class="screen" hidden>
+      <div id="card-body"></div>
+      <div class="dock">
+        <button type="button" id="card-back" class="primary">Back to the WOD</button>
+      </div>
+    </section>
+  </main>
+
+  <p id="toast" class="toast" hidden role="status"></p>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
