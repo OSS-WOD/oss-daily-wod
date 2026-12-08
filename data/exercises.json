@@ -640,7 +640,7 @@
       "name": "Squat",
       "slug": "squat",
       "url": "https://www.operator.fitness/squat",
-      "image": null,
+      "image": "images/squat.jpg",
       "requiresAny": [
         [
           "bodyweight"
