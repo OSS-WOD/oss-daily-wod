@@ -1,4 +1,7 @@
-const CACHE = "oss-daily-wod-v3";
+const CACHE = "oss-daily-wod-v4";
+// App shell files that decide which version runs. These are fetched network-first
+// so a new push shows up on the next open without a hard refresh.
+const FRESH_EXT = [".html", ".js", ".css", ".json", ".webmanifest"];
 const SHELL = [
   "./",
   "./index.html",
@@ -32,38 +35,48 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function wantsFresh(request, url) {
+  if (request.mode === "navigate") return true;
+  if (url.pathname.endsWith("/")) return true;
+  return FRESH_EXT.some((ext) => url.pathname.endsWith(ext));
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    // Bypass the browser HTTP cache (GitHub Pages sends max-age=600).
+    const response = await fetch(request, { cache: "no-cache" });
+    if (response && response.status === 200) {
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    if (request.mode === "navigate") {
+      const fallback = await cache.match("./index.html");
+      if (fallback) return fallback;
+    }
+    return Response.error();
+  }
+}
+
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(request);
+  const fetched = fetch(request)
+    .then((response) => {
+      if (response && response.status === 200) cache.put(request, response.clone());
+      return response;
+    })
+    .catch(() => cached);
+  return cached || fetched;
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
-  const networkFirst = request.mode === "navigate" || url.pathname.endsWith(".html");
-  if (networkFirst) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html"))),
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetched = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetched;
-    }),
-  );
+  event.respondWith(wantsFresh(request, url) ? networkFirst(request) : staleWhileRevalidate(request));
 });

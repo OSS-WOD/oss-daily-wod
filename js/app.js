@@ -8,6 +8,7 @@ import {
   scaleKeyForDivision,
   scalePhrase,
   shareText,
+  wodLabel,
   snapSessionMinutes,
   DEFAULT_WEAPON,
   WEAPON_LABEL,
@@ -42,6 +43,12 @@ const state = {
   settings: loadSettings(),
   wod: null,
   cardIndex: 0,
+  // Day choice and shuffle are not saved; every open starts on Today, standard WOD.
+  dayOffset: 0,
+  anchorToday: "",
+  shuffleSuffix: "",
+  rolloverPending: false,
+  updateReloadPending: false,
 };
 
 const session = {
@@ -111,6 +118,17 @@ function show(name) {
   document.querySelector("main").scrollTop = 0;
   if (name === "timer") lockScreen();
   else releaseScreen();
+  if (name === "today" && state.updateReloadPending) {
+    state.updateReloadPending = false;
+    window.location.reload();
+    return;
+  }
+  // Apply a midnight rollover that happened during a workout once the WOD list is back.
+  if (name === "today" && state.rolloverPending) {
+    state.rolloverPending = false;
+    refreshTodayAnchor();
+    rebuild();
+  }
 }
 
 function toast(message) {
@@ -123,8 +141,52 @@ function toast(message) {
   }, 2200);
 }
 
+function shiftISO(iso, days) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(y, m - 1, d + days, 12);
+  const z = (n) => String(n).padStart(2, "0");
+  return `${dt.getFullYear()}-${z(dt.getMonth() + 1)}-${z(dt.getDate())}`;
+}
+
 function currentDate() {
-  return $("wod-date").value || todayISO();
+  if (!state.anchorToday) state.anchorToday = todayISO();
+  return shiftISO(state.anchorToday, state.dayOffset);
+}
+
+// If the phone's local date changed (for example the app sat open past midnight),
+// move the anchor so Today means the new day. Returns true if it changed.
+function refreshTodayAnchor() {
+  const now = todayISO();
+  if (state.anchorToday === now) return false;
+  state.anchorToday = now;
+  return true;
+}
+
+function workoutInProgress() {
+  const screen = document.body.dataset.screen;
+  return screen === "timer" || screen === "safety";
+}
+
+function onRefocus() {
+  const changed = refreshTodayAnchor();
+  if (changed || state.rolloverPending) {
+    if (workoutInProgress()) {
+      state.rolloverPending = true;
+      return;
+    }
+    state.rolloverPending = false;
+    rebuild();
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistration().then((reg) => reg && reg.update()).catch(() => {});
+  }
+}
+
+function newShuffleSuffix() {
+  const buf = new Uint32Array(2);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else { buf[0] = Math.floor(Math.random() * 2 ** 32); buf[1] = Date.now() >>> 0; }
+  return `${buf[0].toString(36)}${buf[1].toString(36)}`;
 }
 
 function rebuild() {
@@ -132,6 +194,7 @@ function rebuild() {
     exercises: state.exercises,
     drills: state.drills,
     date: currentDate(),
+    shuffleSuffix: state.shuffleSuffix,
     equipment: state.settings.equipment,
     sessionMinutes: state.settings.sessionMinutes,
     difficulty: state.settings.difficulty,
@@ -139,12 +202,21 @@ function rebuild() {
     carbineDrills: state.carbineDrills,
   });
   paintSetup();
+  paintDayBar();
   paintOverview();
+}
+
+function paintDayBar() {
+  for (const button of document.querySelectorAll("#day button[data-day]")) {
+    const on = !state.shuffleSuffix && Number(button.dataset.day) === state.dayOffset;
+    button.setAttribute("aria-pressed", String(on));
+  }
+  $("shuffle-btn").classList.toggle("is-on", Boolean(state.shuffleSuffix));
 }
 
 function paintSetup() {
   const { settings } = state;
-  for (const input of document.querySelectorAll("#gear input")) {
+  for (const input of document.querySelectorAll("#gear input:not([value='bodyweight'])")) {
     input.checked = settings.equipment.includes(input.value);
     input.closest("label").classList.toggle("is-on", input.checked);
   }
@@ -181,8 +253,7 @@ function weaponSummary(weapon) {
 }
 
 function gearNames() {
-  if (!state.settings.equipment.length) return "bodyweight only";
-  return `${state.settings.equipment.map((id) => GEAR_LABEL[id]).join(", ")}, plus bodyweight`;
+  return [...state.settings.equipment.map((id) => GEAR_LABEL[id]), "Bodyweight"].join(", ");
 }
 
 function weaponTag(drill) {
@@ -198,7 +269,7 @@ function paintOverview() {
   const total = clock(wod.totalSec);
   const planned = `${wod.sessionMinutes}:00`;
   const fit = wod.totalSec === wod.sessionMinutes * 60 ? total : `${total} of ${planned}`;
-  $("summary").textContent = `${wod.date} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
+  $("summary").textContent = `${wodLabel(wod)} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
   $("round-list").innerHTML = wod.rounds.map((round, index) => {
     const dry = round.dry
       ? `<span class="tag">Dry fire · ${esc(weaponTag(round.drill))} · ${esc(round.drill.targetName)}</span>`
@@ -501,7 +572,7 @@ function paintDone() {
   }).join("");
   $("done-body").innerHTML = `
     <p class="stat">${session.completed} / ${wod.roundCount}</p>
-    <p>Rounds finished · about ${minutes} min on the clock · ${esc(wod.date)}</p>
+    <p>Rounds finished · about ${minutes} min on the clock · ${esc(wodLabel(wod))}</p>
     <p>${esc(gearNames())}. ${esc(clock(wod.workSec))} work / ${esc(clock(wod.restSec))} rest.</p>
     <ul>${lines || "<li>Ended before the first work window finished.</li>"}</ul>
     <p class="hint">Dry fire only. Hardcore Females use the Casual line.</p>
@@ -546,9 +617,25 @@ async function releaseScreen() {
 }
 
 function bind() {
-  $("wod-date").addEventListener("change", rebuild);
+  $("day").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-day]");
+    if (!button) return;
+    refreshTodayAnchor();
+    state.dayOffset = Number(button.dataset.day);
+    state.shuffleSuffix = "";
+    rebuild();
+  });
+  $("shuffle-btn").addEventListener("click", () => {
+    refreshTodayAnchor();
+    state.shuffleSuffix = newShuffleSuffix();
+    rebuild();
+  });
+  document.querySelector("#gear .locked").addEventListener("click", (event) => {
+    // Bodyweight is always included; tapping it does nothing.
+    event.preventDefault();
+  });
   $("gear").addEventListener("change", () => {
-    state.settings.equipment = [...document.querySelectorAll("#gear input:checked")].map((input) => input.value);
+    state.settings.equipment = [...document.querySelectorAll("#gear input:checked:not([value='bodyweight'])")].map((input) => input.value);
     saveSettings();
     rebuild();
   });
@@ -612,11 +699,16 @@ function bind() {
   });
   document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && document.body.dataset.screen === "timer") {
-      lockScreen();
-      catchUp();
+    if (document.visibilityState === "visible") {
+      if (document.body.dataset.screen === "timer") {
+        lockScreen();
+        catchUp();
+      }
+      onRefocus();
     }
   });
+  window.addEventListener("focus", onRefocus);
+  window.addEventListener("pageshow", onRefocus);
 }
 
 async function boot() {
@@ -646,7 +738,9 @@ async function boot() {
   delete state.settings.restSec;
   saveSettings();
   state.packUrl = drillDoc.packUrl || PACK_URL;
-  $("wod-date").value = todayISO();
+  state.anchorToday = todayISO();
+  state.dayOffset = 0;
+  state.shuffleSuffix = "";
   if (window.top !== window.self) {
     $("iframe-note").hidden = false;
     $("open-app").href = window.location.href;
@@ -655,7 +749,22 @@ async function boot() {
   rebuild();
   show("today");
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    // Always revalidate sw.js itself so a new service worker is noticed right away.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // A newer service worker took over. Reload once so the new files run.
+      // Skip the very first install, when there was no controller before.
+      if (!hadController || reloading) return;
+      reloading = true;
+      if (workoutInProgress()) {
+        // Do not interrupt a running workout; reload when the WOD list comes back.
+        state.updateReloadPending = true;
+        return;
+      }
+      window.location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
   }
 }
 

@@ -12,6 +12,9 @@ import {
   seedKey,
   snapSessionMinutes,
   WEAPONS,
+  shareText,
+  formatDayLabel,
+  wodLabel,
 } from "../js/generator.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -267,6 +270,34 @@ const noneDay = generateWod({ ...base, weapon: "none", carbineDrills });
 assert.equal(pistolDay.rounds.filter((r) => r.dry).length > 0, true);
 assert.equal(noneDay.rounds.some((r) => r.dry), false);
 assert.equal(noneDay.roundCount, pistolDay.roundCount);
+
+
+// Day label and shuffle.
+assert.equal(formatDayLabel("2026-12-08"), "Tue Dec 8");
+assert.equal(formatDayLabel("2026-12-07"), "Mon Dec 7");
+assert.equal(formatDayLabel("2026-12-09"), "Wed Dec 9");
+assert.equal(formatDayLabel("2027-01-01"), "Fri Jan 1");
+const standard = generateWod({ ...base, carbineDrills });
+const shuffledA = generateWod({ ...base, carbineDrills, shuffleSuffix: "abc123" });
+const shuffledA2 = generateWod({ ...base, carbineDrills, shuffleSuffix: "abc123" });
+const shuffledB = generateWod({ ...base, carbineDrills, shuffleSuffix: "zzz999" });
+assert.equal(standard.seedKey, "2026-12-08|kettlebell+sandbag|60");
+assert.equal(shuffledA.seedKey, "2026-12-08|kettlebell+sandbag|60|shuffle:abc123");
+assert.notDeepEqual(shuffledA.rounds, standard.rounds);
+assert.notDeepEqual(shuffledA.rounds, shuffledB.rounds);
+assert.deepEqual(shuffledA.rounds, shuffledA2.rounds);
+assert.equal(shuffledA.roundCount, standard.roundCount);
+assert.equal(shuffledA.date, standard.date);
+assertWod(shuffledA, ["kettlebell", "sandbag"]);
+assert.equal(wodLabel(standard), "Tue Dec 8");
+assert.equal(wodLabel(shuffledA), "Shuffled WOD · Tue Dec 8");
+const labels = { kettlebell: "Kettlebell", sandbag: "Sandbag" };
+const shareStd = shareText(standard, labels).split("\n");
+const shareShuf = shareText(shuffledA, labels).split("\n");
+assert.equal(shareStd[0], "OSS Daily At-Home WOD — Tue Dec 8");
+assert.equal(shareShuf[0], "OSS Daily At-Home WOD — Shuffled WOD · Tue Dec 8");
+assert.equal(shareStd[1], "60 min · Kettlebell, Sandbag, Bodyweight · weapon: Pistol · 3:00 work / 3:00 rest · 10 rounds");
+assert.equal(shareStd.length, shareShuf.length);
 
 console.log(`library ${exercises.length} exercises, ${exercises.filter((e) => e.image).length} with clip art`);
 console.log(`checked ${generated} workouts`);

@@ -400,3 +400,40 @@ input[type="date"] {
   * { scroll-behavior: auto !important; }
 }
 .check[hidden] { display: none; }
+
+.day-bar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin: 4px 0 12px;
+}
+.day-bar .segments { flex: 1; }
+.day-bar button { min-height: 48px; }
+.shuffle-btn {
+  flex: 0 0 auto;
+  min-width: 6rem;
+  border-style: dashed;
+  border-color: var(--tan-dim);
+}
+.shuffle-btn.is-on {
+  background: var(--olive-deep);
+  border-style: solid;
+  border-color: var(--olive);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.check.locked {
+  cursor: default;
+  color: var(--tan-dim);
+  border-style: dashed;
+  filter: saturate(0.6) brightness(0.85);
+}
+.check.locked input { pointer-events: none; opacity: 0.75; }
+.check.locked .lock {
+  width: 1rem;
+  height: 1rem;
+  margin-left: auto;
+  fill: var(--tan-dim);
+  flex: 0 0 auto;
+}

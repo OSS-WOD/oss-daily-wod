@@ -114,7 +114,7 @@ export function normalizeWeapon(weapon) {
   return weapon;
 }
 
-export function seedKey(date, equipment, sessionMinutes, weapon = DEFAULT_WEAPON) {
+export function seedKey(date, equipment, sessionMinutes, weapon = DEFAULT_WEAPON, shuffle = "") {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(`Date must be YYYY-MM-DD, got ${date}`);
   }
@@ -122,9 +122,11 @@ export function seedKey(date, equipment, sessionMinutes, weapon = DEFAULT_WEAPON
   const gearKey = gear.length ? gear.join("+") : "bodyweight";
   const weaponKey = normalizeWeapon(weapon);
   // Pistol is the original default, so its key is unchanged from earlier versions.
-  return weaponKey === "pistol"
+  const base = weaponKey === "pistol"
     ? `${date}|${gearKey}|${sessionMinutes}`
     : `${date}|${gearKey}|${sessionMinutes}|${weaponKey}`;
+  // A shuffle suffix makes a fresh random WOD with the same date, gear, and weapon.
+  return shuffle ? `${base}|shuffle:${shuffle}` : base;
 }
 
 export function roundCount(sessionMinutes) {
@@ -301,6 +303,7 @@ export function generateWod({
   difficulty = DEFAULT_DIFFICULTY,
   weapon = DEFAULT_WEAPON,
   carbineDrills = null,
+  shuffleSuffix = "",
 }) {
   if (!Array.isArray(exercises) || exercises.length === 0) {
     throw new Error("Exercise library is empty");
@@ -310,7 +313,8 @@ export function generateWod({
   }
   const gear = normalizeEquipment(equipment);
   const weaponKey = normalizeWeapon(weapon);
-  const key = seedKey(date, gear, sessionMinutes, weaponKey);
+  const shuffleKey = shuffleSuffix ? String(shuffleSuffix) : "";
+  const key = seedKey(date, gear, sessionMinutes, weaponKey, shuffleKey);
   const planned = roundCount(sessionMinutes);
   const level = difficultyLevel(difficulty);
   const workSec = level.workSec;
@@ -404,6 +408,7 @@ export function generateWod({
     equipment: gear,
     sessionMinutes,
     weapon: weaponKey,
+    shuffle: shuffleKey,
     difficulty: level.level,
     difficultyName: level.name,
     workSec,
@@ -421,13 +426,27 @@ export function clock(totalSeconds) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2026-12-08" -> "Tue Dec 8" (the date is read as a local calendar date).
+export function formatDayLabel(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  const dt = new Date(y, m - 1, d, 12);
+  return `${DAY_NAMES[dt.getDay()]} ${MONTH_NAMES[m - 1]} ${d}`;
+}
+
+// "Tue Dec 8", or "Shuffled WOD · Tue Dec 8" for a shuffled workout.
+export function wodLabel(wod) {
+  const day = formatDayLabel(wod.date);
+  return wod.shuffle ? `Shuffled WOD · ${day}` : day;
+}
+
 export function shareText(wod, equipmentLabels) {
-  const gear = wod.equipment.length
-    ? wod.equipment.map((id) => equipmentLabels[id] || id).join(", ")
-    : "bodyweight";
+  const gear = [...wod.equipment.map((id) => equipmentLabels[id] || id), "Bodyweight"].join(", ");
   const weaponText = wod.weapon === "none" ? "no weapon (no dry fire)" : `weapon: ${WEAPON_LABEL[wod.weapon] || "Pistol"}`;
   const lines = [
-    `OSS Daily At-Home WOD — ${wod.date}`,
+    `OSS Daily At-Home WOD — ${wodLabel(wod)}`,
     `${wod.sessionMinutes} min · ${gear} · ${weaponText} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds`,
     "Hardcore Females use the Casual line. Dry fire only. No live ammunition.",
   ];

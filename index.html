@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10120e">
-  <meta name="description" content="OSS Daily At-Home WOD. Dry fire only. The same workout for everyone with the same date, equipment, and session length.">
+  <meta name="description" content="OSS Daily At-Home WOD. Dry fire only. The same workout for everyone with the same date, equipment, weapon, and session length.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="OSS WOD">
@@ -39,12 +39,6 @@
   <main>
     <section id="screen-today" class="screen">
       <form id="setup">
-        <label class="field">
-          <span>Date</span>
-          <input id="wod-date" type="date" required>
-        </label>
-        <p class="hint">Everyone with this date, this equipment, this weapon, and this length gets the same WOD. The day is your phone's local date.</p>
-
         <fieldset>
           <legend>Equipment</legend>
           <div class="gear" id="gear">
@@ -53,8 +47,12 @@
             <label class="check"><input type="checkbox" value="dumbbells"> Dumbbells</label>
             <label class="check"><input type="checkbox" value="pullup"> Pull-up bar</label>
             <label class="check"><input type="checkbox" value="box"> Box / bench</label>
+            <label class="check locked is-on" title="Bodyweight is always included">
+              <input type="checkbox" value="bodyweight" checked tabindex="-1" aria-disabled="true" aria-label="Bodyweight, always included">
+              Bodyweight
+              <svg class="lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>
+            </label>
           </div>
-          <p class="hint">Bodyweight is always available. Your picks stay on this phone.</p>
         </fieldset>
 
         <fieldset>
@@ -103,6 +101,15 @@
           <p class="hint" id="division-hint">Hardcore Females use the Casual line.</p>
         </fieldset>
       </form>
+
+      <div class="day-bar">
+        <div class="segments" id="day" role="radiogroup" aria-label="Which day">
+          <button type="button" data-day="-1">Yesterday</button>
+          <button type="button" data-day="0">Today</button>
+          <button type="button" data-day="1">Tomorrow</button>
+        </div>
+        <button type="button" id="shuffle-btn" class="shuffle-btn">Shuffle</button>
+      </div>
 
       <section class="panel" aria-labelledby="wod-heading">
         <h2 id="wod-heading">Today's WOD</h2>

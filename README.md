@@ -24,7 +24,9 @@ That run walks 365 days across several equipment sets and session lengths. It ch
 
 ## What you can do
 
-- Pick equipment. Bodyweight is always on. Kettlebell and sandbag start checked. The choice is stored on the phone.
+- Pick equipment. Kettlebell and sandbag start checked. The choice is stored on the phone. The sixth box, Bodyweight, is always checked and locked; bodyweight exercises are always included.
+- Switch between Yesterday, Today, and Tomorrow with the three buttons above the "Today's WOD" heading. Every open starts on Today, using the phone's local date. The day choice is not saved. If the app was left open past midnight, Today moves to the new day the next time the app is opened or brought back to the front.
+- Tap Shuffle for a fresh random WOD with the same equipment, weapon, length, and difficulty. The summary says "Shuffled WOD". Tap a day button to go back to that day's standard WOD. The shuffle is not saved.
 - Set the session length with a slider from 30 to 180 minutes, in 6-minute steps. The default is 60.
 - Set the difficulty with a slider from 1 (Easiest) to 5 (Hardest). The default is 3 (Medium). Every round is a fixed 6-minute rotation, and difficulty sets the split: 1 = 1:00 work / 5:00 rest, 2 = 2:00 / 4:00, 3 = 3:00 / 3:00, 4 = 4:00 / 2:00, 5 = 5:00 / 1:00.
 - Read today's rounds, then open any round for the standard, the clip art, and the exercise page on operator.fitness.
