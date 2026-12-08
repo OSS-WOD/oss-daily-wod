@@ -455,7 +455,29 @@ export function wodLabel(wod) {
   return wod.shuffle ? `Shuffled WOD · ${day}` : day;
 }
 
-export function shareText(wod, equipmentLabels) {
+const SHARE_DIVISION_LABEL = {
+  hardcore: "Hardcore",
+  casual: "Casual",
+  "fem-casual": "Fem Casual",
+  "hardcore-female": "Hardcore Female",
+};
+
+function briefScaleValue(scale, which) {
+  const value = scale[which];
+  switch (scale.unit) {
+    case "reps": return `x${value}`;
+    case "ft": return `${value} ft`;
+    case "yd": return `${value} yd`;
+    case "each-side": return `x${value} per side`;
+    case "each-leg": return `x${value} per leg`;
+    case "each-direction": return `x${value} each direction`;
+    default: return String(value);
+  }
+}
+
+// Rounds list only the selected line's count plus the recommended weight.
+// Hardcore Female uses the Casual count and is labeled "Hardcore Female".
+export function shareText(wod, equipmentLabels, division = "hardcore") {
   const gear = [...wod.equipment.map((id) => equipmentLabels[id] || id), "Bodyweight"].join(", ");
   const weaponText = wod.weapon === "none" ? "no weapon (no dry fire)" : `weapon: ${WEAPON_LABEL[wod.weapon] || "Pistol"}`;
   const lines = [
@@ -464,10 +486,11 @@ export function shareText(wod, equipmentLabels) {
     "Hardcore Females use the Casual line. Dry fire only. No live ammunition.",
   ];
   for (const round of wod.rounds) {
-    const hc = formatScaleValue(round.scale.hardcore, round.scale.unit);
-    const c = formatScaleValue(round.scale.casual, round.scale.unit);
-    const fc = formatScaleValue(round.scale.femCasual, round.scale.unit);
-    let line = `${round.n}. ${round.exercise.name} — Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}`;
+    const key = scaleKeyForDivision(division);
+    const label = SHARE_DIVISION_LABEL[division] || "Hardcore";
+    const wt = round.exercise && round.exercise.weight;
+    const weight = wt && wt[key] ? ` · ${wt.implement}: ${wt[key]}` : "";
+    let line = `${round.n}. ${round.exercise.name} — ${label}: ${briefScaleValue(round.scale, key)}${weight}`;
     if (round.drill) {
       const w = round.drill.weapon === "carbine" ? "carbine" : "pistol";
       line += ` + Dry fire (${w}): ${round.drill.position}, ${round.drill.grip}, ${round.drill.name}, ${round.drill.targetName}, ${round.drill.zone}, ${round.drill.reps}`;

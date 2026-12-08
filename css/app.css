@@ -732,3 +732,7 @@ fieldset, .field { min-width: 0; min-inline-size: 0; }
 /* Done screen bottom row: three equal columns that can shrink; labels may wrap. */
 .done-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .done-secondary .ghost, .done-secondary .feedback-link { min-width: 0; white-space: normal; font-size: clamp(0.78rem, 3.6vw, 0.95rem); }
+
+/* Home round list: selected line only, with the recommended weight under it. */
+.round em .round-line { display: inline-block; padding: 1px 6px; border-radius: 6px; background: var(--tan); color: var(--ink); font-weight: 700; }
+.round .round-weight { display: block; color: var(--paper); font-weight: 700; font-size: 0.9rem; margin-top: 2px; }

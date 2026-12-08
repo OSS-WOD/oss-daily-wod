@@ -261,8 +261,14 @@ function weaponTag(drill) {
   return drill && drill.weapon === "carbine" ? "Carbine" : "Pistol";
 }
 
-function scaleBits(scale) {
-  return `Hardcore ${formatScaleValue(scale.hardcore, scale.unit)} / Casual ${formatScaleValue(scale.casual, scale.unit)} / Fem Casual ${formatScaleValue(scale.femCasual, scale.unit)}`;
+// Selected line only, same rule as the round card, e.g. "Casual: x6" then "Kettlebell: 35 lb".
+// Hardcore Female uses the Casual count and is labeled "Hardcore Female".
+function selectedLineBits(round, division) {
+  const key = scaleKeyForDivision(division);
+  const label = DIVISION_LABEL[division] || "Hardcore";
+  const w = round.exercise && round.exercise.weight;
+  const weight = w && w[key] ? `<span class="round-weight">${esc(w.implement)}: ${esc(w[key])}</span>` : "";
+  return `<em><span class="round-line">${esc(label)}: ${esc(briefScaleValue(round.scale, key))}</span></em>${weight}`;
 }
 
 function paintOverview() {
@@ -282,7 +288,7 @@ function paintOverview() {
       <span class="round-n">${round.n}</span>
       <span>
         <strong>${esc(round.exercise.name)}</strong>
-        <em>${esc(scaleBits(round.scale))}</em>
+        ${selectedLineBits(round, state.settings.division)}
         <span class="tag">${esc(round.group)}</span>
         ${dry}
       </span>
@@ -648,7 +654,7 @@ function feedbackUrl(wod) {
 }
 
 async function shareCurrent() {
-  const text = shareText(state.wod, GEAR_LABEL);
+  const text = shareText(state.wod, GEAR_LABEL, state.settings.division);
   try {
     if (navigator.share) {
       await navigator.share({ title: "OSS At Home Dry-Fire WOD", text });
