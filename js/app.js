@@ -8,6 +8,7 @@ import {
   scaleKeyForDivision,
   scalePhrase,
   shareText,
+  formatDayLabel,
   wodLabel,
   snapSessionMinutes,
   DEFAULT_WEAPON,
@@ -28,12 +29,6 @@ const GEAR = [
 const GEAR_LABEL = Object.fromEntries(GEAR);
 
 const audio = createAudio();
-const WEAPON_HINT = {
-  pistol: "Dry-fire rounds use pistol drills.",
-  carbine: "Dry-fire rounds use carbine drills: low ready, mag changes, and transitions.",
-  both: "Dry-fire rounds alternate pistol and carbine drills.",
-  none: "No dry-fire rounds. Every round is an exercise.",
-};
 const $ = (id) => document.getElementById(id);
 
 const state = {
@@ -206,6 +201,13 @@ function rebuild() {
   paintOverview();
 }
 
+function wodHeading() {
+  if (state.shuffleSuffix) return "Shuffled WOD";
+  if (state.dayOffset === -1) return "Yesterday's WOD";
+  if (state.dayOffset === 1) return "Tomorrow's WOD";
+  return "Today's WOD";
+}
+
 function paintDayBar() {
   for (const button of document.querySelectorAll("#day button[data-day]")) {
     const on = !state.shuffleSuffix && Number(button.dataset.day) === state.dayOffset;
@@ -235,7 +237,6 @@ function paintSetup() {
   for (const button of document.querySelectorAll("#weapon button")) {
     button.setAttribute("aria-pressed", String(button.dataset.weapon === settings.weapon));
   }
-  $("weapon-hint").textContent = WEAPON_HINT[settings.weapon];
   for (const button of document.querySelectorAll("#division button")) {
     button.setAttribute("aria-pressed", String(button.dataset.division === settings.division));
   }
@@ -269,7 +270,9 @@ function paintOverview() {
   const total = clock(wod.totalSec);
   const planned = `${wod.sessionMinutes}:00`;
   const fit = wod.totalSec === wod.sessionMinutes * 60 ? total : `${total} of ${planned}`;
-  $("summary").textContent = `${wodLabel(wod)} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
+  $("wod-heading").textContent = wodHeading();
+  // The heading already says "Shuffled WOD", so the summary keeps just the date.
+  $("summary").textContent = `${formatDayLabel(wod.date)} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
   $("round-list").innerHTML = wod.rounds.map((round, index) => {
     const dry = round.dry
       ? `<span class="tag">Dry fire · ${esc(weaponTag(round.drill))} · ${esc(round.drill.targetName)}</span>`
