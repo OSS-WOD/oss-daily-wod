@@ -440,7 +440,7 @@
       "name": "Hand-Release Push-Ups",
       "slug": "push-ups-hand-release",
       "url": "https://www.operator.fitness/push-ups-hand-release",
-      "image": null,
+      "image": "images/push-ups-hand-release.jpg",
       "requiresAny": [
         [
           "bodyweight"
