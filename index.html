@@ -16,12 +16,12 @@
 </head>
 <body data-screen="today">
   <header class="top">
+    <p class="eyebrow series-eyebrow">Operator Syndicate Series</p>
     <div class="brand">
       <img class="mark" src="icons/logo-header.png"
         srcset="icons/logo-header.png 1x, icons/logo-header@2x.png 2x, icons/logo-header@3x.png 3x"
         width="48" height="48" alt="">
       <div>
-        <p class="eyebrow">Operator Syndicate Series</p>
         <h1><span class="nowrap">At Home</span><br><span class="nowrap">Dry-Fire WOD</span></h1>
       </div>
       <button type="button" id="sound-btn" class="icon-btn" aria-pressed="false">Sound on</button>
@@ -80,7 +80,6 @@
           <input class="slider" id="length-slider" type="range" min="30" max="180" step="6" value="60"
             aria-label="Session length in minutes">
           <div class="slider-ends" aria-hidden="true"><span>30 min</span><span>180 min</span></div>
-          <p class="hint">Every round is a 6-minute rotation, so rounds = session minutes ÷ 6.</p>
         </fieldset>
 
         <fieldset>
@@ -92,18 +91,16 @@
           <input class="slider" id="difficulty-slider" type="range" min="1" max="5" step="1" value="3"
             aria-label="Difficulty level">
           <div class="slider-ends levels" aria-hidden="true"><span>1 Easiest</span><span>3 Medium</span><span>5 Hardest</span></div>
-          <p class="hint">Difficulty sets the work and rest split inside each 6-minute round. It does not change the rounds.</p>
         </fieldset>
 
         <fieldset>
-          <legend>Your line</legend>
-          <div class="segments wrap" id="division" role="radiogroup" aria-label="Your scaling line">
+          <legend>Your division</legend>
+          <div class="segments wrap" id="division" role="radiogroup" aria-label="Your division">
             <button type="button" data-division="hardcore">Hardcore</button>
             <button type="button" data-division="casual">Casual</button>
             <button type="button" data-division="fem-casual">Fem Casual</button>
             <button type="button" data-division="hardcore-female">Hardcore Female</button>
           </div>
-          <p class="hint" id="division-hint">Hardcore Females use the Casual line.</p>
         </fieldset>
       </form>
 
@@ -120,7 +117,7 @@
         <h2 id="wod-heading">Today's WOD</h2>
         <p id="summary" class="summary"></p>
         <ol id="round-list" class="rounds"></ol>
-        <p class="hint">Tap a round for the standard, the clip art, and the exercise page. AMRAP the listed reps for the whole work window. One pass is one set. Hardcore Females use the Casual line.</p>
+        <p class="hint">Tap a round for the standard, the clip art, and the exercise page. AMRAP the listed reps for the whole work window. One pass is one set. Hardcore Females use the Casual division.</p>
         <div class="setup-note" id="target-setup">
           <p><strong>Target setup:</strong> Print pages 12 and 13 of the <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">free targets</a>: the 10-yard silhouette and the scaled silhouettes. Hang them at 9 feet.</p>
           <img src="images/targets/silhouette-pages-12-13.jpg" alt="Free targets pages 12 and 13: the 10-yard silhouette and the scaled silhouettes, both marked From 9 Feet, Indoor Dry Fire." loading="lazy">

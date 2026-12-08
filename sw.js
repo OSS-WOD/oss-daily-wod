@@ -1,4 +1,4 @@
-const CACHE = "oss-daily-wod-v9";
+const CACHE = "oss-daily-wod-v10";
 // App shell files that decide which version runs. These are fetched network-first
 // so a new push shows up on the next open without a hard refresh.
 const FRESH_EXT = [".html", ".js", ".css", ".json", ".webmanifest"];

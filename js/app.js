@@ -240,9 +240,6 @@ function paintSetup() {
   for (const button of document.querySelectorAll("#division button")) {
     button.setAttribute("aria-pressed", String(button.dataset.division === settings.division));
   }
-  $("division-hint").textContent = settings.division === "hardcore-female"
-    ? "You are on the Hardcore Female line. Use the Casual reps."
-    : "Hardcore Females use the Casual line.";
   $("sound-btn").textContent = settings.muted ? "Sound off" : "Sound on";
   $("sound-btn").setAttribute("aria-pressed", String(settings.muted));
   audio.setMuted(settings.muted);
@@ -308,7 +305,7 @@ function scalesHTML(scale, division) {
     return `<p class="scale${on}"><span>${label}</span><b>${esc(formatScaleValue(scale[key], scale.unit))}</b></p>`;
   }).join("");
   const noteOn = division === "hardcore-female" ? " is-you" : "";
-  return `<div class="scales">${rows}<p class="fem-note${noteOn}">Hardcore Females use the Casual line.</p></div>`;
+  return `<div class="scales">${rows}<p class="fem-note${noteOn}">Hardcore Females use the Casual division.</p></div>`;
 }
 
 function artHTML(exercise) {
@@ -625,7 +622,7 @@ function paintDone() {
     <p>Rounds finished · about ${minutes} min on the clock · ${esc(wodLabel(wod))}</p>
     <p>${esc(gearNames())}. ${esc(clock(wod.workSec))} work / ${esc(clock(wod.restSec))} rest.</p>
     <ul>${lines || "<li>Ended before the first work window finished.</li>"}</ul>
-    <p class="hint">Dry fire only. Hardcore Females use the Casual line.</p>
+    <p class="hint">Dry fire only. Hardcore Females use the Casual division.</p>
   `;
   $("feedback-btn").href = feedbackUrl(wod);
 }
@@ -872,7 +869,7 @@ async function buildShareCard() {
 
   ctx.fillStyle = paper;
   ctx.font = '600 36px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  ctx.fillText(`Line: ${lineName}   ·   Weapon: ${weaponName}`, size / 2, 780);
+  ctx.fillText(`Division: ${lineName}   ·   Weapon: ${weaponName}`, size / 2, 780);
 
   // exercise list
   const rounds = wod.rounds.slice(0, Math.max(completed, 0));

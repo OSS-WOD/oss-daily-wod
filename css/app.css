@@ -736,3 +736,19 @@ fieldset, .field { min-width: 0; min-inline-size: 0; }
 /* Home round list: selected line only, with the recommended weight under it. */
 .round em .round-line { display: inline-block; padding: 1px 6px; border-radius: 6px; background: var(--tan); color: var(--ink); font-weight: 700; }
 .round .round-weight { display: block; color: var(--paper); font-weight: 700; font-size: 0.9rem; margin-top: 2px; }
+
+/* v10: "Operator Syndicate Series" is one full-width centered line above the logo / title / Sound row. */
+.series-eyebrow {
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(0.5rem, 2.9vw, 0.74rem);
+  letter-spacing: clamp(0.02em, 0.45vw, 0.16em);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+/* v10: with no clip art, the DRY FIRE block follows the scaling/weight line directly
+   instead of being pushed to the bottom of the card (round card and work timer). */
+.brief:not(:has(.brief-art)) .brief-dry { margin-top: 10px; }

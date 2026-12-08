@@ -15,7 +15,7 @@
       "name": "8 Count Body Builder",
       "slug": "8-count-body-builder",
       "url": "https://www.operator.fitness/8-count-body-builder",
-      "image": null,
+      "image": "images/8-count-body-builder.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -40,7 +40,7 @@
       "name": "Bear Crawl",
       "slug": "bear-crawl",
       "url": "https://www.operator.fitness/bear-crawl",
-      "image": null,
+      "image": "images/bear-crawl.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -65,7 +65,7 @@
       "name": "Broad Jumps",
       "slug": "broad-jumps",
       "url": "https://www.operator.fitness/broad-jumps",
-      "image": null,
+      "image": "images/broad-jumps.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -115,7 +115,7 @@
       "name": "Burpees",
       "slug": "burpees",
       "url": "https://www.operator.fitness/burpees",
-      "image": null,
+      "image": "images/burpees.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -315,7 +315,7 @@
       "name": "Leg Raises",
       "slug": "leg-raises",
       "url": "https://www.operator.fitness/leg-raises",
-      "image": null,
+      "image": "images/leg-raises.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -390,7 +390,7 @@
       "name": "Spiderman Push-Ups",
       "slug": "push-up-spiderman",
       "url": "https://www.operator.fitness/push-up-spiderman",
-      "image": null,
+      "image": "images/push-up-spiderman.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -465,7 +465,7 @@
       "name": "T Push-Ups",
       "slug": "push-ups-t-shape",
       "url": "https://www.operator.fitness/push-ups-t-shape",
-      "image": null,
+      "image": "images/push-ups-t-shape.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -490,7 +490,7 @@
       "name": "Pike Push-Ups",
       "slug": "pushups-pike",
       "url": "https://www.operator.fitness/pushups-pike",
-      "image": null,
+      "image": "images/pushups-pike.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -515,7 +515,7 @@
       "name": "Plyo Push-Ups",
       "slug": "pushups-plyo",
       "url": "https://www.operator.fitness/pushups-plyo",
-      "image": null,
+      "image": "images/pushups-plyo.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -540,7 +540,7 @@
       "name": "Sit-Up Stand-Ups (Anchored)",
       "slug": "sit-up-stand-ups",
       "url": "https://www.operator.fitness/sit-up-stand-ups",
-      "image": null,
+      "image": "images/sit-up-stand-ups.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -740,7 +740,7 @@
       "name": "Box Jump",
       "slug": "box-jump",
       "url": "https://www.operator.fitness/box-jump",
-      "image": null,
+      "image": "images/box-jump.jpg",
       "requiresAny": [
         [
           "box"
@@ -790,7 +790,7 @@
       "name": "Box Step-Ups (non-alternating)",
       "slug": "box-step-ups",
       "url": "https://www.operator.fitness/box-step-ups",
-      "image": null,
+      "image": "images/box-step-ups.jpg",
       "requiresAny": [
         [
           "box"
@@ -848,7 +848,7 @@
       "name": "Squat — Bulgarian",
       "slug": "squat-bulgarian",
       "url": "https://www.operator.fitness/squat-bulgarian",
-      "image": null,
+      "image": "images/squat-bulgarian.jpg",
       "requiresAny": [
         [
           "box"
@@ -881,7 +881,7 @@
       "name": "Pull-Up",
       "slug": "pull-up",
       "url": "https://www.operator.fitness/pull-up",
-      "image": null,
+      "image": "images/pull-up.jpg",
       "requiresAny": [
         [
           "pullup"
@@ -1063,7 +1063,7 @@
       "name": "Sandbag Burpee Thruster",
       "slug": "burpee-sandbag-thruster",
       "url": "https://www.operator.fitness/burpee-sandbag-thruster",
-      "image": null,
+      "image": "images/burpee-sandbag-thruster.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1096,7 +1096,7 @@
       "name": "Clean and Press (with sandbag)",
       "slug": "clean-and-press",
       "url": "https://www.operator.fitness/clean-and-press",
-      "image": null,
+      "image": "images/clean-and-press.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1234,7 +1234,7 @@
       "name": "Farmer's Carry (1 Arm Overhead)",
       "slug": "farmers-carry-1-arm-overhead",
       "url": "https://www.operator.fitness/farmers-carry-1-arm-overhead",
-      "image": null,
+      "image": "images/farmers-carry-1-arm-overhead.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -1273,7 +1273,7 @@
       "name": "Farmer's Carry (2 Arm)",
       "slug": "farmers-carry-2-arm",
       "url": "https://www.operator.fitness/farmers-carry-2-arm",
-      "image": null,
+      "image": "images/farmers-carry-2-arm.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -1339,7 +1339,7 @@
       "name": "Mixed Carry / Crosswalk",
       "slug": "farmers-carry-mixed-carry",
       "url": "https://www.operator.fitness/farmers-carry-mixed-carry",
-      "image": null,
+      "image": "images/farmers-carry-mixed-carry.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -1448,7 +1448,7 @@
       "name": "Lamb Carry",
       "slug": "lamb-carry",
       "url": "https://www.operator.fitness/lamb-carry",
-      "image": null,
+      "image": "images/lamb-carry.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1548,7 +1548,7 @@
       "name": "Romanian Dead Lift",
       "slug": "romanian-dead-lift",
       "url": "https://www.operator.fitness/romanian-dead-lift",
-      "image": null,
+      "image": "images/romanian-dead-lift.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1581,7 +1581,7 @@
       "name": "Romanian Dead Lift (Suitcase)",
       "slug": "romanian-dead-lift-suitcase",
       "url": "https://www.operator.fitness/romanian-dead-lift-suitcase",
-      "image": null,
+      "image": "images/romanian-dead-lift-suitcase.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -1620,7 +1620,7 @@
       "name": "Sandbag Chest Toss",
       "slug": "sandbag-chest-toss",
       "url": "https://www.operator.fitness/sandbag-chest-toss",
-      "image": null,
+      "image": "images/sandbag-chest-toss.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1653,7 +1653,7 @@
       "name": "Sandbag Get-Up",
       "slug": "sandbag-get-up",
       "url": "https://www.operator.fitness/sandbag-get-up",
-      "image": null,
+      "image": "images/sandbag-get-up.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1686,7 +1686,7 @@
       "name": "Sandbag Ground To Shoulder",
       "slug": "sandbag-ground-to-shoulder",
       "url": "https://www.operator.fitness/sandbag-ground-to-shoulder",
-      "image": null,
+      "image": "images/sandbag-ground-to-shoulder.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1719,7 +1719,7 @@
       "name": "Sit-Ups — Chest Loaded",
       "slug": "sit-ups-chest-loaded",
       "url": "https://www.operator.fitness/sit-ups-chest-loaded",
-      "image": null,
+      "image": "images/sit-ups-chest-loaded.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1758,7 +1758,7 @@
       "name": "Thrusters",
       "slug": "thrusters",
       "url": "https://www.operator.fitness/thrusters",
-      "image": null,
+      "image": "images/thrusters.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1794,7 +1794,7 @@
       "name": "Around The World",
       "slug": "around-the-world",
       "url": "https://www.operator.fitness/around-the-world",
-      "image": null,
+      "image": "images/around-the-world.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -1830,7 +1830,7 @@
       "name": "Bent-Over Rows (Single-Arm)",
       "slug": "bent-over-rows-single-arm",
       "url": "https://www.operator.fitness/bent-over-rows-single-arm",
-      "image": null,
+      "image": "images/bent-over-rows-single-arm.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -1866,7 +1866,7 @@
       "name": "Bent-Over Rows (Double-Arm)",
       "slug": "bent-over-rows-double-arm",
       "url": "https://www.operator.fitness/bent-over-rows-double-arm",
-      "image": null,
+      "image": "images/bent-over-rows-double-arm.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -1935,7 +1935,7 @@
       "name": "Gorilla Rows",
       "slug": "gorilla-rows",
       "url": "https://www.operator.fitness/gorilla-rows",
-      "image": null,
+      "image": "images/gorilla-rows.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -1968,7 +1968,7 @@
       "name": "Halo",
       "slug": "halo",
       "url": "https://www.operator.fitness/halo",
-      "image": null,
+      "image": "images/halo.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2007,7 +2007,7 @@
       "name": "Bottom-Up Kettlebell Press",
       "slug": "kettlebell-bottom-up-press",
       "url": "https://www.operator.fitness/kettlebell-bottom-up-press",
-      "image": null,
+      "image": "images/kettlebell-bottom-up-press.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2073,7 +2073,7 @@
       "name": "American Kettlebell Swings (to overhead)",
       "slug": "kettlebell-swings-american",
       "url": "https://www.operator.fitness/kettlebell-swings-american",
-      "image": null,
+      "image": "images/kettlebell-swings-american.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2106,7 +2106,7 @@
       "name": "Russian Kettlebell Swings (to head level)",
       "slug": "kettlebell-swings-russian",
       "url": "https://www.operator.fitness/kettlebell-swings-russian",
-      "image": null,
+      "image": "images/kettlebell-swings-russian.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2286,7 +2286,7 @@
       "name": "Single Arm Snatch",
       "slug": "snatch-single-arm",
       "url": "https://www.operator.fitness/snatch-single-arm",
-      "image": null,
+      "image": "images/snatch-single-arm.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2391,7 +2391,7 @@
       "name": "Arnold Press",
       "slug": "arnold-press",
       "url": "https://www.operator.fitness/arnold-press",
-      "image": null,
+      "image": "images/arnold-press.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -2556,7 +2556,7 @@
       "name": "Overhead Walking Lunges",
       "slug": "lunges-overhead-walking-lunges",
       "url": "https://www.operator.fitness/lunges-overhead-walking-lunges",
-      "image": null,
+      "image": "images/lunges-overhead-walking-lunges.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2592,7 +2592,7 @@
       "name": "Lunges (Reverse)",
       "slug": "lunges-reverse",
       "url": "https://www.operator.fitness/lunges-reverse",
-      "image": null,
+      "image": "images/lunges-reverse.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -2799,7 +2799,7 @@
       "name": "Suitcase Deadlift",
       "slug": "suitcase-deadlift-1",
       "url": "https://www.operator.fitness/suitcase-deadlift-1",
-      "image": null,
+      "image": "images/suitcase-deadlift-1.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2838,7 +2838,7 @@
       "name": "Tricep Kickbacks",
       "slug": "tricept-kickback",
       "url": "https://www.operator.fitness/tricept-kickback",
-      "image": null,
+      "image": "images/tricept-kickback.jpg",
       "requiresAny": [
         [
           "dumbbells"
@@ -2904,7 +2904,7 @@
       "name": "Goblet Squats",
       "slug": "squats-goblet",
       "url": "https://www.operator.fitness/squats-goblet",
-      "image": null,
+      "image": "images/squats-goblet.jpg",
       "requiresAny": [
         [
           "kettlebell"

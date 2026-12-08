@@ -483,7 +483,7 @@ export function shareText(wod, equipmentLabels, division = "hardcore") {
   const lines = [
     `OSS At Home Dry-Fire WOD — ${wodLabel(wod)}`,
     `${wod.sessionMinutes} min · ${gear} · ${weaponText} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds`,
-    "Hardcore Females use the Casual line. Dry fire only. No live ammunition.",
+    "Hardcore Females use the Casual division. Dry fire only. No live ammunition.",
   ];
   for (const round of wod.rounds) {
     const key = scaleKeyForDivision(division);
