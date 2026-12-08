@@ -672,3 +672,63 @@ body:not([data-screen="today"]) #install-bar { display: none; }
 #screen-done { padding-bottom: 190px; }
 .feedback-link { display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
 .done-secondary .ghost, .done-secondary .feedback-link { white-space: nowrap; font-size: 0.95rem; padding-inline: 6px; }
+
+/* v8: stop horizontal overflow on narrow phones and with large text settings.
+   Text inside buttons is sized from each row's own width (container units), so long
+   words like "Yesterday" or "Kettlebell" shrink to fit instead of breaking mid-word. */
+html, body { overflow-x: clip; }
+main { overflow-x: clip; }
+fieldset, .field { min-width: 0; min-inline-size: 0; }
+
+.gear { grid-template-columns: repeat(2, minmax(0, 1fr)); container-type: inline-size; }
+@media (min-width: 720px) { .gear { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.check { min-width: 0; gap: clamp(4px, 3cqi, 10px); padding: 10px clamp(4px, 3cqi, 10px); font-size: min(1rem, 7.2cqi); }
+.check input { flex: 0 0 auto; width: 1.15em; height: 1.15em; }
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.6vw, 6px);
+  container-type: inline-size;
+}
+.segments button {
+  min-width: 0;
+  padding-inline: clamp(2px, 1.2cqi, 12px);
+  font-size: min(1rem, 4.6cqi);
+}
+
+/* Day row: Yesterday / Today / Tomorrow / Shuffle as four equal columns. */
+.day-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1.6vw, 8px);
+  container-type: inline-size;
+}
+.day-bar #day { display: contents; }
+.day-bar button {
+  min-width: 0;
+  padding-inline: clamp(2px, 1cqi, 12px);
+  font-size: min(1rem, 4.8cqi);
+}
+.shuffle-btn { min-width: 0; }
+
+.install-bar { flex-wrap: wrap; min-width: 0; }
+.install-btn { min-width: 0; max-width: 100%; }
+
+/* v8 continued */
+.segments button, .shuffle-btn { min-height: 48px; }
+.check .lock { position: absolute; right: clamp(3px, 2cqi, 8px); top: 50%; transform: translateY(-50%); margin: 0; width: 0.9em; height: 0.9em; }
+.check.locked { position: relative; }
+.check.locked .lock { display: none; }
+.brand { grid-template-columns: auto minmax(0, 1fr) auto; container-type: inline-size; }
+.mark { width: clamp(36px, 12vw, 48px); height: auto; }
+.brand h1 { font-size: min(1.55rem, 11cqi); }
+.brand .eyebrow { font-size: min(0.72rem, 5.2cqi); }
+.nowrap { white-space: nowrap; }
+
+/* Narrow screens / large text: the Bodyweight lock icon would overlap the word, so drop it there. */
+@container (min-width: 340px) { .check.locked .lock { display: block; } }
+
+/* Done screen bottom row: three equal columns that can shrink; labels may wrap. */
+.done-secondary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.done-secondary .ghost, .done-secondary .feedback-link { min-width: 0; white-space: normal; font-size: clamp(0.78rem, 3.6vw, 0.95rem); }
