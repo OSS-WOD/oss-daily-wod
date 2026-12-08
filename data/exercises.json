@@ -1939,6 +1939,9 @@
       "requiresAny": [
         [
           "dumbbells"
+        ],
+        [
+          "kettlebell"
         ]
       ],
       "group": "upper",
