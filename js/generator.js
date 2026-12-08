@@ -104,13 +104,27 @@ export function normalizeEquipment(equipment) {
   return unique;
 }
 
-export function seedKey(date, equipment, sessionMinutes) {
+export const WEAPONS = ["pistol", "carbine", "both", "none"];
+export const DEFAULT_WEAPON = "pistol";
+export const WEAPON_LABEL = { pistol: "Pistol", carbine: "Carbine", both: "Both", none: "None" };
+
+export function normalizeWeapon(weapon) {
+  if (weapon === undefined || weapon === null || weapon === "") return DEFAULT_WEAPON;
+  if (!WEAPONS.includes(weapon)) throw new Error(`Unknown weapon: ${weapon}`);
+  return weapon;
+}
+
+export function seedKey(date, equipment, sessionMinutes, weapon = DEFAULT_WEAPON) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(`Date must be YYYY-MM-DD, got ${date}`);
   }
   const gear = normalizeEquipment(equipment);
   const gearKey = gear.length ? gear.join("+") : "bodyweight";
-  return `${date}|${gearKey}|${sessionMinutes}`;
+  const weaponKey = normalizeWeapon(weapon);
+  // Pistol is the original default, so its key is unchanged from earlier versions.
+  return weaponKey === "pistol"
+    ? `${date}|${gearKey}|${sessionMinutes}`
+    : `${date}|${gearKey}|${sessionMinutes}|${weaponKey}`;
 }
 
 export function roundCount(sessionMinutes) {
@@ -285,6 +299,8 @@ export function generateWod({
   equipment,
   sessionMinutes,
   difficulty = DEFAULT_DIFFICULTY,
+  weapon = DEFAULT_WEAPON,
+  carbineDrills = null,
 }) {
   if (!Array.isArray(exercises) || exercises.length === 0) {
     throw new Error("Exercise library is empty");
@@ -293,7 +309,8 @@ export function generateWod({
     throw new Error("Dry-fire drill list is empty");
   }
   const gear = normalizeEquipment(equipment);
-  const key = seedKey(date, gear, sessionMinutes);
+  const weaponKey = normalizeWeapon(weapon);
+  const key = seedKey(date, gear, sessionMinutes, weaponKey);
   const planned = roundCount(sessionMinutes);
   const level = difficultyLevel(difficulty);
   const workSec = level.workSec;
@@ -319,12 +336,17 @@ export function generateWod({
   const useCounts = new Map();
   const drillQueue = shuffle(rng, drills);
   let drillCursor = 0;
+  // Separate stream so adding carbine drills never reshuffles the pistol workouts.
+  const carbineRng = mulberry32(hashSeed(`${key}|carbine-drills`));
+  const carbineQueue = shuffle(carbineRng, carbineDrills && carbineDrills.length ? carbineDrills : drills);
+  let carbineCursor = 0;
+  let drySeen = 0;
   const rounds = [];
 
   for (let i = 0; i < planned; i += 1) {
     const n = i + 1;
     const group = groupPlan[i];
-    const dry = dryAt.has(n);
+    const dry = weaponKey !== "none" && dryAt.has(n);
     let exercise;
     let scale;
     let drill = null;
@@ -335,8 +357,16 @@ export function generateWod({
       }
       exercise = leastUsed(rng, options, useCounts);
       scale = cloneScale(DRY_EXERTIONS[exercise.id]);
-      drill = drillQueue[drillCursor % drillQueue.length];
-      drillCursor += 1;
+      let useCarbine = weaponKey === "carbine";
+      if (weaponKey === "both") useCarbine = drySeen % 2 === 1;
+      drySeen += 1;
+      if (useCarbine) {
+        drill = carbineQueue[carbineCursor % carbineQueue.length];
+        carbineCursor += 1;
+      } else {
+        drill = drillQueue[drillCursor % drillQueue.length];
+        drillCursor += 1;
+      }
     } else {
       const options = pool.filter((item) => item.group === group);
       if (options.length === 0) {
@@ -360,6 +390,7 @@ export function generateWod({
             voice: drill.voice,
             targetId: drill.targetId,
             targetName: drill.targetName,
+            weapon: drill.weapon || (drill.id && drill.id.startsWith("carbine-") ? "carbine" : "pistol"),
           }
         : null,
     });
@@ -372,6 +403,7 @@ export function generateWod({
     date,
     equipment: gear,
     sessionMinutes,
+    weapon: weaponKey,
     difficulty: level.level,
     difficultyName: level.name,
     workSec,
@@ -393,9 +425,10 @@ export function shareText(wod, equipmentLabels) {
   const gear = wod.equipment.length
     ? wod.equipment.map((id) => equipmentLabels[id] || id).join(", ")
     : "bodyweight";
+  const weaponText = wod.weapon === "none" ? "no weapon (no dry fire)" : `weapon: ${WEAPON_LABEL[wod.weapon] || "Pistol"}`;
   const lines = [
     `OSS Daily At-Home WOD — ${wod.date}`,
-    `${wod.sessionMinutes} min · ${gear} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds`,
+    `${wod.sessionMinutes} min · ${gear} · ${weaponText} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds`,
     "Hardcore Females use the Casual line. Dry fire only. No live ammunition.",
   ];
   for (const round of wod.rounds) {
@@ -404,7 +437,7 @@ export function shareText(wod, equipmentLabels) {
     const fc = formatScaleValue(round.scale.femCasual, round.scale.unit);
     if (round.dry) {
       lines.push(
-        `${round.n}. DRY FIRE — ${round.exercise.name} (Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}), then ${round.drill.name} on ${round.drill.targetName}`,
+        `${round.n}. DRY FIRE (${round.drill.weapon === "carbine" ? "carbine" : "pistol"}) — ${round.exercise.name} (Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}), then ${round.drill.name} on ${round.drill.targetName}`,
       );
     } else {
       lines.push(

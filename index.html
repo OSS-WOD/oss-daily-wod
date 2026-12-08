@@ -43,7 +43,7 @@
           <span>Date</span>
           <input id="wod-date" type="date" required>
         </label>
-        <p class="hint">Everyone with this date, this equipment, and this length gets the same WOD. The day is your phone's local date.</p>
+        <p class="hint">Everyone with this date, this equipment, this weapon, and this length gets the same WOD. The day is your phone's local date.</p>
 
         <fieldset>
           <legend>Equipment</legend>
@@ -55,6 +55,17 @@
             <label class="check"><input type="checkbox" value="box"> Box / bench</label>
           </div>
           <p class="hint">Bodyweight is always available. Your picks stay on this phone.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Weapon</legend>
+          <div class="segments" id="weapon" role="radiogroup" aria-label="Dry-fire weapon">
+            <button type="button" data-weapon="pistol">Pistol</button>
+            <button type="button" data-weapon="carbine">Carbine</button>
+            <button type="button" data-weapon="both">Both</button>
+            <button type="button" data-weapon="none">None</button>
+          </div>
+          <p class="hint" id="weapon-hint">Dry-fire rounds use pistol drills.</p>
         </fieldset>
 
         <fieldset>
@@ -102,20 +113,22 @@
         <button type="button" id="share-today" class="ghost">Share today's WOD</button>
       </section>
       <div class="dock">
-        <button type="button" id="start-btn" class="primary">Safety check</button>
+        <button type="button" id="start-btn" class="primary">Safety Check &amp; Start WOD</button>
       </div>
     </section>
 
     <section id="screen-safety" class="screen" hidden>
-      <h2>Dry-fire safety check</h2>
-      <p class="lede">Tick every line. The timer stays locked until you do. This session is dry fire. It is never live fire.</p>
+      <h2 id="safety-heading">Dry-fire safety check</h2>
+      <p class="lede" id="safety-lede">Tick every line. The timer stays locked until you do. This session is dry fire. It is never live fire.</p>
       <form id="safety-form">
-        <label class="check block"><input type="checkbox" name="safe"> No live ammunition is in this room. I checked my person, pockets, bags, and the floor.</label>
-        <label class="check block"><input type="checkbox" name="safe"> The firearm is unloaded. I visually and physically checked the chamber and the magazine well.</label>
-        <label class="check block"><input type="checkbox" name="safe"> Every magazine I will touch is empty, or holds dummy rounds only. There are no live rounds in them.</label>
-        <label class="check block"><input type="checkbox" name="safe"> I am pointed at a safe backstop. No person, pet, or anything I cannot afford to lose is downrange.</label>
-        <label class="check block"><input type="checkbox" name="safe"> My finger stays off the trigger until the sights are on target. I will dry-press only. I will not fire a live round.</label>
-        <label class="check block"><input type="checkbox" name="safe"> This is dry-fire practice, not a live-fire session. If I am not sure the gun is clear, I will not start.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> No live ammunition is in this room. I checked my person, pockets, bags, and the floor.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> The firearm is unloaded. I visually and physically checked the chamber and the magazine well.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> Every magazine I will touch is empty, or holds dummy rounds only. There are no live rounds in them.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> I am pointed at a safe backstop. No person, pet, or anything I cannot afford to lose is downrange.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> My finger stays off the trigger until the sights are on target. I will dry-press only. I will not fire a live round.</label>
+        <label class="check block" data-safety="weapon"><input type="checkbox" name="safe"> This is dry-fire practice, not a live-fire session. If I am not sure the gun is clear, I will not start.</label>
+        <label class="check block" data-safety="general"><input type="checkbox" name="safe"> I have clear space to move, with nothing I can trip on or hit.</label>
+        <label class="check block" data-safety="general"><input type="checkbox" name="safe"> I have water nearby and will stay hydrated.</label>
       </form>
       <p class="hint">OSS match days are live fire on a range, after a safety brief. This app is the at-home dry-fire version only. <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">Print the free targets</a> before you start if you have not already.</p>
       <div class="dock">

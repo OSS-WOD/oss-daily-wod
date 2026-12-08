@@ -1,4 +1,4 @@
-const CACHE = "oss-daily-wod-v2";
+const CACHE = "oss-daily-wod-v3";
 const SHELL = [
   "./",
   "./index.html",

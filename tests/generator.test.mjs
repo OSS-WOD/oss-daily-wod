@@ -11,6 +11,7 @@ import {
   roundCount,
   seedKey,
   snapSessionMinutes,
+  WEAPONS,
 } from "../js/generator.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,6 +19,7 @@ const library = JSON.parse(fs.readFileSync(path.join(root, "data/exercises.json"
 const drillDoc = JSON.parse(fs.readFileSync(path.join(root, "data/drills.json"), "utf8"));
 const exercises = library.exercises;
 const drills = drillDoc.drills;
+const carbineDrills = drillDoc.carbineDrills;
 
 const BANNED_IDS = new Set([
   "plank",
@@ -82,8 +84,18 @@ function assertWod(wod, equipment) {
       assert.equal(round.drill, null);
     }
   }
-  const dryNs = wod.rounds.filter((round) => round.dry).map((round) => round.n);
-  if (wod.roundCount >= 4) assert.ok(dryNs.length >= 1, `expected a dry-fire round in ${wod.seedKey}`);
+  const dryRounds = wod.rounds.filter((round) => round.dry);
+  const dryNs = dryRounds.map((round) => round.n);
+  if (wod.weapon === "none") {
+    assert.equal(dryRounds.length, 0, `weapon none must have no dry-fire rounds: ${wod.seedKey}`);
+  }
+  for (let i = 0; i < dryRounds.length; i += 1) {
+    const w = dryRounds[i].drill.weapon;
+    if (wod.weapon === "pistol") assert.equal(w, "pistol", wod.seedKey);
+    if (wod.weapon === "carbine") assert.equal(w, "carbine", wod.seedKey);
+    if (wod.weapon === "both") assert.equal(w, i % 2 === 0 ? "pistol" : "carbine", `both should alternate: ${wod.seedKey}`);
+  }
+  if (wod.weapon !== "none" && wod.roundCount >= 4) assert.ok(dryNs.length >= 1, `expected a dry-fire round in ${wod.seedKey}`);
   for (const n of dryNs) assert.ok(n >= 3);
   for (let i = 1; i < dryNs.length; i += 1) {
     const gap = dryNs[i] - dryNs[i - 1];
@@ -174,6 +186,8 @@ const combos = [
 const lengths = [];
 for (let minutes = 30; minutes <= 180; minutes += 6) lengths.push(minutes);
 const difficulties = [1, 2, 3, 4, 5];
+const weapons = ["pistol", "carbine", "both", "none"];
+assert.deepEqual(WEAPONS, weapons);
 
 for (const equipment of combos) {
   const pool = eligibleExercises(exercises, equipment);
@@ -187,9 +201,10 @@ for (let day = 0; day < 365; day += 1) {
   const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);
   for (const equipment of combos) {
     for (const sessionMinutes of lengths) {
-      let reference = null;
+      const reference = new Map();
       for (const difficulty of difficulties) {
-        const wod = generateWod({ exercises, drills, date, equipment, sessionMinutes, difficulty });
+       for (const weapon of weapons) {
+        const wod = generateWod({ exercises, drills, carbineDrills, date, equipment, sessionMinutes, difficulty, weapon });
         assertWod(wod, equipment);
         assert.equal(wod.roundCount, sessionMinutes / 6);
         assert.equal(wod.totalSec, sessionMinutes * 60);
@@ -197,13 +212,14 @@ for (let day = 0; day < 365; day += 1) {
         const level = DIFFICULTY_LEVELS[difficulty - 1];
         assert.equal(wod.workSec, level.workSec);
         assert.equal(wod.restSec, level.restSec);
-        if (reference) {
-          // Difficulty only changes the split, never the rounds.
-          assert.deepEqual(wod.rounds, reference);
+        if (reference.has(weapon)) {
+          // Difficulty only changes the split, never the rounds (for the same weapon).
+          assert.deepEqual(wod.rounds, reference.get(weapon));
         } else {
-          reference = wod.rounds;
+          reference.set(weapon, wod.rounds);
         }
         generated += 1;
+       }
       }
     }
   }
@@ -230,6 +246,27 @@ assert.equal(defaultDay.workSec, 180);
 assert.equal(defaultDay.restSec, 180);
 assert.equal(defaultDay.roundCount, 10);
 assertWod(defaultDay, ["kettlebell", "sandbag"]);
+
+// Carbine drills: same targets as pistol drills, carbine wording, no pistol-only terms.
+assert.equal(carbineDrills.length, drills.length);
+const pistolTargets = new Set(drills.map((d) => d.targetName));
+for (const d of carbineDrills) {
+  assert.equal(d.weapon, "carbine");
+  assert.ok(pistolTargets.has(d.targetName), d.id);
+  assert.match(d.cue, /carbine/i, d.id);
+  assert.match(d.cue, /dry-press/i, d.id);
+  assert.match(d.cue, /That is 1 pass/);
+  assert.equal(/\breload\b|holster/i.test(d.cue), false, `carbine cue uses pistol wording: ${d.id}`);
+}
+assert.ok(carbineDrills.some((d) => /mag change/i.test(d.cue)));
+assert.ok(carbineDrills.some((d) => /low ready/i.test(d.cue)));
+assert.ok(carbineDrills.some((d) => /transition/i.test(d.cue)));
+
+const pistolDay = generateWod({ ...base, weapon: "pistol", carbineDrills });
+const noneDay = generateWod({ ...base, weapon: "none", carbineDrills });
+assert.equal(pistolDay.rounds.filter((r) => r.dry).length > 0, true);
+assert.equal(noneDay.rounds.some((r) => r.dry), false);
+assert.equal(noneDay.roundCount, pistolDay.roundCount);
 
 console.log(`library ${exercises.length} exercises, ${exercises.filter((e) => e.image).length} with clip art`);
 console.log(`checked ${generated} workouts`);

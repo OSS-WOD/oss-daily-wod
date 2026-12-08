@@ -399,3 +399,4 @@ input[type="date"] {
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
+.check[hidden] { display: none; }

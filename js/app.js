@@ -9,6 +9,9 @@ import {
   scalePhrase,
   shareText,
   snapSessionMinutes,
+  DEFAULT_WEAPON,
+  WEAPON_LABEL,
+  normalizeWeapon,
 } from "./generator.js";
 import { createAudio } from "./audio.js";
 
@@ -24,6 +27,12 @@ const GEAR = [
 const GEAR_LABEL = Object.fromEntries(GEAR);
 
 const audio = createAudio();
+const WEAPON_HINT = {
+  pistol: "Dry-fire rounds use pistol drills.",
+  carbine: "Dry-fire rounds use carbine drills: low ready, mag changes, and transitions.",
+  both: "Dry-fire rounds alternate pistol and carbine drills.",
+  none: "No dry-fire rounds. Every round is an exercise.",
+};
 const $ = (id) => document.getElementById(id);
 
 const state = {
@@ -61,6 +70,7 @@ function loadSettings() {
     equipment: ["kettlebell", "sandbag"],
     sessionMinutes: DEFAULT_SESSION_MINUTES,
     difficulty: DEFAULT_DIFFICULTY,
+    weapon: DEFAULT_WEAPON,
     division: "hardcore",
     muted: false,
   };
@@ -74,10 +84,10 @@ function loadSettings() {
 }
 
 function saveSettings() {
-  const { equipment, sessionMinutes, difficulty, division, muted } = state.settings;
+  const { equipment, sessionMinutes, difficulty, weapon, division, muted } = state.settings;
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify({ equipment, sessionMinutes, difficulty, division, muted }),
+    JSON.stringify({ equipment, sessionMinutes, difficulty, weapon, division, muted }),
   );
 }
 
@@ -125,6 +135,8 @@ function rebuild() {
     equipment: state.settings.equipment,
     sessionMinutes: state.settings.sessionMinutes,
     difficulty: state.settings.difficulty,
+    weapon: state.settings.weapon,
+    carbineDrills: state.carbineDrills,
   });
   paintSetup();
   paintOverview();
@@ -148,6 +160,10 @@ function paintSetup() {
   $("difficulty-readout").textContent = levelLabel;
   $("difficulty-split").textContent = split;
   $("difficulty-slider").setAttribute("aria-valuetext", `${levelLabel}, ${split}`);
+  for (const button of document.querySelectorAll("#weapon button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.weapon === settings.weapon));
+  }
+  $("weapon-hint").textContent = WEAPON_HINT[settings.weapon];
   for (const button of document.querySelectorAll("#division button")) {
     button.setAttribute("aria-pressed", String(button.dataset.division === settings.division));
   }
@@ -159,9 +175,18 @@ function paintSetup() {
   audio.setMuted(settings.muted);
 }
 
+function weaponSummary(weapon) {
+  if (weapon === "none") return "No weapon (no dry fire)";
+  return `Weapon: ${WEAPON_LABEL[weapon]}`;
+}
+
 function gearNames() {
   if (!state.settings.equipment.length) return "bodyweight only";
   return `${state.settings.equipment.map((id) => GEAR_LABEL[id]).join(", ")}, plus bodyweight`;
+}
+
+function weaponTag(drill) {
+  return drill && drill.weapon === "carbine" ? "Carbine" : "Pistol";
 }
 
 function scaleBits(scale) {
@@ -173,10 +198,10 @@ function paintOverview() {
   const total = clock(wod.totalSec);
   const planned = `${wod.sessionMinutes}:00`;
   const fit = wod.totalSec === wod.sessionMinutes * 60 ? total : `${total} of ${planned}`;
-  $("summary").textContent = `${wod.date} · ${gearNames()} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
+  $("summary").textContent = `${wod.date} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
   $("round-list").innerHTML = wod.rounds.map((round, index) => {
     const dry = round.dry
-      ? `<span class="tag">Dry fire · ${esc(round.drill.targetName)}</span>`
+      ? `<span class="tag">Dry fire · ${esc(weaponTag(round.drill))} · ${esc(round.drill.targetName)}</span>`
       : `<span class="tag">${esc(round.group)}</span>`;
     return `<li><button type="button" class="round" data-round="${index}">
       <span class="round-n">${round.n}</span>
@@ -213,7 +238,7 @@ function artHTML(exercise) {
 
 function cardHTML(round, division, nextName) {
   const dry = round.dry ? `<div class="dry">
-      <h4>Then dry fire</h4>
+      <h4>Then dry fire · ${esc(weaponTag(round.drill))}</h4>
       <p>${esc(round.drill.cue)}</p>
       <p><strong>Target:</strong> ${esc(round.drill.targetName)}</p>
       <p>Dry press only. Dummy rounds or empty magazines. No live ammunition.</p>
@@ -251,13 +276,24 @@ function openCard(index) {
 }
 
 function paintSafety() {
+  const none = state.settings.weapon === "none";
+  for (const label of document.querySelectorAll("#safety-form label[data-safety]")) {
+    const hide = none && label.dataset.safety === "weapon";
+    label.hidden = hide;
+    const box = label.querySelector("input");
+    box.disabled = hide;
+  }
+  $("safety-heading").textContent = none ? "Safety check" : "Dry-fire safety check";
+  $("safety-lede").textContent = none
+    ? "Tick every line. The timer stays locked until you do."
+    : "Tick every line. The timer stays locked until you do. This session is dry fire. It is never live fire.";
   for (const box of document.querySelectorAll("#safety-form input")) box.checked = false;
   $("safety-start").disabled = true;
 }
 
 function safetyReady() {
-  const boxes = [...document.querySelectorAll("#safety-form input")];
-  $("safety-start").disabled = boxes.some((box) => !box.checked);
+  const boxes = [...document.querySelectorAll("#safety-form input")].filter((box) => !box.disabled);
+  $("safety-start").disabled = boxes.length === 0 || boxes.some((box) => !box.checked);
 }
 
 function buildPhases(wod) {
@@ -526,6 +562,13 @@ function bind() {
     saveSettings();
     rebuild();
   });
+  $("weapon").addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    state.settings.weapon = normalizeWeapon(button.dataset.weapon);
+    saveSettings();
+    rebuild();
+  });
   $("division").addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
@@ -583,6 +626,7 @@ async function boot() {
   ]);
   state.exercises = library.exercises;
   state.drills = drillDoc.drills;
+  state.carbineDrills = drillDoc.carbineDrills || [];
   const allowed = new Set(GEAR.map(([id]) => id));
   state.settings.equipment = state.settings.equipment.filter((id) => allowed.has(id));
   // Older saves used 30/45/60/90/120 buttons and separate work/rest seconds.
@@ -592,6 +636,11 @@ async function boot() {
     state.settings.difficulty = difficultyLevel(state.settings.difficulty).level;
   } catch {
     state.settings.difficulty = DEFAULT_DIFFICULTY;
+  }
+  try {
+    state.settings.weapon = normalizeWeapon(state.settings.weapon);
+  } catch {
+    state.settings.weapon = DEFAULT_WEAPON;
   }
   delete state.settings.workSec;
   delete state.settings.restSec;

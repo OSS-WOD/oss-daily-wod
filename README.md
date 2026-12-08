@@ -2,7 +2,7 @@
 
 A free, static, phone-first workout app for the [Operator Syndicate Series](https://www.operator.fitness). OSS match day is live fire. This app is the at-home version: dry fire only, no range gear, no accounts, and no network after the page has loaded.
 
-Everyone with the same local date, the same equipment, and the same session length gets the same workout. Nothing is generated on a server. The workout is built in the browser from the date.
+Everyone with the same local date, the same equipment, the same weapon, and the same session length gets the same workout. Nothing is generated on a server. The workout is built in the browser from the date.
 
 ## Preview
 
@@ -69,7 +69,16 @@ Replace the `src` with the GitHub Pages or Cloudflare Pages URL. Also put a norm
 
 ## How the workout is chosen
 
-The seed is `YYYY-MM-DD|equipment|minutes`, using the phone's local date and the equipment names in alphabetical order. A seeded generator then:
+The seed is `YYYY-MM-DD|equipment|minutes`, using the phone's local date and the equipment names in alphabetical order. Choosing Carbine, Both, or None adds `|carbine`, `|both`, or `|none` to the seed. Pistol is the default and keeps the original seed, so pistol days did not change when the weapon choice was added.
+
+## Weapon
+
+The Weapon choice sits right below Equipment: Pistol, Carbine, Both, or None. The default is Pistol, and the pick is saved on the phone.
+
+- **Pistol:** dry-fire rounds use pistol drills only.
+- **Carbine:** dry-fire rounds use carbine drills only (low ready, mag changes, transitions), on the same free targets as the pistol drills.
+- **Both:** dry-fire rounds alternate pistol and carbine, starting with pistol.
+- **None:** there are no dry-fire rounds, and those rounds are normal exercise rounds. The safety check drops the weapon lines and keeps the clear-space and hydration lines. A seeded generator then:
 
 1. Plans dry-fire rounds on round 3 or 4, then every 3 or 4 rounds after that.
 2. Rotates upper, lower, core, and conditioning. A group is not repeated until the other groups have been used, and the same group is never back to back.
