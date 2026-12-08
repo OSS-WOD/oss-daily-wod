@@ -3,7 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  DRY_EXERTIONS,
+  SHOOTING_POSITIONS,
+  PISTOL_GRIPS,
+  CARBINE_GRIPS,
   eligibleExercises,
   equipmentFits,
   DIFFICULTY_LEVELS,
@@ -77,33 +79,40 @@ function assertWod(wod, equipment) {
     assert.ok(round.scale.hardcore >= round.scale.casual);
     assert.ok(round.scale.casual >= round.scale.femCasual);
     assert.ok(round.scale.femCasual >= 1);
-    if (round.dry) {
-      assert.ok(DRY_EXERTIONS[round.exercise.id], round.exercise.id);
-      assert.ok(round.drill);
-      assert.equal(round.scale.hardcore, DRY_EXERTIONS[round.exercise.id].hardcore);
-      assert.match(round.drill.cue, /dry-press/i);
-      assert.equal(/live fire|live round/i.test(round.drill.cue), false);
+    if (wod.weapon === "none") {
+      assert.equal(round.drill, null, `weapon none must have no drill: ${wod.seedKey}`);
     } else {
-      assert.equal(round.drill, null);
+      // Every round has a dry-fire drill.
+      assert.ok(round.drill, `round ${round.n} has no drill: ${wod.seedKey}`);
+      const d = round.drill;
+      assert.ok(ALLOWED_TARGETS.has(d.targetName), `target not allowed: ${d.targetName}`);
+      assert.match(d.line, /dry-press/i);
+      assert.equal(/live fire|live round/i.test(d.line), false);
+      if (i > 0 && wod.rounds[i - 1].drill) {
+        assert.notEqual(d.id, wod.rounds[i - 1].drill.id, `same drill back to back: ${wod.seedKey} round ${round.n}`);
+      }
+      // Position and grip.
+      assert.ok(SHOOTING_POSITIONS.includes(d.position), `bad position ${d.position}`);
+      const grips = d.weapon === "carbine" ? CARBINE_GRIPS : PISTOL_GRIPS;
+      assert.ok(grips.includes(d.grip), `bad grip ${d.grip} for ${d.weapon}`);
+      if (d.weapon === "pistol") assert.notEqual(d.grip, "2-Handed Support Side", "pistol must never get 2-Handed Support Side");
+      const fixed = String(source.shooting_position || "").trim().toLowerCase();
+      if (fixed === "standing" || fixed === "kneeling") {
+        assert.equal(d.position.toLowerCase(), fixed, `exercise shooting_position override ignored: ${source.id}`);
+      }
+      if (i > 0 && wod.rounds[i - 1].drill) {
+        const prev = wod.rounds[i - 1].drill;
+        assert.notEqual(`${d.position}|${d.grip}`, `${prev.position}|${prev.grip}`, `same position+grip back to back: ${wod.seedKey} round ${round.n}`);
+      }
     }
   }
-  const dryRounds = wod.rounds.filter((round) => round.dry);
-  const dryNs = dryRounds.map((round) => round.n);
-  if (wod.weapon === "none") {
-    assert.equal(dryRounds.length, 0, `weapon none must have no dry-fire rounds: ${wod.seedKey}`);
-  }
-  for (let i = 0; i < dryRounds.length; i += 1) {
-    const w = dryRounds[i].drill.weapon;
+  wod.rounds.forEach((round, i) => {
+    if (!round.drill) return;
+    const w = round.drill.weapon;
     if (wod.weapon === "pistol") assert.equal(w, "pistol", wod.seedKey);
     if (wod.weapon === "carbine") assert.equal(w, "carbine", wod.seedKey);
-    if (wod.weapon === "both") assert.equal(w, i % 2 === 0 ? "pistol" : "carbine", `both should alternate: ${wod.seedKey}`);
-  }
-  if (wod.weapon !== "none" && wod.roundCount >= 4) assert.ok(dryNs.length >= 1, `expected a dry-fire round in ${wod.seedKey}`);
-  for (const n of dryNs) assert.ok(n >= 3);
-  for (let i = 1; i < dryNs.length; i += 1) {
-    const gap = dryNs[i] - dryNs[i - 1];
-    assert.ok(gap === 3 || gap === 4, `dry gap ${gap} in ${wod.seedKey}`);
-  }
+    if (wod.weapon === "both") assert.equal(w, i % 2 === 0 ? "pistol" : "carbine", `both should alternate by round: ${wod.seedKey}`);
+  });
 }
 
 const ids = new Set();
@@ -135,11 +144,16 @@ for (const exercise of exercises) {
   }
 }
 
-for (const id of Object.keys(DRY_EXERTIONS)) {
-  const exercise = exercises.find((item) => item.id === id);
-  assert.ok(exercise, id);
-  assert.deepEqual(exercise.requiresAny, [["bodyweight"]]);
-}
+const ALLOWED_TARGETS = new Set([
+  "10-yard silhouette",
+  "15-yard silhouette",
+  "25-yard silhouette",
+  "35-yard silhouette",
+  "50-yard silhouette",
+  "75-yard silhouette",
+  "100-yard silhouette",
+  "200-yard silhouette",
+]);
 
 const targetIds = new Set(drillDoc.targets.map((target) => target.id));
 const usedTargets = new Set();
@@ -148,7 +162,9 @@ for (const drill of drills) {
   assert.ok(targetIds.has(drill.targetId), drill.id);
   assert.equal(drill.targetName.length > 0, true);
   usedTargets.add(drill.targetId);
-  assert.match(drill.cue, /That is 1 pass/);
+  assert.match(drill.line, /dry-press/i, drill.id);
+  assert.ok(ALLOWED_TARGETS.has(drill.targetName), drill.targetName);
+  assert.equal(fs.existsSync(path.join(root, drill.image)), true, drill.image);
 }
 for (const target of drillDoc.targets) {
   assert.ok(usedTargets.has(target.id), `target never used: ${target.name}`);
@@ -256,19 +272,22 @@ const pistolTargets = new Set(drills.map((d) => d.targetName));
 for (const d of carbineDrills) {
   assert.equal(d.weapon, "carbine");
   assert.ok(pistolTargets.has(d.targetName), d.id);
-  assert.match(d.cue, /carbine/i, d.id);
-  assert.match(d.cue, /dry-press/i, d.id);
-  assert.match(d.cue, /That is 1 pass/);
-  assert.equal(/\breload\b|holster/i.test(d.cue), false, `carbine cue uses pistol wording: ${d.id}`);
+  assert.match(d.line, /dry-press/i, d.id);
+  assert.equal(/\breload\b|holster/i.test(d.line + d.voice), false, `carbine drill uses pistol wording: ${d.id}`);
+  assert.equal(/kneel|prone|standing/i.test(d.name + d.line), false, `drill text sets a position: ${d.id}`);
 }
-assert.ok(carbineDrills.some((d) => /mag change/i.test(d.cue)));
-assert.ok(carbineDrills.some((d) => /low ready/i.test(d.cue)));
-assert.ok(carbineDrills.some((d) => /transition/i.test(d.cue)));
+assert.ok(carbineDrills.some((d) => /mag change/i.test(d.line)));
+assert.ok(carbineDrills.some((d) => /low ready/i.test(d.line)));
+for (const d of drills) {
+  assert.equal(/kneel|prone|standing/i.test(d.name + d.line), false, `drill text sets a position: ${d.id}`);
+}
+for (const t of drillDoc.targets) assert.ok(ALLOWED_TARGETS.has(t.name), t.name);
+assert.deepEqual(drillDoc.setupPages, [12, 13]);
 
 const pistolDay = generateWod({ ...base, weapon: "pistol", carbineDrills });
 const noneDay = generateWod({ ...base, weapon: "none", carbineDrills });
-assert.equal(pistolDay.rounds.filter((r) => r.dry).length > 0, true);
-assert.equal(noneDay.rounds.some((r) => r.dry), false);
+assert.equal(pistolDay.rounds.every((r) => r.drill), true);
+assert.equal(noneDay.rounds.some((r) => r.drill), false);
 assert.equal(noneDay.roundCount, pistolDay.roundCount);
 
 
@@ -303,6 +322,40 @@ console.log(`library ${exercises.length} exercises, ${exercises.filter((e) => e.
 console.log(`checked ${generated} workouts`);
 console.log(`sample ${defaultDay.date} ${defaultDay.seedKey}`);
 for (const round of defaultDay.rounds) {
-  const tag = round.dry ? `DRY ${round.drill.targetName}` : round.group;
+  const tag = round.drill ? `${round.group} + DRY ${round.drill.position} ${round.drill.grip} ${round.drill.targetName}` : round.group;
   console.log(`  ${round.n}. ${round.exercise.name} [${tag}]`);
+}
+
+// shooting_position on an exercise overrides the random dry-fire position.
+{
+  const fixedExercises = exercises.map((e, idx) => ({ ...e, shooting_position: idx % 2 === 0 ? "Kneeling" : "standing" }));
+  let checkedFixed = 0;
+  for (const weapon of ["pistol", "carbine", "both"]) {
+    for (let day = 0; day < 30; day += 1) {
+      const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);
+      const wod = generateWod({ exercises: fixedExercises, drills, carbineDrills, date, equipment: [], sessionMinutes: 120, weapon });
+      for (const round of wod.rounds) {
+        const src = fixedExercises.find((e) => e.id === round.exercise.id);
+        assert.equal(round.drill.position.toLowerCase(), src.shooting_position.toLowerCase(), `${src.id} override`);
+        checkedFixed += 1;
+      }
+    }
+  }
+  // Positions and grips are varied when not fixed.
+  const seenPos = new Set();
+  const seenGrip = { pistol: new Set(), carbine: new Set() };
+  for (let day = 0; day < 60; day += 1) {
+    const date = new Date(Date.UTC(2026, 3, 1 + day)).toISOString().slice(0, 10);
+    for (const weapon of ["pistol", "carbine", "both"]) {
+      const wod = generateWod({ exercises, drills, carbineDrills, date, equipment: ["kettlebell"], sessionMinutes: 180, weapon });
+      for (const r of wod.rounds) {
+        seenPos.add(r.drill.position);
+        seenGrip[r.drill.weapon].add(r.drill.grip);
+      }
+    }
+  }
+  assert.deepEqual([...seenPos].sort(), ["Kneeling", "Standing"]);
+  assert.deepEqual([...seenGrip.pistol].sort(), [...PISTOL_GRIPS].sort());
+  assert.deepEqual([...seenGrip.carbine].sort(), [...CARBINE_GRIPS].sort());
+  console.log(`shooting_position override checked on ${checkedFixed} rounds`);
 }

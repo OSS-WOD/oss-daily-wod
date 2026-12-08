@@ -11,7 +11,9 @@
  *   back to back, and every group appears before a group repeats.
  * - No timed holds, sleds, or easy-to-cheat rotations are in the library.
  * - Overhead work never requires an ammo can or a handle-less box.
- * - About every 3rd or 4th round is dry-fire plus a short exertion.
+ * - Every round is an exercise followed by a dry-fire drill in the same work
+ *   window (unless the weapon is None). Dry-fire drills use only the tan
+ *   silhouette targets from pages 12 and 13 of the free targets PDF.
  * - Hardcore Females use the Casual rep line. That is a display rule, not a
  *   fourth programmed count.
  */
@@ -54,22 +56,6 @@ export function snapSessionMinutes(minutes) {
   const snapped = SESSION_MIN_MINUTES + steps * SESSION_STEP_MINUTES;
   return Math.min(SESSION_MAX_MINUTES, Math.max(SESSION_MIN_MINUTES, snapped));
 }
-
-/** Short dry-fire exertions. Counts are one pass, then the drill, then repeat. */
-export const DRY_EXERTIONS = {
-  burpees: { hardcore: 5, casual: 4, femCasual: 3, unit: "reps" },
-  sprawls: { hardcore: 5, casual: 4, femCasual: 3, unit: "reps" },
-  "jumping-jacks": { hardcore: 10, casual: 8, femCasual: 6, unit: "reps" },
-  "tuck-jumps": { hardcore: 5, casual: 4, femCasual: 3, unit: "reps" },
-  "broad-jumps": { hardcore: 4, casual: 3, femCasual: 2, unit: "reps" },
-  "jump-squats": { hardcore: 6, casual: 5, femCasual: 4, unit: "reps" },
-  "skater-hops": { hardcore: 6, casual: 5, femCasual: 4, unit: "reps" },
-  "push-ups-hand-release": { hardcore: 5, casual: 4, femCasual: 3, unit: "reps" },
-  "pushups-pike": { hardcore: 5, casual: 4, femCasual: 3, unit: "reps" },
-  "sit-ups": { hardcore: 8, casual: 6, femCasual: 4, unit: "reps" },
-  "v-ups": { hardcore: 6, casual: 5, femCasual: 4, unit: "reps" },
-  "mountain-climbers": { hardcore: 10, casual: 8, femCasual: 6, unit: "reps" },
-};
 
 export function hashSeed(text) {
   let h = 2166136261;
@@ -186,18 +172,6 @@ export function planGroups(rng, groups, count) {
   return plan;
 }
 
-/** Dry-fire rounds land on round 3 or 4, then every 3 or 4 rounds after that. */
-export function planDryRounds(rng, count) {
-  const marks = [];
-  if (count < 3) return marks;
-  let next = 3 + Math.floor(rng() * 2);
-  while (next <= count) {
-    marks.push(next);
-    next += 3 + Math.floor(rng() * 2);
-  }
-  return marks;
-}
-
 function leastUsed(rng, list, counts) {
   let best = Infinity;
   const bag = [];
@@ -226,6 +200,7 @@ function publicExercise(exercise) {
     standard: exercise.standard,
     note: exercise.note || "",
     overhead: Boolean(exercise.overhead),
+    weight: exercise.weight ? { ...exercise.weight } : null,
   };
 }
 
@@ -294,6 +269,23 @@ function cloneScale(scale) {
   };
 }
 
+export const SHOOTING_POSITIONS = ["Standing", "Kneeling"];
+export const PISTOL_GRIPS = ["2-Handed", "1-Handed Strong Side", "1-Handed Support Side"];
+export const CARBINE_GRIPS = ["2-Handed", "2-Handed Support Side", "1-Handed Strong Side", "1-Handed Support Side"];
+
+export function gripsForWeapon(drillWeapon) {
+  return drillWeapon === "carbine" ? CARBINE_GRIPS : PISTOL_GRIPS;
+}
+
+/** Optional exercise field. Returns "Standing" / "Kneeling" or "" when unset or unknown. */
+export function normalizeShootingPosition(value) {
+  if (value === undefined || value === null) return "";
+  const text = String(value).trim().toLowerCase();
+  if (text === "standing") return "Standing";
+  if (text === "kneeling") return "Kneeling";
+  return "";
+}
+
 export function generateWod({
   exercises,
   drills,
@@ -321,79 +313,100 @@ export function generateWod({
   const restSec = level.restSec;
 
   const rng = mulberry32(hashSeed(key));
-  const dryAt = new Set(planDryRounds(rng, planned));
   const pool = eligibleExercises(exercises, gear);
   const groups = groupsWithMoves(pool);
   const groupPlan = planGroups(rng, groups, planned);
   const byId = new Map(pool.map((exercise) => [exercise.id, exercise]));
 
-  const exertionByGroup = new Map();
-  for (const id of Object.keys(DRY_EXERTIONS)) {
-    const exercise = byId.get(id);
-    if (!exercise) {
-      throw new Error(`Dry-fire exertion missing from the eligible pool: ${id}`);
-    }
-    if (!exertionByGroup.has(exercise.group)) exertionByGroup.set(exercise.group, []);
-    exertionByGroup.get(exercise.group).push(exercise);
-  }
-
   const useCounts = new Map();
-  const drillQueue = shuffle(rng, drills);
-  let drillCursor = 0;
-  // Separate stream so adding carbine drills never reshuffles the pistol workouts.
-  const carbineRng = mulberry32(hashSeed(`${key}|carbine-drills`));
-  const carbineQueue = shuffle(carbineRng, carbineDrills && carbineDrills.length ? carbineDrills : drills);
-  let carbineCursor = 0;
-  let drySeen = 0;
+  // Drill order comes from its own stream so the exercises stay the same for every weapon.
+  const drillRng = mulberry32(hashSeed(`${key}|dry-fire-drills`));
+  const pistolDrills = drills.filter((d) => (d.weapon || "pistol") === "pistol");
+  const carbineList = carbineDrills && carbineDrills.length ? carbineDrills : [];
+  const pistolQueue = shuffle(drillRng, pistolDrills);
+  const carbineQueue = shuffle(drillRng, carbineList);
+  const cursors = { pistol: 0, carbine: 0 };
+  let lastDrillId = null;
+  // Position and grip use their own stream.
+  const stanceRng = mulberry32(hashSeed(`${key}|position-grip`));
+  let lastPair = null;
+  let lastPosition = null;
+  const gripCounts = new Map();
   const rounds = [];
 
   for (let i = 0; i < planned; i += 1) {
     const n = i + 1;
     const group = groupPlan[i];
-    const dry = weaponKey !== "none" && dryAt.has(n);
-    let exercise;
-    let scale;
-    let drill = null;
-    if (dry) {
-      const options = exertionByGroup.get(group);
-      if (!options || options.length === 0) {
-        throw new Error(`No dry-fire exertion for group ${group}`);
-      }
-      exercise = leastUsed(rng, options, useCounts);
-      scale = cloneScale(DRY_EXERTIONS[exercise.id]);
-      let useCarbine = weaponKey === "carbine";
-      if (weaponKey === "both") useCarbine = drySeen % 2 === 1;
-      drySeen += 1;
-      if (useCarbine) {
-        drill = carbineQueue[carbineCursor % carbineQueue.length];
-        carbineCursor += 1;
-      } else {
-        drill = drillQueue[drillCursor % drillQueue.length];
-        drillCursor += 1;
-      }
-    } else {
-      const options = pool.filter((item) => item.group === group);
-      if (options.length === 0) {
-        throw new Error(`No exercise for group ${group}`);
-      }
-      exercise = leastUsed(rng, options, useCounts);
-      scale = cloneScale(exercise.scale);
+    const options = pool.filter((item) => item.group === group);
+    if (options.length === 0) {
+      throw new Error(`No exercise for group ${group}`);
     }
+    const exercise = leastUsed(rng, options, useCounts);
+    const scale = cloneScale(exercise.scale);
     useCounts.set(exercise.id, (useCounts.get(exercise.id) || 0) + 1);
+
+    let drill = null;
+    let drillWeapon = null;
+    if (weaponKey === "pistol") drillWeapon = "pistol";
+    else if (weaponKey === "carbine") drillWeapon = "carbine";
+    else if (weaponKey === "both") drillWeapon = i % 2 === 0 ? "pistol" : "carbine";
+    if (drillWeapon === "carbine" && carbineQueue.length === 0) drillWeapon = "pistol";
+    if (drillWeapon) {
+      const queue = drillWeapon === "carbine" ? carbineQueue : pistolQueue;
+      let pick = queue[cursors[drillWeapon] % queue.length];
+      if (pick.id === lastDrillId && queue.length > 1) {
+        cursors[drillWeapon] += 1;
+        pick = queue[cursors[drillWeapon] % queue.length];
+      }
+      cursors[drillWeapon] += 1;
+      drill = pick;
+      lastDrillId = pick.id;
+    }
+
+    let position = "";
+    let grip = "";
+    if (drill) {
+      const fixed = normalizeShootingPosition(exercise.shooting_position);
+      const grips = gripsForWeapon(drill.weapon || drillWeapon);
+      const positions = fixed ? [fixed] : SHOOTING_POSITIONS;
+      const combos = [];
+      for (const p of positions) for (const g of grips) combos.push([p, g]);
+      let pool = combos.filter(([p, g]) => `${p}|${g}` !== lastPair);
+      if (!fixed && lastPosition) {
+        const flipped = pool.filter(([p]) => p !== lastPosition);
+        if (flipped.length) pool = flipped;
+      }
+      // Prefer the least-used grip so grips stay varied.
+      let best = Infinity;
+      for (const [, g] of pool) best = Math.min(best, gripCounts.get(g) || 0);
+      const bag = pool.filter(([, g]) => (gripCounts.get(g) || 0) === best);
+      const [p, g] = bag[Math.floor(stanceRng() * bag.length)];
+      position = p;
+      grip = g;
+      lastPair = `${p}|${g}`;
+      lastPosition = p;
+      gripCounts.set(g, (gripCounts.get(g) || 0) + 1);
+    }
+
     rounds.push({
       n,
       group,
-      dry,
+      dry: Boolean(drill),
       exercise: publicExercise(exercise),
       scale,
       drill: drill
         ? {
             id: drill.id,
             name: drill.name,
-            cue: drill.cue,
+            line: drill.line || drill.cue || "",
             voice: drill.voice,
             targetId: drill.targetId,
             targetName: drill.targetName,
+            zone: drill.zone || "",
+            reps: drill.reps || "",
+            image: drill.image || "",
+            position,
+            grip,
             weapon: drill.weapon || (drill.id && drill.id.startsWith("carbine-") ? "carbine" : "pistol"),
           }
         : null,
@@ -454,15 +467,12 @@ export function shareText(wod, equipmentLabels) {
     const hc = formatScaleValue(round.scale.hardcore, round.scale.unit);
     const c = formatScaleValue(round.scale.casual, round.scale.unit);
     const fc = formatScaleValue(round.scale.femCasual, round.scale.unit);
-    if (round.dry) {
-      lines.push(
-        `${round.n}. DRY FIRE (${round.drill.weapon === "carbine" ? "carbine" : "pistol"}) — ${round.exercise.name} (Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}), then ${round.drill.name} on ${round.drill.targetName}`,
-      );
-    } else {
-      lines.push(
-        `${round.n}. ${round.exercise.name} — Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}`,
-      );
+    let line = `${round.n}. ${round.exercise.name} — Hardcore ${hc} / Casual ${c} / Fem Casual ${fc}`;
+    if (round.drill) {
+      const w = round.drill.weapon === "carbine" ? "carbine" : "pistol";
+      line += ` + Dry fire (${w}): ${round.drill.position}, ${round.drill.grip}, ${round.drill.name}, ${round.drill.targetName}, ${round.drill.zone}, ${round.drill.reps}`;
     }
+    lines.push(line);
   }
   lines.push("Targets: https://www.operator.fitness/jwics/free-targets");
   lines.push("https://www.operator.fitness");

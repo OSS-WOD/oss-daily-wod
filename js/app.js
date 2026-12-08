@@ -271,17 +271,19 @@ function paintOverview() {
   const planned = `${wod.sessionMinutes}:00`;
   const fit = wod.totalSec === wod.sessionMinutes * 60 ? total : `${total} of ${planned}`;
   $("wod-heading").textContent = wodHeading();
+  $("target-setup").hidden = wod.weapon === "none";
   // The heading already says "Shuffled WOD", so the summary keeps just the date.
   $("summary").textContent = `${formatDayLabel(wod.date)} · ${gearNames()} · ${weaponSummary(wod.weapon)} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds · ${fit}`;
   $("round-list").innerHTML = wod.rounds.map((round, index) => {
-    const dry = round.dry
-      ? `<span class="tag">Dry fire · ${esc(weaponTag(round.drill))} · ${esc(round.drill.targetName)}</span>`
-      : `<span class="tag">${esc(round.group)}</span>`;
+    const dry = round.drill
+      ? `<span class="round-dry"><b>Dry fire:</b> ${esc(round.drill.position)} · ${esc(round.drill.grip)} · ${esc(round.drill.name)} · ${esc(drillTargetText(round.drill))} · ${esc(weaponTag(round.drill))}</span>`
+      : "";
     return `<li><button type="button" class="round" data-round="${index}">
       <span class="round-n">${round.n}</span>
       <span>
         <strong>${esc(round.exercise.name)}</strong>
         <em>${esc(scaleBits(round.scale))}</em>
+        <span class="tag">${esc(round.group)}</span>
         ${dry}
       </span>
     </button></li>`;
@@ -310,34 +312,72 @@ function artHTML(exercise) {
   return `<div class="art"><div class="art-empty"><span>OSS</span><strong>${esc(exercise.group)}</strong></div></div>`;
 }
 
+function briefScaleValue(scale, which) {
+  const value = scale[which];
+  switch (scale.unit) {
+    case "reps": return `x${value}`;
+    case "ft": return `${value} ft`;
+    case "yd": return `${value} yd`;
+    case "each-side": return `x${value} per side`;
+    case "each-leg": return `x${value} per leg`;
+    case "each-direction": return `x${value} each direction`;
+    default: return String(value);
+  }
+}
+
+const DIVISION_LABEL = {
+  hardcore: "Hardcore",
+  casual: "Casual",
+  "fem-casual": "Fem Casual",
+  "hardcore-female": "Hardcore Female",
+};
+
+// One big line for the athlete's own line only, e.g. "Casual: x6".
+// Hardcore Female shows the Casual count and is labeled "Hardcore Female".
+function briefScalingHTML(scale, division, exercise) {
+  const key = scaleKeyForDivision(division);
+  const label = DIVISION_LABEL[division] || "Hardcore";
+  const weight = exercise && exercise.weight ? exercise.weight[key] : "";
+  const implement = exercise && exercise.weight ? exercise.weight.implement : "";
+  const weightLine = weight
+    ? `<p class="brief-weight">${esc(implement)}: ${esc(weight)}</p>`
+    : "";
+  return `<p class="brief-scale"><span class="bs is-you">${esc(label)}: ${esc(briefScaleValue(scale, key))}</span></p>${weightLine}`;
+}
+
+function briefArtHTML(exercise) {
+  if (exercise.image) {
+    return `<div class="brief-art"><img src="${esc(exercise.image)}" alt="${esc(exercise.name)} demonstration."></div>`;
+  }
+  return "";
+}
+
+function drillTargetText(drill) {
+  return `${drill.targetName} · ${drill.zone} · ${drill.reps}`;
+}
+
+function briefDryHTML(round) {
+  if (!round.drill) return "";
+  const d = round.drill;
+  const img = d.image
+    ? `<div class="brief-target"><img src="${esc(d.image)}" alt="${esc(d.targetName)} with the ${esc(d.zone)} marked."></div>`
+    : "";
+  return `<div class="brief-dry">
+      <p class="brief-dry-head">DRY FIRE · ${esc(weaponTag(d))}</p>
+      <p class="brief-stance"><span>${esc(d.position)}</span><span class="stance-sep">·</span><span>${esc(d.grip)}</span></p>
+      <p class="brief-drill">${esc(d.name)}</p>
+      <p class="brief-target-line">${esc(drillTargetText(d))}</p>
+      ${img}
+    </div>`;
+}
+
+// Station-brief cover style: title, big centered clip art, one scaling line, DRY FIRE block with the silhouette at the bottom center.
 function cardHTML(round, division, nextName) {
-  const dry = round.dry ? `<div class="dry">
-      <h4>Then dry fire · ${esc(weaponTag(round.drill))}</h4>
-      <p>${esc(round.drill.cue)}</p>
-      <p><strong>Target:</strong> ${esc(round.drill.targetName)}</p>
-      <p>Dry press only. Dummy rounds or empty magazines. No live ammunition.</p>
-    </div>` : "";
-  const note = round.exercise.note ? `<p class="note">${esc(round.exercise.note)}</p>` : "";
-  const next = nextName ? `<p class="next-up">Next up: ${esc(nextName)}</p>` : "";
-  const pass = round.dry
-    ? "Do the reps, then the dry-fire pass. Repeat until the work window ends."
-    : "AMRAP. Repeat that pass for the whole work window.";
-  return `<article class="card">
-    ${artHTML(round.exercise)}
-    <div class="card-body">
-      <p class="eyebrow">${round.dry ? "Dry-fire round" : esc(round.group)}</p>
-      <h3>${esc(round.exercise.name)}</h3>
-      ${scalesHTML(round.scale, division)}
-      <p class="hint">${pass}</p>
-      <p class="standard">${esc(round.exercise.standard)}</p>
-      ${note}
-      ${dry}
-      <div class="links">
-        <a href="${esc(round.exercise.url)}" target="_blank" rel="noopener">Standard on operator.fitness</a>
-        ${round.dry ? `<a href="${esc(state.packUrl)}" target="_blank" rel="noopener">Print free targets</a>` : ""}
-      </div>
-      ${next}
-    </div>
+  return `<article class="card brief${round.drill ? "" : " no-drill"}">
+    <h3 class="brief-title">${esc(round.exercise.name)}</h3>
+    ${briefArtHTML(round.exercise)}
+    ${briefScalingHTML(round.scale, division, round.exercise)}
+    ${briefDryHTML(round)}
   </article>`;
 }
 
@@ -363,6 +403,7 @@ function paintSafety() {
     : "Tick every line. The timer stays locked until you do. This session is dry fire. It is never live fire.";
   for (const box of document.querySelectorAll("#safety-form input")) box.checked = false;
   $("safety-start").disabled = true;
+  $("safety-target-setup").hidden = none;
 }
 
 function safetyReady() {
@@ -381,13 +422,13 @@ function buildPhases(wod) {
 
 function workLine(round) {
   const phrase = scalePhrase(round.scale, scaleKeyForDivision(session.division));
-  if (round.dry) return `Work. ${phrase} ${round.exercise.name}. Then ${round.drill.voice}.`;
+  if (round.drill) return `Work. ${phrase} ${round.exercise.name}. Then dry fire: ${round.drill.position}, ${round.drill.grip}. ${round.drill.voice}.`;
   return `Work. ${round.exercise.name}. ${phrase}.`;
 }
 
 function restLine(next) {
   if (!next) return "Rest. Last round. Recover.";
-  if (next.dry) return `Rest. Next up: dry fire. ${next.exercise.name}.`;
+  if (next.drill) return `Rest. Next up: ${next.exercise.name}, then dry fire.`;
   return `Rest. Next up: ${next.exercise.name}.`;
 }
 
@@ -501,7 +542,7 @@ function paintPhase() {
   const label = $("phase-label");
   label.className = `phase ${phase.kind === "intro" ? "ready" : phase.kind}`;
   if (phase.kind === "intro") label.textContent = "Ready";
-  else if (phase.kind === "work") label.textContent = round.dry ? "Work · dry fire" : "Work";
+  else if (phase.kind === "work") label.textContent = "Work";
   else label.textContent = "Rest";
   const total = state.wod.roundCount;
   let display = round;
@@ -540,7 +581,7 @@ function pauseOrResume() {
   const phase = session.phases[session.index];
   const live = state.wod.rounds[phase.round];
   $("phase-label").textContent = phase.kind === "work"
-    ? (live.dry ? "Work · dry fire" : "Work")
+    ? "Work"
     : phase.kind === "rest" ? "Rest" : "Ready";
   tick();
 }
@@ -570,7 +611,7 @@ function paintDone() {
   const wod = state.wod;
   const minutes = Math.round(elapsedMs() / 60000);
   const lines = wod.rounds.slice(0, session.completed).map((round) => {
-    const extra = round.dry ? ` · dry fire on ${esc(round.drill.targetName)}` : "";
+    const extra = round.drill ? ` + Dry fire: ${esc(round.drill.name)}` : "";
     return `<li>${esc(round.exercise.name)}${extra}</li>`;
   }).join("");
   $("done-body").innerHTML = `
@@ -580,6 +621,30 @@ function paintDone() {
     <ul>${lines || "<li>Ended before the first work window finished.</li>"}</ul>
     <p class="hint">Dry fire only. Hardcore Females use the Casual line.</p>
   `;
+  $("feedback-btn").href = feedbackUrl(wod);
+}
+
+const FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe5BjJ8jhIaMZF7bbkA88sbiOvadICrqCh4P3oTbl4Aphgwzg/viewform?usp=pp_url";
+
+// Pre-filled Google Form. Difficulty (entry.654025587) is left for the user to pick.
+function feedbackDetails(wod) {
+  const seed = wod.shuffle ? `Shuffle ${wod.seedKey}` : `Seed ${wod.seedKey}`;
+  const level = wod.difficultyName ? `Difficulty ${wod.difficulty} ${wod.difficultyName}` : `Difficulty ${wod.difficulty}`;
+  const names = wod.rounds.map((round) => round.exercise.name).join(", ");
+  return [
+    `WOD ${wod.date} (${formatDayLabel(wod.date)})`,
+    seed,
+    `${level} (${clock(wod.workSec)} work / ${clock(wod.restSec)} rest)`,
+    `${wod.sessionMinutes} min session`,
+    `${wod.roundCount} rounds (${session.completed} finished)`,
+    `Exercises: ${names}`,
+  ].join(" · ");
+}
+
+function feedbackUrl(wod) {
+  const line = DIVISION_LABEL[state.settings.division] || "Hardcore";
+  const weapon = WEAPON_LABEL[wod.weapon] || "Pistol";
+  return `${FEEDBACK_FORM}&entry.1164675520=${encodeURIComponent(line)}&entry.1319876643=${encodeURIComponent(weapon)}&entry.807751020=${encodeURIComponent(feedbackDetails(wod))}`;
 }
 
 async function shareCurrent() {
@@ -617,6 +682,265 @@ async function releaseScreen() {
     /* already released */
   }
   wakeLock = null;
+}
+
+
+/* ---------- Add to Home Screen ---------- */
+const INSTALL_DISMISS_KEY = "oss-wod-install-dismissed";
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+    || window.navigator.standalone === true;
+}
+
+function isIOS() {
+  const ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function installDismissed() {
+  try {
+    return localStorage.getItem(INSTALL_DISMISS_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function updateInstallBar() {
+  const bar = $("install-bar");
+  if (!bar) return;
+  if (isStandalone() || installDismissed()) {
+    bar.hidden = true;
+    return;
+  }
+  bar.hidden = !(deferredInstallPrompt || isIOS());
+}
+
+function bindInstall() {
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallBar();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    $("install-bar").hidden = true;
+  });
+  $("install-btn").addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      try {
+        await promptEvent.userChoice;
+      } catch {
+        /* ignore */
+      }
+      updateInstallBar();
+      return;
+    }
+    if (isIOS()) $("ios-sheet").hidden = false;
+  });
+  $("install-dismiss").addEventListener("click", () => {
+    try {
+      localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    $("install-bar").hidden = true;
+  });
+  $("ios-sheet-close").addEventListener("click", () => {
+    $("ios-sheet").hidden = true;
+  });
+  $("ios-sheet").addEventListener("click", (event) => {
+    if (event.target === $("ios-sheet")) $("ios-sheet").hidden = true;
+  });
+  updateInstallBar();
+}
+
+/* ---------- Share My WOD image (1080x1080) ---------- */
+const APP_LINK = "https://oss-wod.github.io/oss-daily-wod/";
+const DISPLAY_FONT = '"Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Roboto Condensed", "Segoe UI", sans-serif';
+const SHARE_HASHTAG = "#OperatorSyndicateSeries";
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function fitText(ctx, text, maxWidth, startPx, weight = "400", family = 'Impact, "Arial Narrow", Haettenschweiler, sans-serif') {
+  let size = startPx;
+  do {
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  } while (size > 18);
+  return size;
+}
+
+function shareCardText() {
+  return `I completed today's OSS Daily At-Home WOD. ${SHARE_HASHTAG} ${APP_LINK}`;
+}
+
+async function buildShareCard() {
+  const wod = state.wod;
+  const size = 1080;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const dark = "#10120e";
+  const raise = "#1b1f14";
+  const tan = "#e6d3ae";
+  const tanDim = "#b6a88a";
+  const olive = "#9aa85a";
+  const paper = "#f4f0e6";
+
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, 0, size, size);
+  // olive frame with a tan inner line, like the badge icons
+  ctx.strokeStyle = "#343b1e";
+  ctx.lineWidth = 36;
+  ctx.strokeRect(18, 18, size - 36, size - 36);
+  ctx.strokeStyle = tan;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(48, 48, size - 96, size - 96);
+
+  // logo
+  try {
+    const logo = await loadImage("icons/logo-header@3x.png");
+    const h = 190;
+    const w = (logo.width / logo.height) * h;
+    ctx.drawImage(logo, size / 2 - w / 2, 78, w, h);
+  } catch {
+    /* logo optional */
+  }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = olive;
+  ctx.font = '600 34px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  ctx.fillText("OPERATOR SYNDICATE SERIES", size / 2, 318);
+
+  ctx.fillStyle = paper;
+  const titleSize = fitText(ctx, "OSS DAILY AT-HOME WOD", size - 190, 96, "700", DISPLAY_FONT);
+  ctx.font = `700 ${titleSize}px ${DISPLAY_FONT}`;
+  ctx.fillText("OSS DAILY AT-HOME WOD", size / 2, 404);
+
+  ctx.fillStyle = tan;
+  ctx.font = `700 120px ${DISPLAY_FONT}`;
+  ctx.fillText("COMPLETED", size / 2, 520);
+
+  const minutes = Math.round(elapsedMs() / 60000);
+  const completed = session.completed;
+  const levelName = wod.difficultyName ? `${wod.difficulty} · ${wod.difficultyName}` : `Level ${wod.difficulty}`;
+  const lineName = DIVISION_LABEL[state.settings.division] || "Hardcore";
+  const weaponName = wod.weapon === "none" ? "None" : (WEAPON_LABEL[wod.weapon] || "Pistol");
+
+  ctx.fillStyle = tanDim;
+  ctx.font = '600 40px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  ctx.fillText(formatDayLabel(wod.date) + (wod.shuffle ? " · Shuffled WOD" : ""), size / 2, 580);
+
+  // stats row
+  const stats = [
+    ["ROUNDS", `${completed} / ${wod.roundCount}`],
+    ["MINUTES", `${minutes}`],
+    ["DIFFICULTY", levelName],
+  ];
+  const colW = (size - 160) / stats.length;
+  stats.forEach(([label, value], i) => {
+    const x = 80 + colW * i + colW / 2;
+    ctx.fillStyle = raise;
+    ctx.fillRect(80 + colW * i + 8, 610, colW - 16, 120);
+    ctx.fillStyle = olive;
+    ctx.font = '700 28px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    ctx.fillText(label, x, 652);
+    ctx.fillStyle = tan;
+    fitText(ctx, value, colW - 40, 52);
+    ctx.fillText(value, x, 712);
+  });
+
+  ctx.fillStyle = paper;
+  ctx.font = '600 36px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  ctx.fillText(`Line: ${lineName}   ·   Weapon: ${weaponName}`, size / 2, 780);
+
+  // exercise list
+  const rounds = wod.rounds.slice(0, Math.max(completed, 0));
+  const maxLines = 5;
+  let names = rounds.map((r) => r.exercise.name);
+  if (names.length === 0) names = wod.rounds.map((r) => r.exercise.name);
+  let shown = names;
+  let extra = 0;
+  if (names.length > maxLines) {
+    shown = names.slice(0, maxLines - 1);
+    extra = names.length - shown.length;
+  }
+  const listText = shown.join("  ·  ") + (extra ? `  ·  +${extra} more` : "");
+  ctx.fillStyle = tanDim;
+  // wrap into up to 2 lines
+  ctx.font = '500 32px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const words = listText.split("  ·  ");
+  const lines = [];
+  let current = "";
+  for (const word of words) {
+    const candidate = current ? `${current}  ·  ${word}` : word;
+    if (ctx.measureText(candidate).width > size - 200 && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) lines.push(current);
+  lines.slice(0, 2).forEach((line, i) => ctx.fillText(line, size / 2, 840 + i * 44));
+
+  ctx.fillStyle = olive;
+  ctx.font = '700 40px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  ctx.fillText("operator.fitness", size / 2, 960);
+  ctx.fillStyle = tanDim;
+  ctx.font = '500 30px "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  ctx.fillText("oss-wod.github.io/oss-daily-wod", size / 2, 1004);
+
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+}
+
+async function shareMyWod() {
+  let blob;
+  try {
+    blob = await buildShareCard();
+  } catch {
+    toast("Could not build the share image");
+    return;
+  }
+  const file = new File([blob], "oss-wod-completed.png", { type: "image/png" });
+  const text = shareCardText();
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+    try {
+      await navigator.share({ files: [file], text, title: "OSS Daily At-Home WOD" });
+      return;
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+    }
+  }
+  // Fallback: download the image and copy the text.
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "oss-wod-completed.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Image downloaded and share text copied");
+  } catch {
+    toast("Image downloaded");
+  }
 }
 
 function bind() {
@@ -694,6 +1018,8 @@ function bind() {
   $("again-btn").addEventListener("click", () => show("today"));
   $("share-today").addEventListener("click", shareCurrent);
   $("share-done").addEventListener("click", shareCurrent);
+  $("share-image").addEventListener("click", shareMyWod);
+  bindInstall();
   $("sound-btn").addEventListener("click", () => {
     audio.unlock();
     state.settings.muted = !state.settings.muted;

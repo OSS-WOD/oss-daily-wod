@@ -32,7 +32,8 @@
       },
       "standard": "Feet spread and a push-up both happen, chest or plate carrier touches the ground, and you finish standing tall. That is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "bear-crawl",
@@ -56,7 +57,8 @@
       },
       "standard": "Hands and feet stay on the ground, knees stay off the ground, and both hands and both feet finish past the line.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "broad-jumps",
@@ -80,7 +82,8 @@
       },
       "standard": "Both feet leave together and land together. Land at least 9 ft Hardcore, 7 ft Casual, 5 ft Fem Casual.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "burpee-broad-jump",
@@ -104,7 +107,8 @@
       },
       "standard": "Your chest touches the ground, then you broad jump forward and land on both feet.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "burpees",
@@ -128,7 +132,8 @@
       },
       "standard": "Chest or plate carrier touches the ground on the push-up, and both feet leave the ground on the jump.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "commando-plank-up-downs",
@@ -152,7 +157,8 @@
       },
       "standard": "Go from a forearm plank up to a push-up position and back down. Knees and hips stay off the ground. Up and back down is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "crab-walk",
@@ -176,7 +182,8 @@
       },
       "standard": "Face up, hands and feet on the ground, hips off the ground, and travel feet first until both hands and both feet pass the line.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "flutter-kicks",
@@ -200,7 +207,8 @@
       },
       "standard": "Legs stay straight, both heels stay off the ground, and one left kick plus one right kick is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "hindu-push-ups",
@@ -224,7 +232,8 @@
       },
       "standard": "Start and finish in a pike with hips higher than the shoulders. Chest or plate carrier touches the ground on the swoop.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "inchworms",
@@ -248,7 +257,8 @@
       },
       "standard": "Walk out to a straight plank, walk the hands back, and finish standing tall.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "jump-squats",
@@ -272,7 +282,8 @@
       },
       "standard": "Hips go below the knees at the bottom, and both feet leave the ground.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "jumping-jacks",
@@ -296,7 +307,8 @@
       },
       "standard": "Feet jump out wide and hands touch overhead, then you jump back to feet together and arms at your sides.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "leg-raises",
@@ -320,7 +332,8 @@
       },
       "standard": "Legs stay straight, reach 90 degrees at the waist with the butt off the ground, and the feet start and finish within 3 inches of the ground.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "mountain-climbers",
@@ -344,7 +357,8 @@
       },
       "standard": "From a high plank, the front knee drives in and the back leg finishes extended. A short bounce does not count.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "plank-shoulder-taps",
@@ -368,7 +382,8 @@
       },
       "standard": "Stay in a high plank. One tap to the left shoulder and one tap to the right shoulder is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "push-up-spiderman",
@@ -392,11 +407,12 @@
       },
       "standard": "Start and finish in a rigid high plank. The front knee or thigh touches the elbow at the bottom.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "push-ups-death-crawl",
-      "name": "Push-Ups \u2014 USMC Death Crawl",
+      "name": "Push-Ups — USMC Death Crawl",
       "slug": "push-ups-death-crawl",
       "url": "https://www.operator.fitness/push-ups-death-crawl",
       "image": null,
@@ -416,7 +432,8 @@
       },
       "standard": "Start and finish standing tall, and perform a full push-up during the crawl out and back.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "push-ups-hand-release",
@@ -440,7 +457,8 @@
       },
       "standard": "Arms finish fully extended at the top, and both hands come off the ground at the bottom.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "push-ups-t-shape",
@@ -464,7 +482,8 @@
       },
       "standard": "Chest or plate carrier touches the ground, then one hand reaches all the way overhead. Alternate sides.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "pushups-pike",
@@ -488,7 +507,8 @@
       },
       "standard": "From a pike, the forehead or nose touches the floor and the elbows stay tucked, not flared.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "pushups-plyo",
@@ -512,7 +532,8 @@
       },
       "standard": "Hands leave the ground on the upward drive of the push-up.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "sit-up-stand-ups",
@@ -536,7 +557,8 @@
       },
       "standard": "Start lying on the ground and finish standing up. Anchor the feet if you need to.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "sit-ups",
@@ -560,7 +582,8 @@
       },
       "standard": "Feet stay secured. Fingers stay on the head or neck, and the elbows touch the knees.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "skater-hops",
@@ -584,7 +607,8 @@
       },
       "standard": "Each hop leaves one foot and lands on the other. One hop each way is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "sprawls",
@@ -608,7 +632,8 @@
       },
       "standard": "Hips and chest touch the ground, then you finish standing tall.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "squat",
@@ -632,7 +657,8 @@
       },
       "standard": "Start and finish fully standing. Thighs reach parallel, and your butt touches a chair, box, or bucket. Hold a sandbag, kettlebell, or dumbbell if you have one.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "tuck-jumps",
@@ -656,7 +682,8 @@
       },
       "standard": "Both feet leave the ground, both knees come up to the chest, and you land on both feet.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "v-ups",
@@ -680,7 +707,8 @@
       },
       "standard": "Back and legs start and finish on the ground, legs stay straight, and the hands touch the feet or ankles at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "bird-dogs",
@@ -704,7 +732,8 @@
       },
       "standard": "One arm and the opposite leg reach full extension, about level with the body, then both return to the ground. Fem Casual is unweighted on the exercise page.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "box-jump",
@@ -728,7 +757,8 @@
       },
       "standard": "Both feet land on top of the box at the same time. Step down. It is a jump, not a step-up.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "box-step-over",
@@ -752,7 +782,8 @@
       },
       "standard": "Both feet start on the ground, each foot touches the top, and you step down on the far side. Do not jump.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "box-step-ups",
@@ -776,7 +807,16 @@
       },
       "standard": "The working foot starts and ends on the ground, touches the top, and you finish standing tall with both feet on the box.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "40 lb each",
+        "casual": "25 lb each",
+        "femCasual": "25 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: kettlebell or dumbbell in each hand (40 lbs x2); Casual is a default"
     },
     {
       "id": "push-ups-decline",
@@ -800,11 +840,12 @@
       },
       "standard": "Feet are up on the box. Arms start and finish locked out, and the chest or plate carrier touches the ground.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "squat-bulgarian",
-      "name": "Squat \u2014 Bulgarian",
+      "name": "Squat — Bulgarian",
       "slug": "squat-bulgarian",
       "url": "https://www.operator.fitness/squat-bulgarian",
       "image": null,
@@ -824,7 +865,16 @@
       },
       "standard": "Rear foot is on the box. Start and finish standing tall on the front leg, and the front thigh reaches parallel. Finish one leg before you switch.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "20 lb",
+        "casual": "10 lb",
+        "femCasual": "10 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: 20 lb per hand Hardcore (no Casual listed); Casual is a default"
     },
     {
       "id": "pull-up",
@@ -848,7 +898,8 @@
       },
       "standard": "Start from a dead hang. The chin clearly clears the bar. No kip on the Hardcore line.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "toes-to-bar",
@@ -872,7 +923,8 @@
       },
       "standard": "Both feet touch the bar. Start from a hang.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "bag-over-shoulder",
@@ -896,7 +948,16 @@
       },
       "standard": "The sandbag starts on the ground and clearly goes over the shoulder. Do not throw it onto the neck.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "July 2027 program: 1 sandbag, 60 lb; Casual is a default"
     },
     {
       "id": "bear-crawl-drag",
@@ -920,7 +981,16 @@
       },
       "standard": "Knees stay off the ground. Drag the sandbag by a handle or grip so it finishes in front of the hands. Do not carry it.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 60 lb Hardcore, 40 lb Casual"
     },
     {
       "id": "bearhug-walk",
@@ -944,7 +1014,16 @@
       },
       "standard": "The sandbag stays hugged to the chest for the whole distance. If you drop it, the pass does not count.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "120 lb",
+        "casual": "80 lb",
+        "femCasual": "80 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 120 lbs heavy weight bags; Casual is a default"
     },
     {
       "id": "bent-over-rows-sandbag",
@@ -968,7 +1047,16 @@
       },
       "standard": "The bag starts and finishes on the ground and touches the chest or plate carrier at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "80 lb",
+        "casual": "60 lb",
+        "femCasual": "60 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 80lbs bag or barbell; Casual is a default"
     },
     {
       "id": "burpee-sandbag-thruster",
@@ -992,7 +1080,16 @@
       },
       "standard": "Chest or plate carrier touches the bag on the push-up, then the bag finishes locked out overhead.",
       "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "50 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: 3 with 50 lbs bag, Casual 40 lbs bag"
     },
     {
       "id": "clean-and-press",
@@ -1016,7 +1113,16 @@
       },
       "standard": "The bag starts on the ground, reaches the shoulder, then finishes locked out overhead.",
       "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "50 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June 2027 program: sandbag, 50 lb; Casual is a default"
     },
     {
       "id": "clean-with-sandbag",
@@ -1040,7 +1146,16 @@
       },
       "standard": "The bag starts on the ground and finishes at shoulder level. This rep stops at the shoulder.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "80 lb",
+        "casual": "60 lb",
+        "femCasual": "60 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 80, 60, 40 lbs weight bags; Casual 60 lb"
     },
     {
       "id": "deadlift",
@@ -1064,7 +1179,16 @@
       },
       "standard": "The weight starts and finishes on the ground. At the top, hips and knees are locked and you are standing tall.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Ammo can barbell",
+        "hardcore": "120 lb",
+        "casual": "75 lb",
+        "femCasual": "75 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 120 lb Hardcore, 75 lb Casual"
     },
     {
       "id": "farmers-carry-1-arm",
@@ -1094,7 +1218,16 @@
       },
       "standard": "The same arm carries the weight the whole distance. You may switch arms on the next pass, not during a pass.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "70 lb",
+        "casual": "50 lb",
+        "femCasual": "50 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June 2027 program: 1 KB, DB, or heavy can, 70 lb; Casual is a default"
     },
     {
       "id": "farmers-carry-1-arm-overhead",
@@ -1124,7 +1257,16 @@
       },
       "standard": "The weight stays locked out overhead on the same arm for the whole distance.",
       "note": "Use a kettlebell, dumbbell, or a sandbag you can control. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "50–55 lb",
+        "casual": "30 lb",
+        "femCasual": "30 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: 50–55 lb Hardcore (no Casual listed); Casual 30 lb from June 2027 program"
     },
     {
       "id": "farmers-carry-2-arm",
@@ -1148,7 +1290,16 @@
       },
       "standard": "A weight stays in each hand for the whole distance. If you drop one, the pass does not count.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "50 lb each",
+        "casual": "35 lb each",
+        "femCasual": "35 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "August 2027 program: 2 kettlebells or cans, 50 lb each (same for all); Casual is a default"
     },
     {
       "id": "farmers-carry-2-arm-overhead",
@@ -1172,7 +1323,16 @@
       },
       "standard": "Both arms stay locked out and the sandbag stays overhead for the whole distance. If the arms bend, reset and continue.",
       "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "50 lb",
+        "casual": "30 lb",
+        "femCasual": "30 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 50 lb Hardcore, 30 lb Casual"
     },
     {
       "id": "farmers-carry-mixed-carry",
@@ -1200,7 +1360,16 @@
       },
       "standard": "One weight stays in each hand for the whole distance. Keep the same hands for the pass, then you may switch.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "35 lb each",
+        "casual": "25 lb each",
+        "femCasual": "25 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "July 2027 program: 2 kettlebells, about 35 lb each; Casual is a default"
     },
     {
       "id": "front-rack-walking-lunges",
@@ -1230,7 +1399,16 @@
       },
       "standard": "The load stays on the front of the chest, the back knee touches the ground, and you stand tall between alternating steps.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 60 lb Hardcore, 40 lb Casual, total"
     },
     {
       "id": "glute-bridge",
@@ -1254,7 +1432,16 @@
       },
       "standard": "At the top, shoulders, hips, and knees make a straight line. Hips return to the ground at the bottom. The sandbag stays on the hips.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "75 lb",
+        "casual": "45 lb",
+        "femCasual": "45 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 75 lb Hardcore, 45 lb Casual"
     },
     {
       "id": "lamb-carry",
@@ -1278,7 +1465,16 @@
       },
       "standard": "The sandbag stays across the shoulders for the whole distance.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June/August 2027 program: sandbag on one shoulder, 60 lb; Casual is a default"
     },
     {
       "id": "lateral-hops",
@@ -1305,7 +1501,8 @@
       },
       "standard": "Both feet leave and land together. Jump over the sandbag or box and back. Do not touch it. Over and back is 1 rep.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": ""
     },
     {
       "id": "push-up-pull-through",
@@ -1335,7 +1532,16 @@
       },
       "standard": "Knees stay off the ground, the chest or plate carrier touches the ground, and the load is pulled by a handle until it finishes on the other side.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "90 lb",
+        "casual": "60 lb",
+        "femCasual": "60 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 90 lb Hardcore, 60 lb Casual"
     },
     {
       "id": "romanian-dead-lift",
@@ -1359,7 +1565,16 @@
       },
       "standard": "Hips and shoulders rise and fall together. Do not bend sideways toward the weight. Stand tall at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "75 lb",
+        "casual": "50 lb",
+        "femCasual": "50 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June 2027 program: ammo-can barbell, 75 lb; Casual is a default"
     },
     {
       "id": "romanian-dead-lift-suitcase",
@@ -1389,7 +1604,16 @@
       },
       "standard": "The back stays straight, the weight starts and stops on the ground, and you stand fully upright. Switch sides each set.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "45 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "sandbag-chest-toss",
@@ -1413,7 +1637,16 @@
       },
       "standard": "The bag leaves both hands from the chest and lands completely past a 5-yard line. Use a clear outdoor lane.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "40 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 40 lb Hardcore, 25 lb Casual"
     },
     {
       "id": "sandbag-get-up",
@@ -1437,7 +1670,16 @@
       },
       "standard": "Start with your back on the ground, stand fully upright with the sandbag under control, and lie all the way back down.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 60 lb Hardcore, 40 lb Casual"
     },
     {
       "id": "sandbag-ground-to-shoulder",
@@ -1461,11 +1703,20 @@
       },
       "standard": "The bag starts and ends on the ground and passes the shoulder while you are standing fully upright.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "60 lb",
+        "casual": "40 lb",
+        "femCasual": "40 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "sit-ups-chest-loaded",
-      "name": "Sit-Ups \u2014 Chest Loaded",
+      "name": "Sit-Ups — Chest Loaded",
       "slug": "sit-ups-chest-loaded",
       "url": "https://www.operator.fitness/sit-ups-chest-loaded",
       "image": null,
@@ -1491,7 +1742,16 @@
       },
       "standard": "Start and finish with the shoulder blades on the ground. The weight stays touching the chest or plate carrier, and the arms touch the knees or thighs at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Sandbag",
+        "hardcore": "25 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June 2027 program: sandbag or plate, 25 lb; Casual is a default"
     },
     {
       "id": "thrusters",
@@ -1518,7 +1778,16 @@
       },
       "standard": "The weight starts and finishes at the chest, the thighs reach at least parallel, and the arms lock out overhead.",
       "note": "A sandbag may go overhead. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "25 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found (thrusters merge notes cite 60/45 lb event loads, not a page line)"
     },
     {
       "id": "around-the-world",
@@ -1545,7 +1814,16 @@
       },
       "standard": "Hand the weight from hand to hand around the waist. Do not throw it. Match the reps in each direction.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "25 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "bent-over-rows-single-arm",
@@ -1572,7 +1850,16 @@
       },
       "standard": "Hinge to about 45 degrees, start with the arm straight, and pull the hand to the side of the chest.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbell",
+        "hardcore": "35 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "bent-over-rows-double-arm",
@@ -1596,7 +1883,16 @@
       },
       "standard": "Hinge to about 45 degrees, start with both arms straight, and pull both hands to the sides of the chest.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "30 lb each",
+        "casual": "20 lb each",
+        "femCasual": "20 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "August 2027 program: 2 dumbbells, 30 lb each (same for all); Casual is a default"
     },
     {
       "id": "curl",
@@ -1623,7 +1919,16 @@
       },
       "standard": "The weight reaches the shoulders, the arms finish straight at the bottom, and you do not swing it with the hips.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "45 lb total",
+        "casual": "25 lb total",
+        "femCasual": "25 lb total"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 45 lb Hardcore, 25 lb Casual (total of both dumbbells)"
     },
     {
       "id": "gorilla-rows",
@@ -1647,7 +1952,16 @@
       },
       "standard": "One weight at a time starts and stops on the ground, and the hand reaches the ribs or plate carrier.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "35 lb each",
+        "casual": "25 lb each",
+        "femCasual": "25 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "July 2027 program: 2 kettlebells or ammo cans, 35 lb each; Casual is a default"
     },
     {
       "id": "halo",
@@ -1677,7 +1991,16 @@
       },
       "standard": "Stay standing upright. The weight circles behind the head, not pressed over it. Match both directions.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "25 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "kettlebell-bottom-up-press",
@@ -1701,7 +2024,16 @@
       },
       "standard": "The bottom of the kettlebell stays skyward for the whole rep. The hand starts at the shoulder and the arm locks out overhead.",
       "note": "Kettlebell only. Do not press an ammo can, a dumbbell bottom-up, or a box over the face. The exercise page lists an ammo can; this app does not, because a single ammo can must not be pressed over the face.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "25 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "kettlebell-sumo-deadlift-high-pull",
@@ -1725,7 +2057,16 @@
       },
       "standard": "The kettlebell starts on the ground, reaches chin height, the elbows finish higher than the hands, and you stand tall.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "55 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 55 lb Hardcore, 35 lb Casual"
     },
     {
       "id": "kettlebell-swings-american",
@@ -1749,7 +2090,16 @@
       },
       "standard": "The kettlebell is swung fully overhead. The exercise page left the rep line blank; this chunk is the at-home pass.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "35 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "kettlebell-swings-russian",
@@ -1773,7 +2123,16 @@
       },
       "standard": "The kettlebell reaches at least eye level. The exercise page left the rep line blank; this chunk is the at-home pass.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "45 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "July 2027 program: 1 kettlebell, 45 lb (same for all); Casual is a default"
     },
     {
       "id": "kettlebell-windmill",
@@ -1800,7 +2159,16 @@
       },
       "standard": "The weight stays locked out overhead, the free hand touches the ground, and you stand all the way up. Do both sides.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "25 lb",
+        "casual": "18 lb",
+        "femCasual": "18 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 25 lb Hardcore, 18 lb Casual"
     },
     {
       "id": "over-head-press-1-arm",
@@ -1830,7 +2198,16 @@
       },
       "standard": "The weight starts and finishes at shoulder height, and the pressing arm locks out overhead. The exercise page left the rep line blank.",
       "note": "Use a kettlebell, dumbbell, or a sandbag you can control. Do not put an ammo can or a handle-less box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "44 lb",
+        "casual": "26 lb",
+        "femCasual": "26 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 44 pound KB; Casual is a default"
     },
     {
       "id": "romanian-dead-lift-2-handed-kettlebell",
@@ -1857,7 +2234,16 @@
       },
       "standard": "The weight starts and finishes on the ground, and you stand fully upright. The exercise page left the rep line blank.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "45 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "snatch-alternating-single-arm",
@@ -1884,7 +2270,16 @@
       },
       "standard": "The weight starts and stops on the ground, switches hands each rep, and finishes locked out overhead.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "35 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 35 lbs dumbbell or kettlebell; Casual is a default"
     },
     {
       "id": "snatch-single-arm",
@@ -1911,7 +2306,16 @@
       },
       "standard": "The weight finishes locked out overhead, with the kettlebell rotated onto the back of the wrist. Switch sides each set.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "35 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 35 lbs dumbbell or kettlebell; Casual is a default"
     },
     {
       "id": "turkish-get-up",
@@ -1938,7 +2342,16 @@
       },
       "standard": "Start on your back. The weight is locked out overhead before you stand, and that arm stays locked until you are back down.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "35 lb",
+        "casual": "25 lb",
+        "femCasual": "25 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 35 lb Hardcore, 25 lb Casual"
     },
     {
       "id": "shoulder-press-with-dumbbells-standing",
@@ -1962,7 +2375,16 @@
       },
       "standard": "Hands start at ear level and both arms lock out overhead.",
       "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "25 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "arnold-press",
@@ -1986,7 +2408,16 @@
       },
       "standard": "Dumbbells start at the shoulders with the palms facing you, rotate on the way up, and finish locked out overhead with the palms facing forward.",
       "note": "Use dumbbells. Do not use an ammo can or a box overhead. The live page's technique line was copied from the suitcase deadlift; this standard follows the Arnold Press description on that page.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "20 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "devil-press",
@@ -2010,7 +2441,16 @@
       },
       "standard": "Chest or plate carrier touches the ground, then both dumbbells swing from the floor to a locked-out overhead finish with no pause at the shoulder.",
       "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "35 lb each",
+        "casual": "25 lb each",
+        "femCasual": "25 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 35 lb Hardcore, 25 lb Casual, each"
     },
     {
       "id": "floor-press",
@@ -2034,7 +2474,16 @@
       },
       "standard": "Back stays on the ground, both upper arms touch the ground at the bottom, and both arms lock out at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "30–35 lb each",
+        "casual": "20 lb each",
+        "femCasual": "20 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: about 30–35 lb dumbbells each Hardcore; about 20 lb dumbbells each Casual"
     },
     {
       "id": "ground-to-overhead-with-double-dumbbell",
@@ -2058,7 +2507,16 @@
       },
       "standard": "Both dumbbells start and finish on the ground and lock out overhead.",
       "note": "Use dumbbells. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "25 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: x2 dumbbells 25 lbs; Casual is a default"
     },
     {
       "id": "lunge-curls",
@@ -2082,7 +2540,16 @@
       },
       "standard": "The front thigh reaches parallel, and the weights curl all the way up. Alternate legs.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "20 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: x2 20 lbs dumbbells; July 2027 program: 20 lb each; Casual is a default"
     },
     {
       "id": "lunges-overhead-walking-lunges",
@@ -2109,7 +2576,16 @@
       },
       "standard": "The weight stays locked out overhead, and the back knee touches the ground on every step.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "30 lb",
+        "casual": "20 lb",
+        "femCasual": "20 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "June 2027 program: 1 KB or DB, 30 lb; Casual is a default"
     },
     {
       "id": "lunges-reverse",
@@ -2133,11 +2609,20 @@
       },
       "standard": "Alternate reverse lunges. The front thigh reaches parallel, and you stand all the way up between reps.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "40 lb each",
+        "casual": "25 lb each",
+        "femCasual": "25 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: 40 lb per hand Hardcore (no Casual listed); Casual is a default"
     },
     {
       "id": "lunges-single-arm-over-head-reverse-lunge",
-      "name": "Reverse Lunges \u2014 single arm overhead",
+      "name": "Reverse Lunges — single arm overhead",
       "slug": "lunges-single-arm-over-head-reverse-lunge",
       "url": "https://www.operator.fitness/lunges-single-arm-over-head-reverse-lunge",
       "image": null,
@@ -2160,7 +2645,16 @@
       },
       "standard": "The pressing arm stays locked out overhead, and the front thigh reaches parallel.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "24 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 24 lbs kettlebell; Casual is a default"
     },
     {
       "id": "renegade-rows",
@@ -2184,7 +2678,16 @@
       },
       "standard": "Stay in a high plank. One row each side is 1 rep. Each dumbbell reaches the hip, then returns to the ground.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "35 lb each",
+        "casual": "20 lb each",
+        "femCasual": "20 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 35 lb Hardcore, 20 lb Casual (per dumbbell)"
     },
     {
       "id": "romanian-dead-lift-dumbbells",
@@ -2211,7 +2714,16 @@
       },
       "standard": "Hips and shoulders rise and fall together. Do not bend sideways toward the weight.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "30 lb each",
+        "casual": "20 lb each",
+        "femCasual": "20 lb each"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "sit-ups-overhead-weighted",
@@ -2238,7 +2750,16 @@
       },
       "standard": "The weight stays in locked-out arms overhead for the whole rep, from the ground to the top of the sit-up.",
       "note": "Use a kettlebell or a dumbbell only. Do not use an ammo can or a box overhead.",
-      "overhead": true
+      "overhead": true,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "25 lb",
+        "casual": "15 lb",
+        "femCasual": "15 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 25 lbs plate or KB; August 2027 program: 25 lb; Casual is a default"
     },
     {
       "id": "squat-with-hammer-curls",
@@ -2262,7 +2783,16 @@
       },
       "standard": "Thighs reach parallel at the bottom, and the weights curl tight to the shoulders at the top.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "25 lb each",
+        "casual": "15 lb each",
+        "femCasual": "15 lb each"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: x2 25 lbs dumbbells; Casual is a default"
     },
     {
       "id": "suitcase-deadlift-1",
@@ -2292,7 +2822,16 @@
       },
       "standard": "Hips and shoulders rise and fall together. Do not lean toward the weight. Finish the set on one side, then switch.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "70 lb",
+        "casual": "50 lb",
+        "femCasual": "50 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "July 2027 program: 1 kettlebell or ammo can, 70 lb; Casual is a default"
     },
     {
       "id": "tricept-kickback",
@@ -2316,7 +2855,16 @@
       },
       "standard": "Support the free hand. The working arm starts bent and finishes straight back. Do not swing the weight.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbell",
+        "hardcore": "15 lb",
+        "casual": "10 lb",
+        "femCasual": "10 lb"
+      },
+      "weight_source": "default",
+      "weight_note": "no OSS weight found"
     },
     {
       "id": "upright-row",
@@ -2340,7 +2888,16 @@
       },
       "standard": "The weight reaches chin height, the elbows finish higher than the hands, and the arms are straight at the bottom.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Dumbbells",
+        "hardcore": "45 lb total",
+        "casual": "25 lb total",
+        "femCasual": "25 lb total"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page: Recommended weight: 45 lb Hardcore, 25 lb Casual (total of both dumbbells)"
     },
     {
       "id": "squats-goblet",
@@ -2367,7 +2924,16 @@
       },
       "standard": "Start and finish standing tall. At the bottom, the thighs are parallel to the floor. Hold one kettlebell or dumbbell at the chest.",
       "note": "",
-      "overhead": false
+      "overhead": false,
+      "shooting_position": "",
+      "weight": {
+        "implement": "Kettlebell",
+        "hardcore": "55 lb",
+        "casual": "35 lb",
+        "femCasual": "35 lb"
+      },
+      "weight_source": "oss",
+      "weight_note": "operator.fitness page equipment: 55lbs; August 2027 program: 50 lb; Casual is a default"
     }
   ]
 }

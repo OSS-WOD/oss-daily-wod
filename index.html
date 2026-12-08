@@ -31,6 +31,13 @@
       Audio and the screen wake lock are more reliable when this page is opened on its own, not inside an embedded frame.
       <a id="open-app" href="./" target="_blank" rel="noopener">Open the app</a>
     </p>
+    <div class="install-bar" id="install-bar" hidden>
+      <button type="button" id="install-btn" class="install-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Add to Home Screen
+      </button>
+      <button type="button" id="install-dismiss" class="install-dismiss">Dismiss</button>
+    </div>
   </header>
 
   <p id="boot-error" class="banner warn" hidden></p>
@@ -115,7 +122,10 @@
         <p id="summary" class="summary"></p>
         <ol id="round-list" class="rounds"></ol>
         <p class="hint">Tap a round for the standard, the clip art, and the exercise page. AMRAP the listed reps for the whole work window. One pass is one set. Hardcore Females use the Casual line.</p>
-        <p class="hint">Targets come from the free printable pack. <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">Print free targets</a>.</p>
+        <div class="setup-note" id="target-setup">
+          <p><strong>Target setup:</strong> Print pages 12 and 13 of the <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">free targets</a>: the 10-yard silhouette and the scaled silhouettes. Hang them at 9 feet.</p>
+          <img src="images/targets/silhouette-pages-12-13.jpg" alt="Free targets pages 12 and 13: the 10-yard silhouette and the scaled silhouettes, both marked From 9 Feet, Indoor Dry Fire." loading="lazy">
+        </div>
         <button type="button" id="share-today" class="ghost">Share today's WOD</button>
       </section>
       <div class="dock">
@@ -136,6 +146,9 @@
         <label class="check block" data-safety="general"><input type="checkbox" name="safe"> I have clear space to move, with nothing I can trip on or hit.</label>
         <label class="check block" data-safety="general"><input type="checkbox" name="safe"> I have water nearby and will stay hydrated.</label>
       </form>
+      <div class="setup-note" id="safety-target-setup">
+        <p><strong>Target setup:</strong> Print pages 12 and 13 of the <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">free targets</a>: the 10-yard silhouette and the scaled silhouettes. Hang them at 9 feet.</p>
+      </div>
       <p class="hint">OSS match days are live fire on a range, after a safety brief. This app is the at-home dry-fire version only. <a href="https://www.operator.fitness/jwics/free-targets" target="_blank" rel="noopener">Print the free targets</a> before you start if you have not already.</p>
       <div class="dock">
         <button type="button" id="safety-back" class="ghost">Back</button>
@@ -161,9 +174,13 @@
       <p class="eyebrow">OSS</p>
       <h2>Session complete</h2>
       <div id="done-body"></div>
-      <div class="dock">
-        <button type="button" id="share-done" class="ghost">Share</button>
-        <button type="button" id="again-btn" class="primary">Back to today</button>
+      <div class="dock done-dock">
+        <button type="button" id="share-image" class="primary big-share">Share My WOD</button>
+        <div class="done-secondary">
+          <button type="button" id="share-done" class="ghost">Share text</button>
+          <a id="feedback-btn" class="ghost feedback-link" href="#" target="_blank" rel="noopener noreferrer">Send Feedback</a>
+          <button type="button" id="again-btn" class="ghost">Back to today</button>
+        </div>
       </div>
     </section>
 
@@ -174,6 +191,27 @@
       </div>
     </section>
   </main>
+
+  <div class="sheet-backdrop" id="ios-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ios-sheet-title">
+      <h2 id="ios-sheet-title">Add to Home Screen</h2>
+      <ol class="sheet-steps">
+        <li>
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0-12 4 4m-4-4-4 4M5 11v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Tap <strong>Share</strong> in the Safari toolbar.
+        </li>
+        <li>
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.
+        </li>
+      </ol>
+      <button type="button" id="ios-sheet-close" class="primary">Got it</button>
+    </div>
+  </div>
 
   <p id="toast" class="toast" hidden role="status"></p>
   <script type="module" src="js/app.js"></script>

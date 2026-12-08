@@ -75,7 +75,7 @@ h1, h2, .clock, .phase, .round-n {
 h1 { margin: 0; font-size: 1.55rem; line-height: 0.95; }
 h2 { margin: 0 0 8px; font-size: 1.7rem; }
 
-.icon-btn, .ghost, .primary {
+.icon-btn, .ghost, .primary, .feedback-link {
   border-radius: 8px;
   min-height: 48px;
   padding: 10px 12px;
@@ -293,7 +293,8 @@ input[type="date"] {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: linear-gradient(180deg, #10120e 70%, rgba(16, 18, 14, 0));
+  /* Solid background: a fading gradient here could wash over "Round N of M". */
+  background: var(--bg);
   padding-bottom: 10px;
   text-align: center;
 }
@@ -437,3 +438,237 @@ input[type="date"] {
   fill: var(--tan-dim);
   flex: 0 0 auto;
 }
+
+/* v6: station-brief cover style for round cards and the work timer */
+.brief {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 10px 8px;
+  gap: 6px;
+  background: var(--raise);
+}
+.brief-title {
+  margin: 0;
+  font-family: Impact, "Arial Narrow", Haettenschweiler, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 9.5vw, 2.7rem);
+  line-height: 1;
+  color: var(--paper);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.brief-art {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--paper);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 30dvh;
+  min-height: 150px;
+}
+.brief-art img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.brief-art.is-empty {
+  background: radial-gradient(circle at 50% 40%, #3d4524, #1c2114 70%);
+  color: var(--tan);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.brief-scale {
+  margin: 0;
+  font-size: clamp(1.25rem, 6vw, 1.7rem);
+  font-weight: 700;
+  color: var(--tan-dim);
+  line-height: 1.15;
+}
+.brief-scale .bs { padding: 1px 6px; border-radius: 6px; }
+.brief-scale .bs.is-you { background: var(--tan); color: var(--ink); }
+.brief-scale .bs-sep { color: var(--tan-dim); }
+.brief-dry {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 2px solid rgba(230, 211, 174, 0.45);
+}
+.brief-dry-head {
+  margin: 0;
+  font-family: Impact, "Arial Narrow", Haettenschweiler, sans-serif;
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  letter-spacing: 0.08em;
+  color: var(--olive);
+  line-height: 1;
+}
+.brief-stance {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8px;
+  font-size: clamp(1.45rem, 6.8vw, 1.9rem);
+  font-weight: 800;
+  color: var(--paper);
+  line-height: 1.1;
+}
+.brief-stance .stance-sep { color: var(--tan-dim); }
+.brief-drill {
+  margin: 0;
+  font-size: clamp(1.15rem, 5.4vw, 1.45rem);
+  font-weight: 700;
+  color: var(--tan);
+  line-height: 1.15;
+}
+.brief-target-line {
+  margin: 0;
+  font-size: clamp(1.05rem, 5vw, 1.35rem);
+  font-weight: 700;
+  color: var(--paper);
+  line-height: 1.15;
+}
+.brief-target {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px;
+}
+.brief-target img { display: block; height: 17dvh; max-height: 150px; width: auto; }
+
+.round-dry { display: block; margin-top: 4px; color: var(--tan); font-size: 0.92rem; }
+.round-dry b { color: var(--olive); }
+
+.setup-note {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px dashed var(--tan-dim);
+  border-radius: 8px;
+  color: var(--tan);
+}
+.setup-note p { margin: 0; }
+.setup-note img { display: block; width: 100%; max-width: 420px; margin: 8px auto 0; border-radius: 4px; background: #fff; }
+.setup-note[hidden] { display: none; }
+
+/* Timer and round card: drop the brand header so the brief fits without scrolling. */
+body[data-screen="timer"] header.top,
+body[data-screen="card"] header.top { display: none; }
+body[data-screen="timer"] .timer-top { padding-bottom: 4px; }
+body[data-screen="timer"] .clock { font-size: clamp(3.2rem, 17vw, 4.6rem); }
+.brief-weight {
+  margin: 0;
+  font-size: clamp(1.2rem, 5.8vw, 1.6rem);
+  font-weight: 800;
+  color: var(--paper);
+  line-height: 1.1;
+}
+
+/* Add to Home Screen bar (under the banner, out of the way of the controls) */
+.install-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.install-bar[hidden] { display: none; }
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--olive);
+  border-radius: 999px;
+  background: var(--olive-deep);
+  color: var(--tan);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.install-btn svg { width: 1.05rem; height: 1.05rem; }
+.install-dismiss {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--tan-dim);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-backdrop[hidden] { display: none; }
+.sheet {
+  width: min(420px, 100%);
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  color: var(--paper);
+}
+.sheet h2 { margin: 0 0 10px; }
+.sheet-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.sheet-steps li { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; }
+.step-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--olive-deep);
+  color: var(--tan);
+}
+.step-icon svg { width: 24px; height: 24px; }
+.sheet .primary { width: 100%; }
+
+.done-actions { display: grid; gap: 10px; margin: 16px 0 8px; }
+.big-share {
+  min-height: 72px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.done-secondary { display: flex; gap: 8px; }
+.done-secondary .ghost { flex: 1; }
+
+/* Brief fills the visible area; clip art and silhouette scale to fit so nothing needs scrolling. */
+main:has(> #screen-card:not([hidden])),
+main:has(> #screen-timer:not([hidden])) { overflow-y: hidden; }
+#screen-card, #screen-timer { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+#screen-card[hidden], #screen-timer[hidden] { display: none; }
+#card-body, #timer-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.brief { flex: 1; min-height: 0; }
+.brief-art { flex: 1 1 0; height: auto; min-height: 0; background: #fff; }
+.brief-target { flex: 0 1 auto; min-height: 0; }
+.brief-target img { height: auto; max-height: 15dvh; max-width: 42%; }
+.brief.no-drill .brief-art { flex-grow: 2; }
+.brief { justify-content: flex-start; }
+.brief-dry { margin-top: auto; }
+.brief-target { width: 100%; }
+.brief-target img { max-height: 24dvh; max-width: 60%; }
+.brief:not(:has(.brief-art)) .brief-target img { max-height: 34dvh; max-width: 75%; }
+.brief:not(:has(.brief-art)) .brief-title { font-size: clamp(2.3rem, 11vw, 3.1rem); margin-top: 6px; }
+.brief:not(:has(.brief-art)) .brief-scale { font-size: clamp(1.5rem, 7.5vw, 2rem); }
+.brief-art { flex: 1 1 auto; }
+body:not([data-screen="home"]) #install-bar { display: none; }
+.done-dock { flex-direction: column; gap: 8px; }
+.done-secondary { width: 100%; }
+.done-dock .big-share { width: 100%; }
+#screen-done { padding-bottom: 190px; }
+.feedback-link { display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+.done-secondary .ghost, .done-secondary .feedback-link { white-space: nowrap; font-size: 0.95rem; padding-inline: 6px; }
