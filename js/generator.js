@@ -1,5 +1,5 @@
 /**
- * OSS Daily At-Home WOD generator.
+ * OSS At Home Dry-Fire WOD generator.
  *
  * Same date + equipment + session length always yields the same workout.
  * Every round is a fixed 6-minute rotation (work + rest = 6:00), so
@@ -459,7 +459,7 @@ export function shareText(wod, equipmentLabels) {
   const gear = [...wod.equipment.map((id) => equipmentLabels[id] || id), "Bodyweight"].join(", ");
   const weaponText = wod.weapon === "none" ? "no weapon (no dry fire)" : `weapon: ${WEAPON_LABEL[wod.weapon] || "Pistol"}`;
   const lines = [
-    `OSS Daily At-Home WOD — ${wodLabel(wod)}`,
+    `OSS At Home Dry-Fire WOD — ${wodLabel(wod)}`,
     `${wod.sessionMinutes} min · ${gear} · ${weaponText} · ${clock(wod.workSec)} work / ${clock(wod.restSec)} rest · ${wod.roundCount} rounds`,
     "Hardcore Females use the Casual line. Dry fire only. No live ammunition.",
   ];

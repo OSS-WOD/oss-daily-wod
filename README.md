@@ -1,4 +1,4 @@
-# OSS Daily At-Home WOD
+# OSS At Home Dry-Fire WOD
 
 A free, static, phone-first workout app for the [Operator Syndicate Series](https://www.operator.fitness). OSS match day is live fire. This app is the at-home version: dry fire only, no range gear, no accounts, and no network after the page has loaded.
 
@@ -62,7 +62,7 @@ Add a Code block:
 ```html
 <iframe
   src="https://YOUR-PAGES-HOST/oss-daily-wod/"
-  title="OSS Daily At-Home WOD"
+  title="OSS At Home Dry-Fire WOD"
   style="width:100%;height:100vh;border:0;background:#10120e;"
   loading="lazy"></iframe>
 ```

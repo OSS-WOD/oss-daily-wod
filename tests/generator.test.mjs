@@ -313,8 +313,8 @@ assert.equal(wodLabel(shuffledA), "Shuffled WOD · Tue Dec 8");
 const labels = { kettlebell: "Kettlebell", sandbag: "Sandbag" };
 const shareStd = shareText(standard, labels).split("\n");
 const shareShuf = shareText(shuffledA, labels).split("\n");
-assert.equal(shareStd[0], "OSS Daily At-Home WOD — Tue Dec 8");
-assert.equal(shareShuf[0], "OSS Daily At-Home WOD — Shuffled WOD · Tue Dec 8");
+assert.equal(shareStd[0], "OSS At Home Dry-Fire WOD — Tue Dec 8");
+assert.equal(shareShuf[0], "OSS At Home Dry-Fire WOD — Shuffled WOD · Tue Dec 8");
 assert.equal(shareStd[1], "60 min · Kettlebell, Sandbag, Bodyweight · weapon: Pistol · 3:00 work / 3:00 rest · 10 rounds");
 assert.equal(shareStd.length, shareShuf.length);
 

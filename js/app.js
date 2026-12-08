@@ -651,7 +651,7 @@ async function shareCurrent() {
   const text = shareText(state.wod, GEAR_LABEL);
   try {
     if (navigator.share) {
-      await navigator.share({ title: "OSS Daily At-Home WOD", text });
+      await navigator.share({ title: "OSS At Home Dry-Fire WOD", text });
       return;
     }
   } catch (error) {
@@ -784,7 +784,7 @@ function fitText(ctx, text, maxWidth, startPx, weight = "400", family = 'Impact,
 }
 
 function shareCardText() {
-  return `I completed today's OSS Daily At-Home WOD. ${SHARE_HASHTAG} ${APP_LINK}`;
+  return `I completed today's OSS At Home Dry-Fire WOD. ${SHARE_HASHTAG} ${APP_LINK}`;
 }
 
 async function buildShareCard() {
@@ -827,9 +827,9 @@ async function buildShareCard() {
   ctx.fillText("OPERATOR SYNDICATE SERIES", size / 2, 318);
 
   ctx.fillStyle = paper;
-  const titleSize = fitText(ctx, "OSS DAILY AT-HOME WOD", size - 190, 96, "700", DISPLAY_FONT);
+  const titleSize = fitText(ctx, "OSS AT HOME DRY-FIRE WOD", size - 190, 96, "700", DISPLAY_FONT);
   ctx.font = `700 ${titleSize}px ${DISPLAY_FONT}`;
-  ctx.fillText("OSS DAILY AT-HOME WOD", size / 2, 404);
+  ctx.fillText("OSS AT HOME DRY-FIRE WOD", size / 2, 404);
 
   ctx.fillStyle = tan;
   ctx.font = `700 120px ${DISPLAY_FONT}`;
@@ -920,7 +920,7 @@ async function shareMyWod() {
   const text = shareCardText();
   if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
     try {
-      await navigator.share({ files: [file], text, title: "OSS Daily At-Home WOD" });
+      await navigator.share({ files: [file], text, title: "OSS At Home Dry-Fire WOD" });
       return;
     } catch (error) {
       if (error && error.name === "AbortError") return;

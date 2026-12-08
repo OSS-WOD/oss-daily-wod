@@ -1,6 +1,6 @@
 {
-  "name": "OSS Daily At-Home WOD",
-  "short_name": "OSS WOD",
+  "name": "OSS At Home Dry-Fire WOD",
+  "short_name": "Dry-Fire WOD",
   "description": "Dry-fire-only daily at-home WOD for the Operator Syndicate Series. Same workout for everyone on the same day.",
   "start_url": "./",
   "scope": "./",
