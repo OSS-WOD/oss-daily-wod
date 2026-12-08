@@ -665,7 +665,7 @@ main:has(> #screen-timer:not([hidden])) { overflow-y: hidden; }
 .brief:not(:has(.brief-art)) .brief-title { font-size: clamp(2.3rem, 11vw, 3.1rem); margin-top: 6px; }
 .brief:not(:has(.brief-art)) .brief-scale { font-size: clamp(1.5rem, 7.5vw, 2rem); }
 .brief-art { flex: 1 1 auto; }
-body:not([data-screen="home"]) #install-bar { display: none; }
+body:not([data-screen="today"]) #install-bar { display: none; }
 .done-dock { flex-direction: column; gap: 8px; }
 .done-secondary { width: 100%; }
 .done-dock .big-share { width: 100%; }
