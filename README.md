@@ -25,8 +25,8 @@ That run walks 365 days across several equipment sets and session lengths. It ch
 ## What you can do
 
 - Pick equipment. Bodyweight is always on. Kettlebell and sandbag start checked. The choice is stored on the phone.
-- Pick 30, 45, 60, 90, or 120 minutes.
-- Set work and rest from 2:00 to 3:00. The default is 2:40 work and 2:20 rest, so a 120-minute session is 24 rounds of 5:00.
+- Set the session length with a slider from 30 to 180 minutes, in 6-minute steps. The default is 60.
+- Set the difficulty with a slider from 1 (Easiest) to 5 (Hardest). The default is 3 (Medium). Every round is a fixed 6-minute rotation, and difficulty sets the split: 1 = 1:00 work / 5:00 rest, 2 = 2:00 / 4:00, 3 = 3:00 / 3:00, 4 = 4:00 / 2:00, 5 = 5:00 / 1:00.
 - Read today's rounds, then open any round for the standard, the clip art, and the exercise page on operator.fitness.
 - Tick the dry-fire safety list. The timer will not start until every line is checked.
 - Run the timer. It beeps and speaks the exercise, warns at 10 seconds, and asks the screen to stay awake while the timer is up.
@@ -76,9 +76,9 @@ The seed is `YYYY-MM-DD|equipment|minutes`, using the phone's local date and the
 3. Picks the least-used legal exercise for that group.
 4. On a dry-fire round, swaps in a short bodyweight exertion plus a named target from the [free target pack](https://www.operator.fitness/jwics/free-targets).
 
-Shortening or lengthening work and rest only changes how many rounds fit. Earlier rounds stay put. A different length is a different seed, so a 30-minute day is not just the start of the 60-minute day.
+Rounds = session minutes ÷ 6. A 60-minute session is 10 rounds, and a 180-minute session is 30 rounds. Difficulty only changes the work/rest split inside each round, so the rounds stay the same when you move the difficulty slider. A different length is a different seed, so a 30-minute day is not just the start of the 60-minute day.
 
-Rounds include the rest. 24 × (2:40 + 2:20) = 120:00. If the split does not divide the session evenly, leftover seconds are dropped and the screen shows the time the full rounds actually take.
+Saved settings from the older version are migrated: a 45-minute length snaps to 48, and the old work/rest seconds are dropped in favor of difficulty 3.
 
 ## Library
 

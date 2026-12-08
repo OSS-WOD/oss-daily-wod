@@ -17,17 +17,9 @@
 <body data-screen="today">
   <header class="top">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-        <ellipse cx="24" cy="13" rx="16" ry="7" fill="#3e4624"/>
-        <circle cx="35" cy="11" r="2.4" fill="#d9c7a2"/>
-        <circle cx="24" cy="27" r="13" fill="#d9c7a2"/>
-        <ellipse cx="18.5" cy="26" rx="3.1" ry="3.6" fill="#14160f"/>
-        <ellipse cx="29.5" cy="26" rx="3.1" ry="3.6" fill="#14160f"/>
-        <path d="M24 29.2 L26.2 33.4 H21.8 Z" fill="#14160f"/>
-        <rect x="19" y="35" width="2" height="3" fill="#14160f"/>
-        <rect x="23" y="35" width="2" height="3" fill="#14160f"/>
-        <rect x="27" y="35" width="2" height="3" fill="#14160f"/>
-      </svg>
+      <img class="mark" src="icons/logo-header.png"
+        srcset="icons/logo-header.png 1x, icons/logo-header@2x.png 2x, icons/logo-header@3x.png 3x"
+        width="48" height="48" alt="">
       <div>
         <p class="eyebrow">Operator Syndicate Series</p>
         <h1>Daily At-Home WOD</h1>
@@ -67,33 +59,26 @@
 
         <fieldset>
           <legend>Session length</legend>
-          <div class="segments" id="lengths">
-            <button type="button" data-length="30">30</button>
-            <button type="button" data-length="45">45</button>
-            <button type="button" data-length="60">60</button>
-            <button type="button" data-length="90">90</button>
-            <button type="button" data-length="120">120</button>
+          <div class="slider-head">
+            <output id="length-readout" for="length-slider">60 min</output>
+            <span class="slider-sub" id="length-rounds">10 rounds</span>
           </div>
-          <p class="hint">Minutes. At 2:40 work and 2:20 rest, 120 minutes is 24 rounds.</p>
+          <input class="slider" id="length-slider" type="range" min="30" max="180" step="6" value="60"
+            aria-label="Session length in minutes">
+          <div class="slider-ends" aria-hidden="true"><span>30 min</span><span>180 min</span></div>
+          <p class="hint">Every round is a 6-minute rotation, so rounds = session minutes ÷ 6.</p>
         </fieldset>
 
         <fieldset>
-          <legend>Work and rest</legend>
-          <div class="split">
-            <div class="stepper">
-              <span>Work</span>
-              <button type="button" id="work-minus" aria-label="Shorten work">−</button>
-              <output id="work-readout">2:40</output>
-              <button type="button" id="work-plus" aria-label="Lengthen work">+</button>
-            </div>
-            <div class="stepper">
-              <span>Rest</span>
-              <button type="button" id="rest-minus" aria-label="Shorten rest">−</button>
-              <output id="rest-readout">2:20</output>
-              <button type="button" id="rest-plus" aria-label="Lengthen rest">+</button>
-            </div>
+          <legend>Difficulty</legend>
+          <div class="slider-head">
+            <output id="difficulty-readout" for="difficulty-slider">3 · Medium</output>
+            <span class="slider-sub" id="difficulty-split">3:00 work / 3:00 rest</span>
           </div>
-          <p class="hint">Each side stays between 2:00 and 3:00. Changing the split changes how many rounds fit. It does not reshuffle the rounds you already had.</p>
+          <input class="slider" id="difficulty-slider" type="range" min="1" max="5" step="1" value="3"
+            aria-label="Difficulty level">
+          <div class="slider-ends levels" aria-hidden="true"><span>1 Easiest</span><span>3 Medium</span><span>5 Hardest</span></div>
+          <p class="hint">Difficulty sets the work and rest split inside each 6-minute round. It does not change the rounds.</p>
         </fieldset>
 
         <fieldset>

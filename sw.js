@@ -1,4 +1,4 @@
-const CACHE = "oss-daily-wod-v1";
+const CACHE = "oss-daily-wod-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,6 +12,10 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-180.png",
+  "./icons/icon-512-maskable.png",
+  "./icons/logo-header.png",
+  "./icons/logo-header@2x.png",
+  "./icons/logo-header@3x.png",
 ];
 
 self.addEventListener("install", (event) => {

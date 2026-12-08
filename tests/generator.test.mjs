@@ -6,10 +6,11 @@ import {
   DRY_EXERTIONS,
   eligibleExercises,
   equipmentFits,
+  DIFFICULTY_LEVELS,
   generateWod,
-  maxRounds,
   roundCount,
   seedKey,
+  snapSessionMinutes,
 } from "../js/generator.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -138,15 +139,24 @@ for (const target of drillDoc.targets) {
   assert.ok(usedTargets.has(target.id), `target never used: ${target.name}`);
 }
 
-assert.equal(roundCount(120, 160, 140), 24);
-assert.equal(roundCount(90, 160, 140), 18);
-assert.equal(roundCount(60, 160, 140), 12);
-assert.equal(roundCount(45, 160, 140), 9);
-assert.equal(roundCount(30, 160, 140), 6);
-assert.equal(roundCount(30, 120, 120), 7);
-assert.equal(roundCount(60, 180, 180), 10);
-assert.equal(maxRounds(120), 30);
-assert.equal(seedKey("2026-12-08", ["sandbag", "kettlebell"], 45), "2026-12-08|kettlebell+sandbag|45");
+assert.equal(roundCount(30), 5);
+assert.equal(roundCount(60), 10);
+assert.equal(roundCount(120), 20);
+assert.equal(roundCount(180), 30);
+assert.throws(() => roundCount(45));
+assert.throws(() => roundCount(90 + 3));
+assert.throws(() => roundCount(186));
+assert.equal(snapSessionMinutes(45), 48);
+assert.equal(snapSessionMinutes(90), 90);
+assert.equal(snapSessionMinutes(120), 120);
+assert.equal(snapSessionMinutes(10), 30);
+assert.equal(snapSessionMinutes(500), 180);
+assert.deepEqual(
+  DIFFICULTY_LEVELS.map((level) => [level.level, level.workSec, level.restSec]),
+  [[1, 60, 300], [2, 120, 240], [3, 180, 180], [4, 240, 120], [5, 300, 60]],
+);
+for (const level of DIFFICULTY_LEVELS) assert.equal(level.workSec + level.restSec, 360);
+assert.equal(seedKey("2026-12-08", ["sandbag", "kettlebell"], 60), "2026-12-08|kettlebell+sandbag|60");
 
 const combos = [
   [],
@@ -161,7 +171,9 @@ const combos = [
   ["sandbag", "box"],
   ["kettlebell", "sandbag", "dumbbells", "pullup", "box"],
 ];
-const lengths = [30, 45, 60, 90, 120];
+const lengths = [];
+for (let minutes = 30; minutes <= 180; minutes += 6) lengths.push(minutes);
+const difficulties = [1, 2, 3, 4, 5];
 
 for (const equipment of combos) {
   const pool = eligibleExercises(exercises, equipment);
@@ -175,27 +187,24 @@ for (let day = 0; day < 365; day += 1) {
   const date = new Date(Date.UTC(2026, 0, 1 + day)).toISOString().slice(0, 10);
   for (const equipment of combos) {
     for (const sessionMinutes of lengths) {
-      const wod = generateWod({
-        exercises,
-        drills,
-        date,
-        equipment,
-        sessionMinutes,
-        workSec: 160,
-        restSec: 140,
-      });
-      assertWod(wod, equipment);
-      const again = generateWod({
-        exercises,
-        drills,
-        date,
-        equipment,
-        sessionMinutes,
-        workSec: 160,
-        restSec: 140,
-      });
-      assert.deepEqual(again, wod);
-      generated += 1;
+      let reference = null;
+      for (const difficulty of difficulties) {
+        const wod = generateWod({ exercises, drills, date, equipment, sessionMinutes, difficulty });
+        assertWod(wod, equipment);
+        assert.equal(wod.roundCount, sessionMinutes / 6);
+        assert.equal(wod.totalSec, sessionMinutes * 60);
+        assert.equal(wod.difficulty, difficulty);
+        const level = DIFFICULTY_LEVELS[difficulty - 1];
+        assert.equal(wod.workSec, level.workSec);
+        assert.equal(wod.restSec, level.restSec);
+        if (reference) {
+          // Difficulty only changes the split, never the rounds.
+          assert.deepEqual(wod.rounds, reference);
+        } else {
+          reference = wod.rounds;
+        }
+        generated += 1;
+      }
     }
   }
 }
@@ -207,22 +216,19 @@ const base = {
   equipment: ["kettlebell", "sandbag"],
   sessionMinutes: 60,
 };
-const longer = generateWod({ ...base, workSec: 120, restSec: 120 });
-const shorter = generateWod({ ...base, workSec: 180, restSec: 180 });
-assert.equal(longer.roundCount, 15);
-assert.equal(shorter.roundCount, 10);
-assert.deepEqual(longer.rounds.slice(0, 10), shorter.rounds);
+const easy = generateWod({ ...base, difficulty: 1 });
+const hard = generateWod({ ...base, difficulty: 5 });
+assert.equal(easy.roundCount, 10);
+assert.equal(hard.roundCount, 10);
+assert.deepEqual(easy.rounds, hard.rounds);
+assert.equal(easy.workSec, 60);
+assert.equal(hard.workSec, 300);
 
-const defaultDay = generateWod({
-  exercises,
-  drills,
-  date: "2026-12-08",
-  equipment: ["kettlebell", "sandbag"],
-  sessionMinutes: 45,
-  workSec: 160,
-  restSec: 140,
-});
-assert.equal(defaultDay.roundCount, 9);
+const defaultDay = generateWod({ ...base });
+assert.equal(defaultDay.difficulty, 3);
+assert.equal(defaultDay.workSec, 180);
+assert.equal(defaultDay.restSec, 180);
+assert.equal(defaultDay.roundCount, 10);
 assertWod(defaultDay, ["kettlebell", "sandbag"]);
 
 console.log(`library ${exercises.length} exercises, ${exercises.filter((e) => e.image).length} with clip art`);

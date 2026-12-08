@@ -1,10 +1,14 @@
 import {
+  DEFAULT_DIFFICULTY,
+  DEFAULT_SESSION_MINUTES,
   clock,
+  difficultyLevel,
   formatScaleValue,
   generateWod,
   scaleKeyForDivision,
   scalePhrase,
   shareText,
+  snapSessionMinutes,
 } from "./generator.js";
 import { createAudio } from "./audio.js";
 
@@ -55,9 +59,8 @@ let wakeLock = null;
 function loadSettings() {
   const defaults = {
     equipment: ["kettlebell", "sandbag"],
-    sessionMinutes: 45,
-    workSec: 160,
-    restSec: 140,
+    sessionMinutes: DEFAULT_SESSION_MINUTES,
+    difficulty: DEFAULT_DIFFICULTY,
     division: "hardcore",
     muted: false,
   };
@@ -71,10 +74,10 @@ function loadSettings() {
 }
 
 function saveSettings() {
-  const { equipment, sessionMinutes, workSec, restSec, division, muted } = state.settings;
+  const { equipment, sessionMinutes, difficulty, division, muted } = state.settings;
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify({ equipment, sessionMinutes, workSec, restSec, division, muted }),
+    JSON.stringify({ equipment, sessionMinutes, difficulty, division, muted }),
   );
 }
 
@@ -95,7 +98,7 @@ function show(name) {
   for (const id of ["today", "safety", "timer", "done", "card"]) {
     $(`screen-${id}`).hidden = id !== name;
   }
-  window.scrollTo(0, 0);
+  document.querySelector("main").scrollTop = 0;
   if (name === "timer") lockScreen();
   else releaseScreen();
 }
@@ -121,8 +124,7 @@ function rebuild() {
     date: currentDate(),
     equipment: state.settings.equipment,
     sessionMinutes: state.settings.sessionMinutes,
-    workSec: state.settings.workSec,
-    restSec: state.settings.restSec,
+    difficulty: state.settings.difficulty,
   });
   paintSetup();
   paintOverview();
@@ -134,14 +136,21 @@ function paintSetup() {
     input.checked = settings.equipment.includes(input.value);
     input.closest("label").classList.toggle("is-on", input.checked);
   }
-  for (const button of document.querySelectorAll("#lengths button")) {
-    button.setAttribute("aria-pressed", String(Number(button.dataset.length) === settings.sessionMinutes));
-  }
+  const level = difficultyLevel(settings.difficulty);
+  $("length-slider").value = String(settings.sessionMinutes);
+  $("length-readout").textContent = `${settings.sessionMinutes} min`;
+  const rounds = settings.sessionMinutes / 6;
+  $("length-rounds").textContent = `${rounds} rounds`;
+  $("length-slider").setAttribute("aria-valuetext", `${settings.sessionMinutes} minutes, ${rounds} rounds`);
+  $("difficulty-slider").value = String(level.level);
+  const levelLabel = level.name ? `${level.level} · ${level.name}` : `Level ${level.level}`;
+  const split = `${clock(level.workSec)} work / ${clock(level.restSec)} rest`;
+  $("difficulty-readout").textContent = levelLabel;
+  $("difficulty-split").textContent = split;
+  $("difficulty-slider").setAttribute("aria-valuetext", `${levelLabel}, ${split}`);
   for (const button of document.querySelectorAll("#division button")) {
     button.setAttribute("aria-pressed", String(button.dataset.division === settings.division));
   }
-  $("work-readout").textContent = clock(settings.workSec);
-  $("rest-readout").textContent = clock(settings.restSec);
   $("division-hint").textContent = settings.division === "hardcore-female"
     ? "You are on the Hardcore Female line. Use the Casual reps."
     : "Hardcore Females use the Casual line.";
@@ -500,15 +509,6 @@ async function releaseScreen() {
   wakeLock = null;
 }
 
-function step(which, dir) {
-  const key = which === "work" ? "workSec" : "restSec";
-  const next = state.settings[key] + dir * 5;
-  if (next < 120 || next > 180) return;
-  state.settings[key] = next;
-  saveSettings();
-  rebuild();
-}
-
 function bind() {
   $("wod-date").addEventListener("change", rebuild);
   $("gear").addEventListener("change", () => {
@@ -516,10 +516,13 @@ function bind() {
     saveSettings();
     rebuild();
   });
-  $("lengths").addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    state.settings.sessionMinutes = Number(button.dataset.length);
+  $("length-slider").addEventListener("input", (event) => {
+    state.settings.sessionMinutes = snapSessionMinutes(event.target.value);
+    saveSettings();
+    rebuild();
+  });
+  $("difficulty-slider").addEventListener("input", (event) => {
+    state.settings.difficulty = difficultyLevel(event.target.value).level;
     saveSettings();
     rebuild();
   });
@@ -531,10 +534,6 @@ function bind() {
     paintSetup();
     paintOverview();
   });
-  $("work-minus").addEventListener("click", () => step("work", -1));
-  $("work-plus").addEventListener("click", () => step("work", 1));
-  $("rest-minus").addEventListener("click", () => step("rest", -1));
-  $("rest-plus").addEventListener("click", () => step("rest", 1));
   $("round-list").addEventListener("click", (event) => {
     const button = event.target.closest("[data-round]");
     if (!button) return;
@@ -586,14 +585,17 @@ async function boot() {
   state.drills = drillDoc.drills;
   const allowed = new Set(GEAR.map(([id]) => id));
   state.settings.equipment = state.settings.equipment.filter((id) => allowed.has(id));
-  if (![30, 45, 60, 90, 120].includes(state.settings.sessionMinutes)) {
-    state.settings.sessionMinutes = 45;
+  // Older saves used 30/45/60/90/120 buttons and separate work/rest seconds.
+  // Snap the length onto the 6-minute slider and drop the old work/rest keys.
+  state.settings.sessionMinutes = snapSessionMinutes(state.settings.sessionMinutes);
+  try {
+    state.settings.difficulty = difficultyLevel(state.settings.difficulty).level;
+  } catch {
+    state.settings.difficulty = DEFAULT_DIFFICULTY;
   }
-  for (const key of ["workSec", "restSec"]) {
-    let value = Math.round(state.settings[key] / 5) * 5;
-    if (value < 120 || value > 180) value = key === "workSec" ? 160 : 140;
-    state.settings[key] = value;
-  }
+  delete state.settings.workSec;
+  delete state.settings.restSec;
+  saveSettings();
   state.packUrl = drillDoc.packUrl || PACK_URL;
   $("wod-date").value = todayISO();
   if (window.top !== window.self) {

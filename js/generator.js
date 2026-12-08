@@ -2,8 +2,9 @@
  * OSS Daily At-Home WOD generator.
  *
  * Same date + equipment + session length always yields the same workout.
- * Work/rest only changes how many of those rounds fit. It does not reshuffle
- * the rounds that already fit.
+ * Every round is a fixed 6-minute rotation (work + rest = 6:00), so
+ * rounds = session minutes / 6. The difficulty level only changes how the
+ * 6 minutes are split between work and rest. It does not change the rounds.
  *
  * Rules encoded here:
  * - Rotate upper, lower, core, and conditioning so the same group is never
@@ -16,8 +17,43 @@
  */
 
 const GROUPS = ["upper", "lower", "core", "conditioning"];
-const MIN_PHASE_SEC = 120;
-const MAX_PHASE_SEC = 180;
+export const ROUND_SEC = 360;
+export const SESSION_MIN_MINUTES = 30;
+export const SESSION_MAX_MINUTES = 180;
+export const SESSION_STEP_MINUTES = 6;
+export const DEFAULT_SESSION_MINUTES = 60;
+export const DEFAULT_DIFFICULTY = 3;
+
+/** Difficulty splits the fixed 6-minute round between work and rest. */
+export const DIFFICULTY_LEVELS = [
+  { level: 1, name: "Easiest", workSec: 60, restSec: 300 },
+  { level: 2, name: "", workSec: 120, restSec: 240 },
+  { level: 3, name: "Medium", workSec: 180, restSec: 180 },
+  { level: 4, name: "", workSec: 240, restSec: 120 },
+  { level: 5, name: "Hardest", workSec: 300, restSec: 60 },
+];
+
+export function difficultyLevel(level) {
+  const found = DIFFICULTY_LEVELS.find((item) => item.level === Number(level));
+  if (!found) throw new Error(`Difficulty must be a whole number from 1 to 5, got ${level}`);
+  return found;
+}
+
+export function isValidSessionMinutes(minutes) {
+  return Number.isInteger(minutes)
+    && minutes >= SESSION_MIN_MINUTES
+    && minutes <= SESSION_MAX_MINUTES
+    && (minutes - SESSION_MIN_MINUTES) % SESSION_STEP_MINUTES === 0;
+}
+
+/** Snap any saved session length onto the 30–180 minute, 6-minute-step slider. */
+export function snapSessionMinutes(minutes) {
+  const value = Number(minutes);
+  if (!Number.isFinite(value)) return DEFAULT_SESSION_MINUTES;
+  const steps = Math.round((value - SESSION_MIN_MINUTES) / SESSION_STEP_MINUTES);
+  const snapped = SESSION_MIN_MINUTES + steps * SESSION_STEP_MINUTES;
+  return Math.min(SESSION_MAX_MINUTES, Math.max(SESSION_MIN_MINUTES, snapped));
+}
 
 /** Short dry-fire exertions. Counts are one pass, then the drill, then repeat. */
 export const DRY_EXERTIONS = {
@@ -77,23 +113,13 @@ export function seedKey(date, equipment, sessionMinutes) {
   return `${date}|${gearKey}|${sessionMinutes}`;
 }
 
-export function roundCount(sessionMinutes, workSec, restSec) {
-  assertPhase("work", workSec);
-  assertPhase("rest", restSec);
-  if (!Number.isInteger(sessionMinutes) || sessionMinutes <= 0) {
-    throw new Error("Session length must be a positive whole number of minutes");
+export function roundCount(sessionMinutes) {
+  if (!isValidSessionMinutes(sessionMinutes)) {
+    throw new Error(
+      `Session length must be ${SESSION_MIN_MINUTES} to ${SESSION_MAX_MINUTES} minutes in ${SESSION_STEP_MINUTES}-minute steps, got ${sessionMinutes}`,
+    );
   }
-  return Math.floor((sessionMinutes * 60) / (workSec + restSec));
-}
-
-function assertPhase(label, sec) {
-  if (!Number.isInteger(sec) || sec < MIN_PHASE_SEC || sec > MAX_PHASE_SEC) {
-    throw new Error(`${label} must be an integer from ${MIN_PHASE_SEC} to ${MAX_PHASE_SEC} seconds`);
-  }
-}
-
-export function maxRounds(sessionMinutes) {
-  return Math.floor((sessionMinutes * 60) / (MIN_PHASE_SEC + MIN_PHASE_SEC));
+  return (sessionMinutes * 60) / ROUND_SEC;
 }
 
 function shuffle(rng, list) {
@@ -258,8 +284,7 @@ export function generateWod({
   date,
   equipment,
   sessionMinutes,
-  workSec,
-  restSec,
+  difficulty = DEFAULT_DIFFICULTY,
 }) {
   if (!Array.isArray(exercises) || exercises.length === 0) {
     throw new Error("Exercise library is empty");
@@ -269,14 +294,10 @@ export function generateWod({
   }
   const gear = normalizeEquipment(equipment);
   const key = seedKey(date, gear, sessionMinutes);
-  const shown = roundCount(sessionMinutes, workSec, restSec);
-  const planned = maxRounds(sessionMinutes);
-  if (shown < 1) {
-    throw new Error("That work/rest split does not fit one full round");
-  }
-  if (shown > planned) {
-    throw new Error("Round count exceeds the session");
-  }
+  const planned = roundCount(sessionMinutes);
+  const level = difficultyLevel(difficulty);
+  const workSec = level.workSec;
+  const restSec = level.restSec;
 
   const rng = mulberry32(hashSeed(key));
   const dryAt = new Set(planDryRounds(rng, planned));
@@ -344,13 +365,15 @@ export function generateWod({
     });
   }
 
-  const visible = rounds.slice(0, shown);
-  const cycle = workSec + restSec;
+  const visible = rounds;
+  const cycle = ROUND_SEC;
   return {
     seedKey: key,
     date,
     equipment: gear,
     sessionMinutes,
+    difficulty: level.level,
+    difficultyName: level.name,
     workSec,
     restSec,
     roundCount: visible.length,
