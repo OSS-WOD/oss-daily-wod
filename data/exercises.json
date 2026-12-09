@@ -415,7 +415,7 @@
       "name": "Push-Ups — USMC Death Crawl",
       "slug": "push-ups-death-crawl",
       "url": "https://www.operator.fitness/push-ups-death-crawl",
-      "image": null,
+      "image": "images/push-ups-death-crawl.jpg",
       "requiresAny": [
         [
           "bodyweight"
@@ -2178,7 +2178,7 @@
       "name": "Over Head Press (1 arm)",
       "slug": "over-head-press-1-arm",
       "url": "https://www.operator.fitness/over-head-press-1-arm",
-      "image": null,
+      "image": "images/over-head-press-1-arm.jpg",
       "requiresAny": [
         [
           "kettlebell"
@@ -2253,7 +2253,7 @@
       "name": "Alternating Single Arm Snatch",
       "slug": "snatch-alternating-single-arm",
       "url": "https://www.operator.fitness/snatch-alternating-single-arm",
-      "image": null,
+      "image": "images/snatch-alternating-single-arm.jpg",
       "requiresAny": [
         [
           "kettlebell"
