@@ -931,7 +931,7 @@
       "name": "Bag Over Shoulder",
       "slug": "bag-over-shoulder",
       "url": "https://www.operator.fitness/bag-over-shoulder",
-      "image": null,
+      "image": "images/bag-over-shoulder.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -997,7 +997,7 @@
       "name": "Bearhug Walk",
       "slug": "bearhug-walk",
       "url": "https://www.operator.fitness/bearhug-walk",
-      "image": null,
+      "image": "images/bearhug-walk.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1030,7 +1030,7 @@
       "name": "Bent Over Rows (with Sandbag)",
       "slug": "bent-over-rows-sandbag",
       "url": "https://www.operator.fitness/bent-over-rows-sandbag",
-      "image": null,
+      "image": "images/bent-over-rows-sandbag.jpg",
       "requiresAny": [
         [
           "sandbag"
@@ -1129,7 +1129,7 @@
       "name": "Sandbag Clean",
       "slug": "clean-with-sandbag",
       "url": "https://www.operator.fitness/clean-with-sandbag",
-      "image": null,
+      "image": "images/clean-with-sandbag.jpg",
       "requiresAny": [
         [
           "sandbag"
